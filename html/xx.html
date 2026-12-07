@@ -513,8 +513,8 @@
   --link-outline: none !important;
 }</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>互动小说 · 文字修仙 v1.9.7</title>
-<style nonce="pvbPMbohZjT4Tusr83/HCA==">
+<title>互动小说 · 文字修仙 v1.9.10</title>
+<style nonce="QaKAzIYJusnIo08vDLj4GA==">
 :root{--bg:#ece5d6;--bg2:#e3dac6;--cd:rgba(255,251,242,.78);--cds:rgba(255,251,242,.94);--c2:rgba(92,72,38,.065);--ink:#29251e;--dm:#7a6f5f;--jd:#2c7a6a;--gd:#9c6f18;--ln:rgba(120,92,44,.2);--hp:#b4432d;--mp:#386ca6;--pu:#7650b8;--gl:rgba(156,111,24,.28);--sh:0 10px 28px -14px rgba(70,50,20,.35),0 1px 2px rgba(70,50,20,.08);--mt1:rgba(90,78,58,.10);--mt2:rgba(70,60,44,.16);color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1017;--bg2:#0f1822;--cd:rgba(19,29,39,.74);--cds:rgba(19,29,39,.96);--c2:rgba(255,255,255,.045);--ink:#e7ece6;--dm:#8ea1a3;--jd:#5fd2b9;--gd:#e4c06f;--ln:rgba(228,192,111,.15);--hp:#e2674f;--mp:#5ba8ea;--pu:#b48df2;--gl:rgba(228,192,111,.3);--sh:0 14px 34px -16px rgba(0,0,0,.75),0 1px 2px rgba(0,0,0,.3);--mt1:rgba(60,110,120,.12);--mt2:rgba(30,60,72,.35);color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0a1017;--bg2:#0f1822;--cd:rgba(19,29,39,.74);--cds:rgba(19,29,39,.96);--c2:rgba(255,255,255,.045);--ink:#e7ece6;--dm:#8ea1a3;--jd:#5fd2b9;--gd:#e4c06f;--ln:rgba(228,192,111,.15);--hp:#e2674f;--mp:#5ba8ea;--pu:#b48df2;--gl:rgba(228,192,111,.3);--sh:0 14px 34px -16px rgba(0,0,0,.75),0 1px 2px rgba(0,0,0,.3);--mt1:rgba(60,110,120,.12);--mt2:rgba(30,60,72,.35);color-scheme:dark}
@@ -723,7 +723,7 @@ button.k1{background:linear-gradient(180deg,color-mix(in srgb,var(--gd) 10%,var(
 .tr{height:15px;border-radius:8px;background:color-mix(in srgb,var(--ink) 8%,transparent);box-shadow:inset 0 1px 2px rgba(0,0,0,.18)}
 .tr i{opacity:1;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 55%,#000 10%),var(--c) 70%,color-mix(in srgb,var(--c) 70%,#fff));overflow:hidden}
 @keyframes gls{0%{background-position:140% 0}100%{background-position:-60% 0}}
-.tr span{line-height:15px;font-size:10.5px;color:var(--ink);text-shadow:0 0 3px var(--cds),0 0 2px var(--cds);font-variant-numeric:tabular-nums}
+.tr span{line-height:15px;font-size:10.5px;font-weight:700;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.7),0 -1px 0 rgba(0,0,0,.7),1px 0 0 rgba(0,0,0,.7),-1px 0 0 rgba(0,0,0,.7),0 1px 2px rgba(0,0,0,.35);font-variant-numeric:tabular-nums}
 .tr.full{box-shadow:0 0 0 1px color-mix(in srgb,var(--jd) 60%,transparent),0 0 12px color-mix(in srgb,var(--jd) 45%,transparent)}
 .br>b{font-size:11px;letter-spacing:.1em}
 /* 状态区 */
@@ -899,7 +899,7 @@ h1{font-size:14px;letter-spacing:.18em;gap:6px}h1 small{display:none}.seal{width
 </head>
 <body>
 <div id="app">
-<header id="top"><div class="tb l"><button onclick="po('help')" title="玩法说明">❓ 玩法</button></div><h1><span class="seal" aria-hidden="true">仙</span><span class="tt">互动小说</span><small>文字修仙 · v1.9.7</small></h1><div class="tb r"><button onclick="po('set')" title="设置">⚙ 设置</button></div></header>
+<header id="top"><div class="tb l"><button onclick="po('help')" title="玩法说明">❓ 玩法</button></div><h1><span class="tt">互动小说</span><small>文字修仙 · v1.9.10</small></h1><div class="tb r"><button onclick="po('set')" title="设置">⚙ 设置</button></div></header>
 <div id="hd">
 <div id="nb"><section class="cd" id="stat"><div id="who"></div><div id="bars"></div><div id="kv"></div></section><nav class="cd" id="rt" aria-label="菜单"></nav></div>
 <section class="cd" id="bt"><div id="ordA"></div><div class="bf"><div class="bs" id="cbA"></div><div class="bs" id="cbE"></div></div></section>
@@ -910,7 +910,7 @@ h1{font-size:14px;letter-spacing:.18em;gap:6px}h1 small{display:none}.seal{width
 <div id="tst"></div>
 <dialog id="dg"><div class="dh"><b id="dtt"></b><button class="dx" aria-label="关闭" title="关闭" onclick="$('dg').close()">✕</button></div><div id="dc"></div></dialog>
 <script>
-const SAVEV=30,RN=['炼气','筑基','金丹','元婴','化神'],SN=['初期','中期','后期'],LIFE=[90,200,500,1200,3000],YR=[2,5,12,30,80],SC=[1,3,9,27,81],NM=['玄清子','陆长生','云无心','柳青岚','白九霄','苏慕尘'],NG={wk:'虚弱',bn:'燃烧',bl:'致盲',po:'中毒',pa:'麻痹',ch:'魅惑',sw:'迟缓'},NK={bn:'燃烧',bn2:'燃烧',bl:'致盲',po:'中毒',pa:'麻痹',ch:'魅惑',cr:'暴击',th:'雷罚麻痹',dr:'虚弱',qs:'速度+',cb:'连咬',gw:'罡风迟缓'};
+const SAVEV=33,RN=['炼气','筑基','金丹','元婴','化神'],SN=['初期','中期','后期'],LIFE=[90,200,500,1200,3000],YR=[2,5,12,30,80],SC=[1,3,9,27,81],NM=['玄清子','陆长生','云无心','柳青岚','白九霄','苏慕尘'],NG={wk:'虚弱',bn:'燃烧',bl:'致盲',po:'中毒',pa:'麻痹',ch:'魅惑',sw:'迟缓'},NK={bn:'燃烧',bn2:'燃烧',bl:'致盲',po:'中毒',pa:'麻痹',ch:'魅惑',cr:'暴击',th:'雷罚麻痹',dr:'虚弱',qs:'速度+',cb:'连咬',gw:'罡风迟缓'};
 const BRN=['炼气期','筑基初期','筑基中期','筑基后期','金丹初期','金丹中期','金丹后期','元婴初期','元婴中期','元婴后期','化神初期','化神中期','化神后期'];
 const $=i=>document.getElementById(i),rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pt=p=>Math.random()*100<p;
 const need=s=>Math.round(400*Math.pow(1.55,s)),lab=s=>RN[s/3|0]+SN[s%3],KK=x=>Math.pow(1.45,x),sq=L=>L<2?1:L+1,ek=L=>L<2?1:KK(L+1),bigR=L=>L<2?0:Math.min(4,(L+1)/3|0),lvl=L=>BRN[Math.min(L,13)-1];
@@ -967,7 +967,7 @@ const SP=[
 // 秘术：[名,说明,价值]，不耗法力；效果见 pAct
 const SE=[
 ['敛气术','【战斗外】收敛气息，伪装成凡人。开启后：拍卖会竞拍成功率+20%；遇到劫修「示弱周旋」、仇家「敛息遁走」等脱身选项时更容易成功。一旦出手战斗即自动失效；神识比你强1.5倍以上的敌人能看穿。',100],
-['驭兽烙印','【收服灵兽】战斗中，当妖兽气血低于10%时施展，可将它烙印为你的灵兽（继承当时的状态）；也可在战后对被「手下留情」封禁的妖兽施展。孵化妖兽卵也需要会此术。注意：一生可烙印的次数有限（金丹以下4、金丹5、元婴7、化神9）。只对妖兽有效。',150],
+['驭兽烙印','【收服灵兽】战斗中，当妖兽气血低于10%时施展，可将它烙印为你的灵兽（继承当时的状态）；也可在战后对被「手下留情」封禁的妖兽施展。孵化妖兽卵也需要会此术。不限数量，随心收服。只对妖兽有效。',150],
 ['血影遁','【逃跑】燃烧精血化作血光遁走，带上道侣、收回灵兽：敌方最高者不超过你2个级别时必定逃脱；同一场连用两次，可从高你3个级别的敌人手中逃脱。代价：事后虚弱50%持续5年；两次则虚弱90%持续15年。与燃血秘术共用「精血」次数（合计最多2次）。',200],
 ['燃血秘术','【爆发】燃烧精血：本场战斗强化50%（伤害+50%）；同场再用一次升为强化90%。代价：事后虚弱30%持续1年；用两次则虚弱60%持续3年。与血影遁共用「精血」次数（合计最多2次）。',160],
 ['燃魂疾影','【加速/逃跑】本场战斗疾速100%（速度翻倍），并解锁「疾影脱身」按钮：每次尝试有50%几率逃离战斗。每场限一次。代价：事后虚弱40%持续3年。',220],
@@ -1102,9 +1102,61 @@ const V=k=>{if(k[0]=='W')return WV[+k.slice(1)];const g=rar(k)[0];if(k[0]=='B'){
 const wp=(ks,w)=>{let t=0;ks.forEach(k=>t+=w(k));let r=Math.random()*t;for(const k of ks){r-=w(k);if(r<=0)return k}return ks[ks.length-1]};
 function pool(cats,ok,boost=0){const c=wp(cats,x=>CW[x]),k0=(c=='B'?MB.map((m,i)=>'B'+i):ALL.filter(k=>k[0]==c)),k1=k0.filter(k=>ok(rar(k)[0])),ks=k1.length?k1:k0,k=wp(ks,q=>rar(q)[1]*(1+boost*rar(q)[0]));return c=='B'?k+':'+Math.max(1,Math.min(13,Lp()+ri(-2,1))):k}
 const lk=(b=0)=>pool(['P','S','M','T','A','Z','E','F'],()=>true,b);
-const bH=b=>Math.round(70*KK(sq(b.lv))*(b.bd?1:.5)*(1+kHP(b.kt))),bA=b=>12*KK(sq(b.lv))*MB[b.i][2]*(b.bd?1:.5),xn=L=>Math.round(40*KK(sq(L))),bv=z=>V('B'+z.i+':'+z.lv),bq=()=>G.s>=12?99:Math.max(0,2-G.bdN),mkb=(i,lv,ag)=>{const b={i,lv,xp:0,bd:0,d:0,h:0,eq:[],lim:Math.max(lv,BLIM[rollT()]),ag:ag!=null?ag:Math.round(pLife(lv)*rnd(.1,.45))};b.h=bH(b);return b};
-function fresh(){G={lr:null,lrd:null,lrc:0,lim:14,limR:0,egg:0,n:NM[ri(0,5)],s:0,x:0,hp:1,mp:1,st:30,age:16,pill:0,over:0,ev:-1,enc:null,iv:{P1:2,P0:1},sp:[0],se:[],mo:[0],mt:0,sw:0,zf:[],bz:[],bdN:0,hb:0,mb:0,wk:0,hide:0,rv:0,lot:null,sex:0,pi:0,np:{},dl:null,kc:0,dx:0,ex:{},sa:-1,shop:[],ec:0,bn:0,mcd:0,v:SAVEV,cr:{d:{on:0,xp:0,rc:[]},q:{on:0,xp:0,rc:[]}},yin:0,lb:0,snb:0,vb:0,gd:0,as:null,ndc:0,ms:null,wb:[],rbF:0,rbDL:0,sect:null,fam:null,nn:{},td:-1,pq:[],nd:null,nxp:0,rel:{},rum:[],bio:[],soul:null,eld:0,rlm:0,sinv:0,hunt:null,swr:0,trn:0,evc:{},slk:null,sec:null,dvc:0,lg:[],sl:[{a:16,d:30,r:'初入仙途·随身盘缠',b:30}],si:30,so:0};G.fam=mkFam();G.pq=[{id:'war0',at:16+ri(70,130),d:{}}];G.hp=mh();G.mp=mm();S('你立于青云山门前，凡躯一副，道心一颗。','k');S(`临行那天，娘往你怀里塞了半块长命锁和一包烙饼，爹站在村口的老槐树下，一直没有说话。${G.fam.sx?'妹妹':'弟弟'}${G.fam.sb}追着你跑了很远，喊着让你早点回家。`,'n');S('入门第一件事：定下名字、性别，并测出灵根。点击右侧「🔮 入门：定名测灵」。灵根可无限重测，踏上仙途后名字、性别、灵根均不可更改。','k');S('打坐积攒修为，修为圆满后尝试突破；外出历练会遇见妖兽、恶修、有缘人与种种奇遇。去坊市添置法术、法宝与丹药吧。')}
-function load(){try{const d=JSON.parse(localStorage.getItem('xx'));if(d&&d.iv&&d.v===SAVEV){d.nd=d.nd||null;return G=d}}catch(e){}fresh()}
+const bH=b=>Math.round(70*KK(sq(b.lv))*(b.bd?1.1:1)*(1+kHP(b.kt))),bA=b=>12*KK(sq(b.lv))*MB[b.i][2]*(b.bd?1.1:1),xn=L=>Math.round(40*KK(sq(L))),bv=z=>V('B'+z.i+':'+z.lv),bq=()=>G.s>=12?99:Math.max(0,2-G.bdN),mkb=(i,lv,ag)=>{const b={i,lv,xp:0,bd:0,d:0,h:0,eq:[],lim:Math.max(lv,BLIM[rollT()]),ag:ag!=null?ag:Math.round(pLife(lv)*rnd(.1,.45))};b.h=bH(b);return b};
+// 灵兽袋上限（v1.9.10）：驭兽烙印本身不限数量/次数，但存档不能无限膨胀——
+// 超过上限时，自动放归「袋中最弱、未出战」的一只，优先放归未滴血认主的，叙事性提示，不打断游戏。
+const BZCAP=60;
+function bzAdd(b){G.bz.push(b);if(G.bz.length>BZCAP)trimBz()}
+function trimBz(){const cs=G.bz.filter(z=>!z.d);if(!cs.length)return;cs.sort((a,b2)=>(a.bd?1:0)-(b2.bd?1:0)||a.lv-b2.lv);const v=cs[0],j=G.bz.indexOf(v);if(j>=0){G.bz.splice(j,1);S(`灵兽袋实在挤不下了，一只${v.lv}级${MB[v.i][0]}趁夜悄然离群，重返山林。`,'n')}}
+function fresh(){G={lr:null,lrd:null,lrc:0,lim:14,limR:0,egg:0,n:NM[ri(0,5)],s:0,x:0,hp:1,mp:1,st:30,age:16,pill:0,over:0,ev:-1,enc:null,iv:{P1:2,P0:1},sp:[0],se:[],mo:[0],mt:0,sw:0,zf:[],bz:[],bdN:0,hb:0,mb:0,wk:0,hide:0,rv:0,lot:null,sex:0,pi:0,np:{},dl:null,kc:0,dx:0,ex:{},sa:-1,shop:[],ec:0,bn:0,mcd:0,v:SAVEV,cr:{d:{on:0,xp:0,rc:[]},q:{on:0,xp:0,rc:[]}},yin:0,lb:0,snb:0,vb:0,gd:0,as:null,ndc:0,ms:null,wb:[],rbF:0,rbDL:0,sect:null,fam:null,nn:{},td:-1,pq:[],nd:null,nxp:0,rel:{},rum:[],bio:[],soul:null,eld:0,rlm:0,sinv:0,hunt:null,swr:0,trn:0,evc:{},slk:null,sec:null,dvc:0,lg:[],sl:[{a:16,d:30,r:'初入仙途·随身盘缠',b:30}],si:30,so:0,svErr:0};G.fam=mkFam();G.pq=[{id:'war0',at:16+ri(70,130),d:{}}];G.hp=mh();G.mp=mm();S('你立于青云山门前，凡躯一副，道心一颗。','k');S(`临行那天，娘往你怀里塞了半块长命锁和一包烙饼，爹站在村口的老槐树下，一直没有说话。${G.fam.sx?'妹妹':'弟弟'}${G.fam.sb}追着你跑了很远，喊着让你早点回家。`,'n');S('入门第一件事：定下名字、性别，并测出灵根。点击右侧「🔮 入门：定名测灵」。灵根可无限重测，踏上仙途后名字、性别、灵根均不可更改。','k');S('打坐积攒修为，修为圆满后尝试突破；外出历练会遇见妖兽、恶修、有缘人与种种奇遇。去坊市添置法术、法宝与丹药吧。')}
+// 存档版本迁移（v1.9.9）：旧存档不再因版本号不同就被直接丢弃——缺的字段从新版默认值里补齐，
+// 多出的旧字段原样保留；只有某次更新真的改掉了某个字段的「含义」（而不仅是新增字段）时，
+// 才需要在 SAVE_FIXES 里补一条迁移规则。目前还没有这样的改动，留空即可。
+const SAVE_FIXES=[];
+function applySave(d){
+  if(d.v===SAVEV){d.nd=d.nd||null;G=d;return}
+  fresh();
+  G=Object.assign({},G,d);
+  G.v=SAVEV;G.nd=G.nd||null;
+  SAVE_FIXES.forEach(f=>{if((d.v||0)<=f.v)f.fix(G,d)})
+}
+function load(){
+  try{
+    const d=JSON.parse(localStorage.getItem('xx'));
+    if(d&&d.iv){
+      const fromV=d.v;
+      applySave(d);
+      if(fromV!==SAVEV)S(`存档已从 v${fromV||'?'} 自动更新至当前版本，修行进度完整保留。`,'k');
+      return G
+    }
+  }catch(e){
+    // 主存档损坏时，尝试用上一次自动保留的备份（v1.9.10）
+    try{
+      const bk=JSON.parse(localStorage.getItem('xx_bak'));
+      if(bk&&bk.iv){const fromV=bk.v;applySave(bk);S('检测到当前存档损坏，已自动改用最近一次备份恢复进度。'+(fromV!==SAVEV?`（已从 v${fromV||'?'} 自动更新至当前版本）`:''),'e');return G}
+    }catch(e2){}
+  }
+  fresh()
+}
+// 存档码：导出/导入，用于跨设备搬运或手动备份（v1.9.9）
+let EXPC='',EXPMSG='',IMPMSG='';
+const b64enc=s=>btoa(unescape(encodeURIComponent(s))),b64dec=s=>decodeURIComponent(escape(atob(s)));
+function doExport(){try{EXPC=b64enc(JSON.stringify(G));EXPMSG=''}catch(e){EXPC='';EXPMSG='导出失败，请重试。'}rp()}
+function copyExport(){
+  if(!EXPC)doExport();
+  const code=EXPC,done=()=>{EXPMSG='已复制到剪贴板！';rp()},
+  fail=()=>{try{const ta=document.createElement('textarea');ta.value=code;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);done()}catch(e){EXPMSG='自动复制失败，请在上方文本框中手动选中、复制。';rp()}};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(code).then(done).catch(fail);else fail()}catch(e){fail()}
+}
+function doImport(){
+  const e=$('impta'),raw=String(e&&e.value||'').trim();
+  if(!raw){IMPMSG='请先粘贴存档码。';rp();return}
+  let d;try{d=JSON.parse(b64dec(raw))}catch(err){IMPMSG='存档码无法解析，请确认完整复制、没有多余字符。';rp();return}
+  if(!d||!d.iv||typeof d.s!=='number'||typeof d.age!=='number'){IMPMSG='这不是一份有效的存档码。';rp();return}
+  const fromV=d.v;applySave(d);IMPMSG='';EXPC='';EXPMSG='';
+  S(fromV===SAVEV?'存档导入成功，修行记忆已经接续上了。':`存档导入成功（已从 v${fromV||'?'} 自动更新至当前版本）。`,'k');
+  draw()
+}
 function end(w,t){G.over=w?2:1;C=null;G.nd=null;S(t,'k');bang(w?'破碎虚空':'身殒道消',w?'飞升仙界':'本世终了','gold'.replace('gold',w?'gold':'red'));try{epitaph(w)}catch(e){}}
 function die(t){if(C&&!C.spar&&nirvP()){G.ndc=(G.ndc||0)+1;return 0}if(C&&!C.spar&&swRes()){G.ndc=(G.ndc||0)+1;return 1}if(G.rv>G.age){G.rv=0;G.hp=Math.round(mh()*.4);G.mp=Math.round(mm()*.4);G.ndc=(G.ndc||0)+1;S('危急关头，九转还魂丹药力爆发，你于鬼门关前夺回一命！（以40%气血、40%灵力复活，「复生」状态消散）','k');return 0}C=null;end(0,t);return 1}
 
@@ -1226,7 +1278,7 @@ const LR=[
 const EL='金木水火土',VE=[['雷','攻击时有15%几率麻痹敌人'],['冰','攻击时使敌人迟缓（20%）'],['风','速度永久+25%']],LRC=['A','B','C','D','E','F'];
 function rollRoot(){const t=wp(LR.map((x,j)=>j),j=>LR[j][1]),e=[...EL].sort(()=>Math.random()-.5);return{t,e:t==1?ri(0,2):e.slice(0,LR[t][7]).join('')}}
 const lrN=r=>!r?'未测灵根':r.t==1?VE[r.e][0]+'灵根':LR[r.t][0]+'·'+r.e,rsp=r=>r?LR[r.t][2]:1,lrT=r=>`<span class="lrt lr${r?LRC[r.t]:'X'}">${lrN(r)}</span>`;
-const isVar=()=>G.lr&&G.lr.t==1,brR=(r,s)=>{const t=r?r.t:3;return s>=14?LR[t][5]:s%3==2?LR[t][3][(s+1)/3-1]:LR[t][4]};
+const isVar=()=>G.lr&&G.lr.t==1,SMD=.12,brR=(r,s)=>{const t=r?r.t:3;if(s>=14)return LR[t][5];if(s%3==2)return LR[t][3][(s+1)/3-1];const tier=s/3|0;return tier===0?LR[t][4]:Math.min(LR[t][4],LR[t][3][tier-1]+SMD)};
 // 天命：表为[止步筑基,止步金丹,止步元婴,无上限]的百分比；修士按灵根取表（整体约10%/30%/40%/20%），灵兽统一10/30/40/20
 const rollD=tb=>{const r=Math.random()*100;let a=0;for(let i=0;i<4;i++){a+=tb[i];if(r<a)return i}return 3},PET_T=[10,30,40,20];
 const rollT=()=>rollD(PET_T),PLIM=[5,8,11,14],BLIM=[4,7,10,13],dLim=(r,s0)=>Math.max(s0,PLIM[rollD(LR[r?r.t:3][6])]);
@@ -1256,12 +1308,12 @@ function sell(k,n){if(!G.lr)return;const v=V(k)*n;tk(k,n);ST(v,`出售物品·${
 // 坊市每年刷新一次；可锁定一件商品（G.slk），刷新时保留，购买或取消锁定后解除
 function shopGen(){G.sa=G.age;const s=G.slk&&G.shop.includes(G.slk)?[G.slk]:[];if(!s.length)G.slk=null;let n=0;while(s.length<8&&n++<80){const k=pool(['P','S','M','T','A','Z','E','F'],g=>g<=2);if(!s.includes(k))s.push(k)}G.shop=s}
 function lockS(q){if(G.slk==q){G.slk=null;S(`你取消了对【${inf(q)[0]}】的预留。`)}else{const o=G.slk;G.slk=q;S(o?`你改为请掌柜预留【${inf(q)[0]}】${tag(q)}，原先预留的【${inf(o)[0]}】不再保留。`:`你请掌柜将【${inf(q)[0]}】${tag(q)}预留下来，来年货品更替时它也不会被撤下。`)}}
-function gain(k,n=1){if(k[0]=='B'){const[a,L]=k.slice(1).split(':').map(Number);yin();G.bz.push(mkb(a,L));S(`你为${L}级${MB[a][0]}重新烙下神魂印记，它成了你的灵兽。${yinT()}`,'p')}else add(k,n)}
+function gain(k,n=1){if(k[0]=='B'){const[a,L]=k.slice(1).split(':').map(Number);yin();bzAdd(mkb(a,L));S(`你为${L}级${MB[a][0]}重新烙下神魂印记，它成了你的灵兽。${yinT()}`,'p')}else add(k,n)}
 function buyK(q,n){if(!G.lr)return;const p=P$(q)*n;if(G.st<p)return;ST(-p,`坊市购买·${inf(q)[0]}${n>1?'×'+n:''}`);const i=G.shop.indexOf(q);if(i>=0)G.shop.splice(i,1);if(G.slk==q)G.slk=null;gain(q,n);S(`你花费${p}灵石买下${n>1?n+'个':''}【${inf(q)[0]}】${tag(q)}。`,'g')}
 function hideT(){if(!G.lr)return;G.hide^=1;S(G.hide?'你运转敛气术，气息尽数内敛，宛如凡人。':'你散去敛气术，气息复归。')}
 function setMt(j){if(!G.lr)return;const c=50*Math.pow(2,G.sw);if(G.st<c){say(`切换主修功法需要${c}灵石。`);return}ST(-c,`切换主修·${MT[j][0]}`);G.sw++;G.mt=j;G.hp=Math.min(G.hp,mh());G.mp=Math.min(G.mp,mm());S(`你花费${c}灵石改修《${MT[j][0]}》：${MT[j][1]}。`)}
 function dep(x){if(!G.lr)return;const z=G.bz[x];if(!z.d&&dN()>=dmax()){say(`以你${RN[rl()]}期的神识，最多只能同时驱使${dmax()}只灵兽出战，需先收回一只。`);return}z.d=z.d?0:1;S(`你将${pN(z)}${z.d?'唤出灵兽袋，令其随行出战':'收回灵兽袋'}。`)}
-function bond(x){if(!G.lr)return;const z=G.bz[x];if(z.bd||bq()<1)return;G.bdN++;z.bd=1;z.h=bH(z);S(`你咬破指尖，一滴精血没入${pN(z)}眉心，契约缔结！从此它能完美发挥全部实力。`,'g')}
+function bond(x){if(!G.lr)return;const z=G.bz[x];if(z.bd||bq()<1)return;G.bdN++;z.bd=1;z.h=bH(z);S(`你咬破指尖，一滴精血没入${pN(z)}眉心，契约缔结！血脉相通之下，它的实力还能更进一步（+10%）。`,'g')}
 function sellB(x){if(!G.lr)return;const z=G.bz[x];if(z.bd)return;const v=bv(z);G.bz.splice(x,1);retEq(z.eq,'出售前，你取下了它佩戴的法宝');ST(v,`出售灵兽·${z.lv}级${pN(z)}`);S(`你将${z.lv}级${pN(z)}转让给坊市，得灵石${v}。`,'g')}
 
 // 灵兽命名（v1.9.1）
@@ -1285,7 +1337,7 @@ S(`你以${s}喂养${pN(z)}，灵气化入其体内，修炼+${v}。`+(up?`它�
 // 自动修炼：每年按升级所需的10%自行修炼；低于主人对应等级×2.5，与主人同阶×1，达到上限（主人+1）后停止；滴血认主×1.3；打坐之年×1.5
 const pcr=z=>{if(z.lv>=13||z.lv>=pLv(z))return 0;const d=z.lv-Lp();return .1*(d<0?2.5:1)*(z.bd?1.3:1)*(1+kmt(z.kt,'xp'))},pcrT=z=>{const d=z.lv-Lp();return z.lv>=13?'已满级':z.limR&&z.lv>=z.lim?'天资所限，止步于此（天命瓶颈）':z.lv>=pLv(z)?`已达等级上限${pLv(z)}级，待你境界提升`:d<0?'低于主人，借你灵气加速修炼（×2.5）':'与主人同阶，正常修炼'};
 function petCult(y,m=1){const up=[];G.bz.forEach(z=>{z.h=Math.min(bH(z),z.h+Math.round(bH(z)*.3*y));for(let k=0;k<y;k++){const v=Math.round(xn(z.lv)*pcr(z)*m);if(v>0&&pxp(z,v))up.push(`${pN(z)}→${z.lv}级`)}});if(up.length)S(`灵兽们自行吐纳修炼，${up.join('、')}！`,'g')}
-function hatch(k){if(!G.lr)return;if(!G.se.includes(1)){say('你尚未学会驭兽烙印，幼兽破壳后无法与你缔结联系。');return}const c=20*sc();if(G.st<c){say(`孵化需耗费${c}灵石温养灵力。`);return}ST(-c,`孵化灵兽·${MB[+k.slice(1)][0]}`);tk(k);const b=mkb(+k.slice(1),1,0);G.bz.push(b);yin();S(`你以灵力温养妖兽卵，一只1级${MB[b.i][0]}破壳而出，认你为主！${yinT()}`,'g');adv(1)}
+function hatch(k){if(!G.lr)return;if(!G.se.includes(1)){say('你尚未学会驭兽烙印，幼兽破壳后无法与你缔结联系。');return}const c=20*sc();if(G.st<c){say(`孵化需耗费${c}灵石温养灵力。`);return}ST(-c,`孵化灵兽·${MB[+k.slice(1)][0]}`);tk(k);const b=mkb(+k.slice(1),1,0);bzAdd(b);yin();S(`你以灵力温养妖兽卵，一只1级${MB[b.i][0]}破壳而出，认你为主！${yinT()}`,'g');adv(1)}
 // 噬金鼠寻宝（v1.6.2 下调）：1级10%，每高一级约+2.9%，13级45%
 const trP=L=>Math.round(10+(Math.min(13,L)-1)*35/12);
 function tre(){const b=G.bz.filter(z=>z.d&&z.i==1).sort((p,q)=>q.lv-p.lv)[0];if(b&&pt(trP(b.lv))){const q=lk();add(q);S(`出战的噬金鼠嗅到宝气，刨出一件【${inf(q)[0]}】${tag(q)}！`,'g')}}
@@ -1589,7 +1641,7 @@ function capAct(j,o){const E=BND()[j];if(!E||!C||!C.post)return;const rm=()=>{C.
 if(o==0){E.h=0;C.kd.push(E);rm();S(`你一掌震断了${E.n}的心脉。`,'p')}
 else if(o==1){if(E.kt)lootB(E);(C.rlL=C.rlL||[]).push(E.i);(C.rnL=C.rnL||[]).push(E.n);rm();S(`你收缴了${E.n}的储物袋，解开${E.cv?'TA':'它'}身上的禁制：“滚吧。”${E.n}踉跄着逃走了。`,'p');gdA(1)}
 else if(o==2){(C.rlL=C.rlL||[]).push(E.i);(C.rnL=C.rnL||[]).push(E.n);rm();S(`你解开了${E.n}身上的禁制。${E.n}愣了半晌，${E.cv?'冲你深深一揖，消失在林间':'低鸣一声，钻进了密林'}。`,'g');gdA(3)}
-else if(o==3){if(E.cv||!G.se.includes(1)||!petRoom())return;const b=mkb(E.i,E.lv);yin();if(E.kt)b.kt=E.kt;b.h=Math.max(1,Math.round(bH(b)*E.h/E.H));G.bz.push(b);(C.cpL=C.cpL||[]).push(E.i);rm();bang('收服灵兽',`${E.lv}级${MB[E.i][0]}`,'green');S(`你将烙印打入被封禁的${E.n}眉心——${E.lv}级${MB[E.i][0]}成为你的灵兽！${yinT()}`,'g')}
+else if(o==3){if(E.cv||!G.se.includes(1)||!petRoom())return;const b=mkb(E.i,E.lv);yin();if(E.kt)b.kt=E.kt;b.h=Math.max(1,Math.round(bH(b)*E.h/E.H));bzAdd(b);(C.cpL=C.cpL||[]).push(E.i);rm();bang('收服灵兽',`${E.lv}级${MB[E.i][0]}`,'green');S(`你将烙印打入被封禁的${E.n}眉心——${E.lv}级${MB[E.i][0]}成为你的灵兽！${yinT()}`,'g')}
 else if(o==4){if(!soulOK(E))return;const L=soulL(E);E.h=0;C.kd.push(E);rm();gdA(-6);const done=[],left=[];L.forEach(k=>{if(hv('W7')){tk('W7');add(k);done.push(k)}else left.push(k)});
 S(`你五指扣住${E.n}的天灵盖，神识如刀，硬生生剖开TA的识海——一声凄厉的惨叫后，${E.n}双目失神，识海崩碎而亡。${L.length?`你从TA的记忆里读出了：${L.map(k=>IT[k][4]+tag(k)).join('、')}。`:'可惜TA的识海里没有什么值得一提的功法。'}`,'e');
 if(done.length)S(`你以空白玉简刻录下：${done.map(k=>`【${IT[k][0]}】${tag(k)}`).join('、')}（已放入储物袋）。`,'g');
@@ -1697,7 +1749,7 @@ else if(k=='e'){
 if(i==1){const LL=C.EN.filter(e=>e.h>0),cE=C.lkE&&!C.lkE.cv&&AE().includes(C.lkE)&&cap(C.lkE)?C.lkE:lowest(LL.filter(cap))||lowest(LL.filter(e=>!e.cv)),E=cE;
 if(!E){S('驭兽烙印只能烙印妖兽，对人族修士毫无作用。','p');return}
 if(E.h>=E.H*.1){S(`${E.n}气血仍旺，烙印之力被它挣脱。（需其气血低于10%）`,'p');return}
-const b=mkb(E.i,E.lv);yin();bang('收服灵兽',`${E.lv}级${MB[E.i][0]}`,'green');if(E.kt)b.kt=E.kt;b.h=Math.max(1,Math.round(bH(b)*E.h/E.H));b.ps=snap(E);G.bz.push(b);(C.cpL=C.cpL||[]).push(E.i);S(`你掐诀结印，烙印没入${E.n}眉心——${E.lv}级${MB[E.i][0]}成为你的灵兽！它继承了烙印时的状态，气血仅余${Math.round(E.h/E.H*100)}%，需休养恢复。可在灵兽袋中滴血认主、令其出战。${yinT()}`,'g');if(b.kt)S('它早已化为人形，所学功法与储物袋原样保留，仍归它自己所有。','g');
+const b=mkb(E.i,E.lv);yin();bang('收服灵兽',`${E.lv}级${MB[E.i][0]}`,'green');if(E.kt)b.kt=E.kt;b.h=Math.max(1,Math.round(bH(b)*E.h/E.H));b.ps=snap(E);bzAdd(b);(C.cpL=C.cpL||[]).push(E.i);S(`你掐诀结印，烙印没入${E.n}眉心——${E.lv}级${MB[E.i][0]}成为你的灵兽！它继承了烙印时的状态，气血仅余${Math.round(E.h/E.H*100)}%，需休养恢复。可在灵兽袋中滴血认主、令其出战。${yinT()}`,'g');if(b.kt)S('它早已化为人形，所学功法与储物袋原样保留，仍归它自己所有。','g');
 C.EN=C.EN.filter(e=>e!==E);TE();if(!C.EN.length){if(C.kd.length)win();else{C.won=1;const ow=C.ow;endF();if(ow)ow()}return}if(!AE().length){chk();return}}
 if(i==2){if(bb()>=2)return;C.bb++;C.sd++;const mx=Math.max(...C.EN.map(e=>e.lv));if(mx-Lp()<=(C.sd>=2?3:2)){const pd=dlOK()&&C.dlj,pp=C.B.some(b=>!b.dl);S(`你${C.sd>=2?'再度':''}燃烧精血，化作一道血色遁光${pd?`，一把拉住${nmK(G.dl.k)}`:''}${pp?'，并将灵兽尽数收回灵兽袋':''}，瞬息百里${C.EN.length>1?'，将众敌远远甩在身后':''}！`,'p');if(C.egg&&mx-Lp()>=3)S('身后传来凶星不甘的怒吼，你却已遁出千里之外——好险！','g');endF();return}
 if(C.sd==1&&mx-Lp()==3&&bb()<2){ourSide().forEach(t=>t.gh=1);S('你燃烧精血，血光却被对方的威压死死压住，没能遁走——但血影已笼罩你与同伴全身，在你下次出手前，一切攻击都会落空！趁现在，再施展一次血影遁！','p')}
@@ -1905,8 +1957,8 @@ function gearF(){const a=Object.keys(G.iv).filter(k=>k[0]=='A'&&!AF[+k.slice(1)]
 const uEqN=o=>[...(o.eq||[]),...(o.kt?kIt(o.kt).filter(k=>k[0]=='A'):[])].length,eqF=o=>1+.25*Math.min(3,uEqN(o)),wU=r=>Math.pow(Math.min(1.5,r),1.5);
 function partyW(){const b=pStr();let w=0;G.bz.filter(z=>z.d&&z.h>0).forEach(z=>{w+=wU(Math.sqrt(bH(z)*bA(z))/b)*eqF(z)});if(dlOK()&&G.dl.h>0){const D=G.dl;w+=wU(Math.sqrt(dlH(D)*dlA(D))/b)*eqF(D)}return(1+w)*Math.sqrt(gearF())}
 // 随机遭遇：数量按战力需求增加；25%几率敌人多来一两个；20%几率（我方较强时）人数少但为精英（法宝、秘术更稀有）
-var PWE=.47;function scaleN(n0,M){M=Math.pow(M,PWE);const nmax=Math.min(8,EC[rl()].length+2,n0+2);let T=GFT(n0)*M,mode=0;const r=Math.random();if(r<.25&&M>1.05){T*=rnd(1.15,1.35);mode=1}else if(r<.45&&M>1.3)mode=2;
-let n=n0;while(n<nmax&&GFT(n+1)<=T*.9)n++;if(mode==1)n=Math.min(Math.min(8,EC[rl()].length+2),n+ri(1,2));if(mode==2)n=Math.max(1,n-ri(1,2));return{n,m:clamp(T/GFT(n),mode==1?.85:1,2.6),el:mode==2}}
+var PWE=.4;function scaleN(n0,M){M=Math.pow(M,PWE);const nmax=Math.min(8,EC[rl()].length+2,n0+2);let T=GFT(n0)*M,mode=0;const r=Math.random();if(r<.25&&M>1.15){T*=rnd(1.08,1.2);mode=1}else if(r<.45&&M>1.45)mode=2;
+let n=n0;while(n<nmax&&GFT(n+1)<=T*.9)n++;if(mode==1)n=Math.min(Math.min(8,EC[rl()].length+2),n+ri(1,2));if(mode==2)n=Math.max(1,n-ri(1,2));return{n,m:clamp(T/GFT(n),mode==1?.85:1,2.1),el:mode==2}}
 const enX=(e,m,el,n)=>{e[7]={m:Math.round(m*100)/100,el:el?1:0};return e};
 function genB(n){const M=partyW(),sc0=n?{n,m:Math.max(1,Math.pow(M,PWE)),el:0}:scaleN(encN(),M);return Array.from({length:sc0.n},()=>{const e=ENC(),f=GF[Math.min(8,sc0.n)];e[5]=e[1]>=8?genKit(Math.min(14,e[1]+1),f,1,sc0.el):0;return enX(e,sc0.m,sc0.el)})}
 function genC(b=0,n){const M=partyW(),sc0=n?{n:Math.min(n,EC[rl()].length+1),m:Math.max(1,Math.pow(M,PWE)),el:0}:scaleN(encN(),M),f=GF[Math.min(8,sc0.n)];return Array.from({length:sc0.n},()=>{const cs=encS(b),L=cvL(cs);return enX([-1,L,(sc0.el?'头领·':'')+cvN(),cvS(L),cs,genKit(cs,f,0,sc0.el)],sc0.m,sc0.el)})}
@@ -2160,11 +2212,11 @@ nd('boy_back',d=>d.t?`一名${lab(clamp(G.s,1,14))}的青年修士在你洞府�
 nd('hun0',d=>`你追着一缕奇异的幽光，误入一处上古战场的断崖之下。崖底有一口幽蓝的古泉，泉水不起一丝波澜，倒映出的却不是你的脸，而是漫天流转的星辰。泉边残碑上刻着几行古篆：「洗魂泉。神魂入泉，九死一生；生则识海重开，神识倍增。」（当前神识 ${mySn()}）`,d=>{const ch=hunCh();return[[`以神魂入泉（成功率约${ch}%）`,()=>{G.hunq=1;if(pt(ch)){G.snx=(G.snx||0)+.5;bang('洗魂成功','神识永久+50%','purple');S(`泉水没过眉心的一刹那，你的识海轰然炸开——万千星辰倒灌而入，又一点点沉淀成你自己的东西。不知过了多久，你睁开眼，崖底的每一粒尘埃、每一缕风都清晰如掌纹。神识永久+50%（当前神识 ${mySn()}）。`,'k');bio('洗魂泉中洗炼神魂，识海重开')}else{G.snx=(G.snx||0)+.1;if(!G.wk||G.wk.p<30)G.wk={p:30,y:3};S(`泉水寒彻神魂，你的识海几乎被冻成齑粉！你拼尽最后一丝清明挣出泉面，神魂受创：虚弱（30%）持续3年。所幸识海经此一番淬炼，神识仍永久+10%（当前神识 ${mySn()}）。`,'e')}}],['以玉瓶取一瓶泉水带走',()=>{G.hunq=1;add('P16',2);S('你不敢以神魂相试，只用玉瓶小心盛了一瓶泉水。回到洞府，你以泉水为引炼出两颗【养魂丹】。古泉在你身后无声地干涸了。（养魂丹×2）','g')}],['此地太过凶险，离开',()=>{S('你退出断崖。身后的幽光闪了闪，熄灭了。','p');return null}]]});
 const hunCh=()=>clamp(Math.round(40+(bo('sn')>=.6?20:0)+(G.snb||0)*30+(canEye()?5:0)+((G.gd||0)>=40?5:0)),20,85);
 // ===================== 灵狐报恩 / 寻仇 =====================
-nd('fox0',d=>'密林深处，一头受了重伤的银狐将三只幼崽护在身下，冲你龇着牙。它的皮毛泛着淡淡银光，眼中灵光流转——是一头颇有灵性、离化形不远的银狐。后腿上的伤口很深，像是被猎妖修士的法器所伤。',d=>[['替它疗伤（疗伤丹×1）',()=>{tk('P1');S('银狐警惕地看着你替它敷药，最后，轻轻舔了舔你的手背。','g');gdA(4);later('fox_thank',ri(15,30),{t:1});return null},!hv('P1')],['放它们离开',()=>{S('你退后几步。银狐叼起幼崽，一瘸一拐地消失在密林里，临走前回头看了你一眼。','p');gdA(2);later('fox_thank',ri(20,35),{t:0});return null}],['斩杀母狐，取它的妖丹',()=>{add('W1',3);ST(10*sc(),'灵狐皮毛');S('你取下了七级灵狐的妖丹，剥下银色的皮毛。三只幼崽缩在草丛里瑟瑟发抖，其中一只死死盯着你，眼睛红得像血。（妖丹×3）','e');gdA(-6);later('fox_hate',ri(15,30),{});return null}],...(G.se.includes(1)&&petRoom()?[[`收服一只幼崽${yinT()}`,()=>{sf([[8,clamp(Lp(),1,7)]],.6,{fixed:1,ow:()=>{const o=fOut(8),cub=()=>{if(!petRoom())return 0;const b=mkb(8,1,0);G.bz.push(b);yin();return 1};
+nd('fox0',d=>'密林深处，一头受了重伤的银狐将三只幼崽护在身下，冲你龇着牙。它的皮毛泛着淡淡银光，眼中灵光流转——是一头颇有灵性、离化形不远的银狐。后腿上的伤口很深，像是被猎妖修士的法器所伤。',d=>[['替它疗伤（疗伤丹×1）',()=>{tk('P1');S('银狐警惕地看着你替它敷药，最后，轻轻舔了舔你的手背。','g');gdA(4);later('fox_thank',ri(15,30),{t:1});return null},!hv('P1')],['放它们离开',()=>{S('你退后几步。银狐叼起幼崽，一瘸一拐地消失在密林里，临走前回头看了你一眼。','p');gdA(2);later('fox_thank',ri(20,35),{t:0});return null}],['斩杀母狐，取它的妖丹',()=>{add('W1',3);ST(10*sc(),'灵狐皮毛');S('你取下了七级灵狐的妖丹，剥下银色的皮毛。三只幼崽缩在草丛里瑟瑟发抖，其中一只死死盯着你，眼睛红得像血。（妖丹×3）','e');gdA(-6);later('fox_hate',ri(15,30),{});return null}],...(G.se.includes(1)&&petRoom()?[[`收服一只幼崽${yinT()}`,()=>{sf([[8,clamp(Lp(),1,7)]],.6,{fixed:1,ow:()=>{const o=fOut(8),cub=()=>{if(!petRoom())return 0;const b=mkb(8,1,0);bzAdd(b);yin();return 1};
 if(o=='cp'){const c=cub();S(`烙印没入母狐眉心，它眼中的凶光一点点熄灭，最后只是回头望着草丛里的幼崽，发出一声低低的哀鸣。${c?'你抱起其中一只幼崽，它在你掌心里发抖，却没有咬你。剩下两只幼崽钻进了密林深处，其中一只回头死死盯着你。（母狐与一只1级九尾狐成为你的灵兽）':'你的灵兽袋已再无余地，三只幼崽钻进了密林深处，其中一只回头死死盯着你。（母狐成为你的灵兽）'}`,'e');gdA(-4);later('fox_hate',ri(15,30),{});return}
 if(o=='rl'){const c=cub();S(c?'你解开母狐身上的禁制，从它身下抱走了一只幼崽。母狐踉跄着叼起另外两只幼崽，一步三回头地消失在密林里，那凄厉的哀鸣，在林间回荡了一整夜。（获得1级九尾狐）':'你解开母狐身上的禁制，可已无力再烙印幼崽。母狐叼起幼崽，头也不回地消失在密林里。','e');gdA(c?-2:1);if(c)later('fox_hate',ri(15,30),{});return}
 const c=cub();S(c?'母狐倒在血泊里，至死都护着身下的幼崽。你烙印了其中一只，另外两只幼崽钻进了密林深处——其中一只回头死死盯着你，眼睛红得像血。（获得1级九尾狐，妖丹×3）':'母狐倒在血泊里，至死都护着身下的幼崽。你已无力再烙印幼崽，三只幼崽钻进了密林深处。（妖丹×3）','e');add('W1',3);gdA(-6);later('fox_hate',ri(15,30),{})}})}]]:[])]);
-nd('fox_thank',d=>`一位银发${G.sex?'少年':'少女'}拦在你面前，盈盈一拜：“恩公，${d.t?'当年您为我娘疗伤':'当年您放我们一条生路'}，我娘临终前嘱咐我，此恩必报。”${G.sex?'他':'她'}已经化为人形，眉眼间还带着几分狐的灵动。`,d=>[['收下谢礼',()=>{const q=pool(['A','P','T'],g=>g>=2);gain(q);S(`${G.sex?'他':'她'}奉上一件${inf(q)[0]}${tag(q)}，又化作一道银光，消失在山林间。`,'g');gdA(2)}],...(petRoom()?[[`“若不嫌弃，留在我身边吧。”${yinT()}`,()=>{yin();if(Lp()>=8){const L=Math.min(8,Lp()),b=mkb(8,L,ri(80,150));b.bd=0;b.lim=Math.max(L,Math.min(b.lim,L+2));b.h=Math.round(bH(b)*.5);G.bz.push(b);kitOf(b);S(`${G.sex?'他':'她'}眼睛一亮，化作一道银光没入你的灵兽袋——一只${b.lv}级的九尾狐（人形），从此与你相伴。（仅烙印，只能发挥五成实力；${TA0f()}化形时耗尽了妖力，气血只剩一半，需要休养。）`,'k');bio('灵狐报恩，化形相随')}else{const b=mkb(8,1,0);b.bd=0;G.bz.push(b);S(`${G.sex?'他':'她'}看了看你，轻轻摇头：“恩公修为尚浅，我这身化形的妖力，会压垮你的神识。”说罢，${TA0f()}从怀中抱出一只刚睁眼的小狐狸，放进你的掌心：“这是我的小妹。等她长大，便由她替我报恩。”（获得1级九尾狐。你修到元婴后，化形的灵狐才愿意亲自追随你。）`,'k');bio('灵狐报恩，托付幼妹')}}]]:[])]);
+nd('fox_thank',d=>`一位银发${G.sex?'少年':'少女'}拦在你面前，盈盈一拜：“恩公，${d.t?'当年您为我娘疗伤':'当年您放我们一条生路'}，我娘临终前嘱咐我，此恩必报。”${G.sex?'他':'她'}已经化为人形，眉眼间还带着几分狐的灵动。`,d=>[['收下谢礼',()=>{const q=pool(['A','P','T'],g=>g>=2);gain(q);S(`${G.sex?'他':'她'}奉上一件${inf(q)[0]}${tag(q)}，又化作一道银光，消失在山林间。`,'g');gdA(2)}],...(petRoom()?[[`“若不嫌弃，留在我身边吧。”${yinT()}`,()=>{yin();if(Lp()>=8){const L=Math.min(8,Lp()),b=mkb(8,L,ri(80,150));b.bd=0;b.lim=Math.max(L,Math.min(b.lim,L+2));b.h=Math.round(bH(b)*.5);bzAdd(b);kitOf(b);S(`${G.sex?'他':'她'}眼睛一亮，化作一道银光没入你的灵兽袋——一只${b.lv}级的九尾狐（人形），从此与你相伴。（仅烙印，仍能发挥全部实力；${TA0f()}化形时耗尽了妖力，气血只剩一半，需要休养。）`,'k');bio('灵狐报恩，化形相随')}else{const b=mkb(8,1,0);b.bd=0;bzAdd(b);S(`${G.sex?'他':'她'}看了看你，轻轻摇头：“恩公修为尚浅，我这身化形的妖力，会压垮你的神识。”说罢，${TA0f()}从怀中抱出一只刚睁眼的小狐狸，放进你的掌心：“这是我的小妹。等她长大，便由她替我报恩。”（获得1级九尾狐。你修到元婴后，化形的灵狐才愿意亲自追随你。）`,'k');bio('灵狐报恩，托付幼妹')}}]]:[])]);
 const TA0f=()=>G.sex?'他':'她';
 nd('fox_hate',d=>`月黑风高。一个银发${G.sex?'少年':'少女'}立在你洞府门前，银白的狐尾在身后张开，眼中是化不开的恨意：“还记得密林里那头银狐吗？——还我娘命来！”`,d=>[['迎战',()=>{sf([[8,clamp(Lp()+1,2,13)]],.95,{solo:1,ow:()=>{const o=fOut(8);if(o=='cp'){S('烙印落下的那一刻，银狐眼里的恨意化作了茫然。它跪坐在地上，许久，才低声说：“……我娘当年，也是这样被你收走的吗？”','e');gdA(-1)}else if(o=='rl'){S('你解开了银狐身上的禁制：“当年是我欠你的。走吧。”银狐愣了很久，九尾缓缓收拢，转身消失在夜色里。','p');gdA(3)}else{S('银狐倒在血泊中，眼里的恨意，到死都没有散去。','e');gdA(-2)}}})}],['说出当年的苦衷，求TA放下',()=>{if(pt(30+Math.max(0,G.gd)/3)){S('“苦衷？”银狐笑出了眼泪，九尾缓缓收拢，“……你走吧。从此你我两清。”','p')}else{S('“花言巧语！”狐尾铺天盖地地卷来！','e');sf([[8,clamp(Lp()+1,2,13)]],.95,{solo:1})}}]]);
 
@@ -2243,7 +2295,7 @@ nd('xinmo',d=>'你冲击瓶颈之际，识海中忽然浮现出一个与你一�
 nd('tale0',d=>{const B=(G.bio||[]).filter(b=>!b.t.startsWith('踏上仙途'));d.b=B.length&&pt(60)?pk(B):null;return`醉仙楼里座无虚席。说书先生一拍惊堂木：“今日说一段——${d.b?`${G.n}${d.b.t}的故事！`:'上古大能「青云剑尊」一剑断江的故事！'}”${d.b?'满堂叫好。你端着茶杯，差点呛着——他讲的版本，比真实的离谱了十倍。':''}`},d=>[[`打赏说书先生（${sc()}灵石）`,()=>{ST(-Math.min(G.st,sc()),'打赏说书');const t=ri(0,2);S('说书先生收了赏钱，凑过来压低声音：“客官出手大方，告诉您一个消息——'+['城外乱葬岗下，压着一座古墓。','坊市的赌石坊，最近进了一批好石头。','太虚秘境，快要开了。'][t]+'”','p');later(['tomb0','stone0','rlm0'][t],ri(0,1),{});gdA(1)}],...(d.b?[['上台纠正细节',()=>{S('“不对不对，那天我只砍了三刀，不是三千刀！”满堂哄笑。说书先生倒是灵机一动：“诸位，这就是本尊！”你被热情的听众灌了一夜的酒。','g')}]]:[]),['默默喝完这壶茶',()=>null]]);
 // ===================== 人形灵兽的心事 / 灵兽偷丹 =====================
 nd('pet_free',d=>{const z=G.bz[d.i];return`${pN(z)}化为人形后，常常一个人坐在崖边看云。今日，它终于开口：“主人，我想……去外面的世界看看。”`},d=>{const z=G.bz[d.i];return[['放它自由',()=>{G.bz.splice(G.bz.indexOf(z),1);retEq(z.eq,'临走前，它把你给的法宝还了回来');S(`${pN(z)}向你深深一拜，化作一道流光，消失在天际。`,'p');gdA(2);later('pet_back',ri(8,20),{z});bio(`放${pN(z)}自由`)}],['“你是我的伙伴，不是奴仆。想走就走，想回来就回来。”',()=>{if(pt(70)){S(`${pN(z)}愣了很久，最后坐回你身边：“……那我再陪主人一会儿。”`,'g');pxp(z,Math.round(xn(z.lv)*.5))}else{G.bz.splice(G.bz.indexOf(z),1);retEq(z.eq,'它把你给的法宝留在了石桌上');S(`第二天清晨，${pN(z)}不见了。石桌上留着一片它褪下的羽毛（鳞片）。`,'p');later('pet_back',ri(8,20),{z})}}],['命令它留下',()=>{if(!z.bd&&pt(40)){G.bz.splice(G.bz.indexOf(z),1);retEq(z.eq,'它把你给的法宝扔在了地上');S(`当夜，${pN(z)}挣断了烙印，逃走了。`,'e')}else S(`${pN(z)}低下头，沉默地回到了灵兽袋里。`,'e')}]]},d=>!!G.bz[d.i]);
-nd('pet_back',d=>{const z=d.z;return`洞府外落下一道熟悉的流光——是当年离开的${pN(z)}！它的修为又精进了许多，手里还提着一只沉甸甸的储物袋：“主人，我回来了。外面的世界很大，可是……没有主人。”`},d=>{const z=d.z;return[...(petRoom()?[['欢迎回家',()=>{G.bz.push(z);z.eq=[];kInherit(z.kt,`${pN(z)}带回的储物袋`);S(`${pN(z)}重新回到了你身边。`,'k')}]]:[]),['收下礼物，让它继续去闯荡',()=>{kInherit(z.kt,`${pN(z)}带回的储物袋`);S(`${pN(z)}笑了笑，又化作流光飞走了。`,'p')}]]});
+nd('pet_back',d=>{const z=d.z;return`洞府外落下一道熟悉的流光——是当年离开的${pN(z)}！它的修为又精进了许多，手里还提着一只沉甸甸的储物袋：“主人，我回来了。外面的世界很大，可是……没有主人。”`},d=>{const z=d.z;return[...(petRoom()?[['欢迎回家',()=>{bzAdd(z);z.eq=[];kInherit(z.kt,`${pN(z)}带回的储物袋`);S(`${pN(z)}重新回到了你身边。`,'k')}]]:[]),['收下礼物，让它继续去闯荡',()=>{kInherit(z.kt,`${pN(z)}带回的储物袋`);S(`${pN(z)}笑了笑，又化作流光飞走了。`,'p')}]]});
 nd('pet_eat',d=>{const z=G.bz[d.i];return`你发现储物袋里的【${IT[d.p][0]}】少了一颗——${pN(z)}正鼓着腮帮子缩在角落里装睡，嘴角还沾着药渣。`},d=>{const z=G.bz[d.i];return[['罚它面壁',()=>{S(`${pN(z)}委屈巴巴地面壁去了，可那颗丹药的药力，已经化进了它的身体。`,'p');pxp(z,Math.round(xn(z.lv)*.3))}],['哭笑不得，揉揉它的脑袋',()=>{S(`${pN(z)}眯着眼睛蹭你的手，打了个满是药香的饱嗝。`,'g');pxp(z,Math.round(xn(z.lv)*.3))}]]},d=>!!G.bz[d.i]);
 
 const EV=[
@@ -2265,7 +2317,7 @@ fe(d=>`溪边饮水的${d}察觉到了你，低吼着逼近。`),
 ['你在一处地下秘境寻宝时，忽然地动山摇，碎石如雨——出口被巨石封死了！',()=>[['徒手挖掘',()=>{hurt(.12,'你运起灵力开山劈石，被落石砸中，');if(!G.over){const v=ri(10,20)*sc();ST(v,'被困秘境·掘得灵石矿');S(`挖掘途中竟凿出一条灵石矿脉，你带着${v}块灵石钻出了地面。`,'g')}}],['寻找暗道',()=>{if(pt(50)){const q=lk(2);add(q);S(`你沿着微弱的风声找到一条暗道，尽头竟是一间密室，静静躺着【${inf(q)[0]}】${tag(q)}！`,'g')}else{const g=Math.round(yY()*.8);G.x+=g;S(`暗道四通八达却处处死路，你在地底困了整整一年，闲来只能打坐（修为+${g}）。`,'e');adv(1)}}],...(dlOK()&&DLC[G.dl.k][2]==4?[[`请${nmK(G.dl.k)}搬开巨石`,()=>{S(`${nmK(G.dl.k)}往手心啐了一口，抱住巨石“嘿”地一声，竟把它整个举了起来。“走吧！”`,'g');aff(G.dl.k,3)}]]:[]),...(dlOK()&&DLC[G.dl.k][2]==0?[[`请${nmK(G.dl.k)}出剑`,()=>{S(`${nmK(G.dl.k)}轻叱一声，剑光如虹，巨石一分为二。${TA(G.dl.k)}回头冲你一挑眉：“还愣着？走啊。”`,'g');aff(G.dl.k,3)}]]:[])],null,()=>.7],
 [()=>`你昔日斩杀的恶修中，有人的师兄带着同门寻上门来：“杀我师弟，血债血偿！”来者是${gd(G.enc)}。`,[['迎战',()=>sf(G.enc,1.15)],['破财消灾（交出一半灵石）',()=>{const c=Math.max(1,Math.round(G.st*.5));if(G.st<=0){S('你身无分文，对方冷笑出手！','e');sf(G.enc,1.15);return}ST(-c,'仇家上门·破财消灾');S(`你交出${c}块灵石，对方冷哼一声：“这笔账，日后再算！”`,'e');G.kc=Math.max(0,G.kc-2)}],['敛息遁走',()=>{if(G.hide||pt(35)){S(G.hide?'你本就敛去了气息，对方的神识从你身上一扫而过，竟没能认出你。':'你趁对方叫阵之际，悄然遁入山林。','p');if(!G.hide)G.kc=Math.max(0,G.kc-1)}else{S('你刚一转身便被神识锁定，只得回身应战！','e');sf(G.enc,1.15)}}]],()=>{G.enc=genC(1)},()=>(G.kc||0)>=3?.8:0],
 [()=>`一个贼眉鼠眼的小贩凑上前来，压低声音兜售一张“上古洞府藏宝图”，要价${G.ex.c}灵石。`,[['买下藏宝图',()=>{const c=G.ex.c;if(G.st<c){say('你灵石不够，小贩嫌弃地走开了。');return}ST(-c,'藏宝图');if(pt(45)){S('你按图索骥，竟真找到了一处尘封的洞府！','g');cave()}else{S('你按图来到一处山坳，四周忽然杀声四起——这是一场埋伏！','e');sf(G.enc)}}],['不予理会',()=>say('你瞥了他一眼，径直走开。')]],()=>{G.ex={c:15*sc()};G.enc=genC()},()=>.6],
-[()=>`草丛里传来细弱的呜咽声——一只受伤的${MB[G.ex.i][0]}${tag('B'+G.ex.i)}幼崽蜷成一团，后腿被兽夹夹得鲜血淋漓。`,[['替它疗伤',()=>{const i=G.ex.i;if(hv('P1'))tk('P1');else{const c=10*sc();if(G.st<c){say('你身上既无疗伤丹，也凑不出灵石买药，只能帮它解开兽夹。');return}ST(-c,'救治妖兽幼崽')}if(G.se.includes(1)&&petRoom()){const b=mkb(i,1,ri(1,5));G.bz.push(b);yin();S(`幼崽舔了舔你的手指，眉心浮现一道淡淡的烙印——一只1级${MB[i][0]}自愿认你为主！${yinT()}`,'g')}else{add('W1');S('幼崽伤好后在你脚边蹭了蹭，叼来一枚妖丹作为谢礼，一溜烟跑了。','g')}}],['悄然离开',()=>say('你狠下心肠，转身离去，身后的呜咽声渐渐低了下去。')]],()=>{G.ex={i:wp(MB.map((m,i)=>i),i=>RA['B'+i][1])}},()=>.6],
+[()=>`草丛里传来细弱的呜咽声——一只受伤的${MB[G.ex.i][0]}${tag('B'+G.ex.i)}幼崽蜷成一团，后腿被兽夹夹得鲜血淋漓。`,[['替它疗伤',()=>{const i=G.ex.i;if(hv('P1'))tk('P1');else{const c=10*sc();if(G.st<c){say('你身上既无疗伤丹，也凑不出灵石买药，只能帮它解开兽夹。');return}ST(-c,'救治妖兽幼崽')}if(G.se.includes(1)&&petRoom()){const b=mkb(i,1,ri(1,5));bzAdd(b);yin();S(`幼崽舔了舔你的手指，眉心浮现一道淡淡的烙印——一只1级${MB[i][0]}自愿认你为主！${yinT()}`,'g')}else{add('W1');S('幼崽伤好后在你脚边蹭了蹭，叼来一枚妖丹作为谢礼，一溜烟跑了。','g')}}],['悄然离开',()=>say('你狠下心肠，转身离去，身后的呜咽声渐渐低了下去。')]],()=>{G.ex={i:wp(MB.map((m,i)=>i),i=>RA['B'+i][1])}},()=>.6],
 // ===== 有缘人事件（v1.3.1：有没有道侣都可能触发；情缘上涨放缓、波动加大）=====
 [()=>{const k=G.ex.k,c=DLC[k],t=c[2];return t==0?`断崖边，一位白衣${c[3]}${c[0]}正独战${gd(G.enc)}，剑光虽冷，却已显凌乱。`:t==1?`药谷崖边，${c[3]}${c[0]}踮着脚去够崖顶一株灵草，脚下一滑，险些坠崖！`:t==2?`破庙中，一身红衣的${c[0]}倚墙喘息，衣襟染血；庙外传来喝骂声：“${c[1]?'魔女':'魔头'}，看你往哪逃！”`:t==3?`月夜江畔，一叶孤舟上，${c[3]}${c[0]}正在抚琴，琴声里有说不尽的寂寥。一曲终了，${TA(k)}头也不回地问：“岸上那位，听了这么久，可听出了什么？”`:`山道上，一块万斤巨石轰然滚落，眼看就要砸进山下的村落。${c[3]}${c[0]}大喝一声，竟用肩膀硬生生扛住了巨石，脸憋得通红：“喂！那边那个！搭把手！”`},()=>{const k=G.ex.k,t=DLC[k][2],q=meet;return t==0?[['拔剑相助',()=>{const D=q(k);sf(G.enc,1,{ally:{k,s:D.s,h:Math.round(dlH({k,s:D.s})*.6)},ow:()=>{S(`${nmK(k)}收剑入鞘，第一次正眼看你：“……多谢。我叫${nmK(k)}。”`,'g');ar(k,10,14)}})}],['袖手旁观',()=>{q(k);S(`${nmK(k)}独自斩尽妖兽，冷冷瞥了你一眼，御剑而去。`,'p')}],['悄然离去',()=>say('你不愿招惹是非，绕道而行。')]]:t==1?[['飞身相救',()=>{q(k);if(pt(75)){add('P2',2);S(`你一把将${TA(k)}拉了回来，顺手摘下那株灵草。${nmK(k)}红着脸道谢，赠你回灵丹×2。`,'g');ar(k,8,12)}else{hurt(.1,'你救下了人，自己却擦着崖壁滑落，');if(!G.over){S(`${nmK(k)}手忙脚乱地为你包扎伤口，眼眶都红了。`,'g');ar(k,5,8)}}}],['以灵草相赠',()=>{if(!hv('W0')){say('你囊中并无灵草。');return}tk('W0');q(k);S(`你递上一株灵草，${nmK(k)}又惊又喜：“这……这正是我要找的！”`,'g');ar(k,10,14)}],['离开',()=>say('你远远看了一眼，转身离开。')]]:t==3?[['“琴声里，有一个人在等另一个人。”',()=>{q(k);S(`琴声戛然而止。${nmK(k)}终于回过头来，月光下，${TA(k)}的眼睛亮得惊人：“……你是第一个听懂的人。”`,'g');ar(k,11,15)}],['“好琴，好曲，就是太苦了。”',()=>{q(k);S(`${nmK(k)}轻轻笑了一声：“苦？或许吧。”${TA(k)}拨了一个轻快的音，像是在回应你。`,'g');ar(k,6,9)}],['“听不懂，但很好听。”',()=>{q(k);S(`${nmK(k)}愣了一下，忍不住笑出声来：“……倒是个实在人。”`,'g');ar(k,4,7)}],['悄然离开',()=>say('你没有惊扰抚琴人，悄然离开。身后的琴声，响了很久。')]]:t==4?[['运起全身灵力帮TA扛住',()=>{q(k);hurt(.08,'万斤巨石压得你骨骼咯吱作响，');if(G.over)return;S(`你们一起把巨石推到了路边。${nmK(k)}一屁股坐在地上，冲你竖起大拇指：“好样的！我叫${nmK(k)}，你这个朋友我交定了！”`,'g');ar(k,10,14)}],['用法术把巨石轰碎',()=>{q(k);if(pt(60)){S(`你一道法术轰碎了巨石。${nmK(k)}眨巴着眼睛看你，又看看自己发红的肩膀：“……早说你会这个啊！”`,'g');ar(k,6,10)}else{S(`法术炸偏了，碎石劈头盖脸砸了${nmK(k)}一身。${TA(k)}顶着一头石灰瞪你：“你是来帮忙的还是来捣乱的？！”`,'e');ar(k,2,4)}}],['袖手旁观',()=>{q(k);S(`${nmK(k)}独自把巨石扛到了路边，经过你身边时，狠狠瞪了你一眼。`,'p')}]]:[['替'+TA(k)+'挡下追兵',()=>{const D=q(k);sf(G.enc,1,{ally:{k,s:D.s,h:Math.round(dlH({k,s:D.s})*.4)},ow:()=>{S(`${nmK(k)}擦去嘴角血迹，似笑非笑地看着你：“正道中人救魔修？有意思……这份情，我记下了。”`,'g');ar(k,12,16)}})}],['指一条小路',()=>{q(k);S(`你朝后山一指。${nmK(k)}深深看你一眼，身影消失在夜色里。`,'g');ar(k,6,9)}],['揭发'+TA(k)+'的行踪',()=>{const D=q(k);D.st=-1;D.f=0;const v=20*sc();ST(v,'揭发魔修·赏金');S(`追兵扑进破庙，${nmK(k)}拼死突围而去，临走前回头看了你一眼——那眼神，你这辈子都忘不了。（获得赏金${v}灵石）`,'e')}]]},()=>{const u=unmet();G.ex={k:pk(u)};const t=DLC[G.ex.k][2];G.enc=t==0?genB():t==2?genC(0,ri(1,2)).map(e=>{e[2]=['青云宗','天剑门','玄天观'][ri(0,2)]+'弟子'+e[2].slice(-2);return e}):null},()=>unmet().length?(G.dl?.5:1):0],
 [()=>{const k=G.ex.k,v=G.ex.v;return v==0?`坊市里偶遇${nmK(k)}，${TA(k)}正盯着一件【${inf(G.ex.q)[0]}】${tag(G.ex.q)}出神，摊主要价${G.ex.c}灵石。`:v==1?`月下松间，${nmK(k)}与你对坐品茶，忽然问道：“修道之人，你觉得最要紧的是什么？”`:v==2?`兽潮来袭，${nmK(k)}与你背靠背而立：“喂，别拖后腿。”来的是${gd(G.enc)}。`:`${nmK(k)}寻到一处上古遗迹的入口，回头看你：“里面机关重重……敢不敢一起进去？”`},()=>{const k=G.ex.k,v=G.ex.v,t=DLC[k][2];return v==0?[['买下相赠',()=>{const c=G.ex.c;if(G.st<c){say('你摸了摸干瘪的储物袋，只得作罢。');return}ST(-c,`赠礼·${nmK(k)}`);{const q0=G.np[k];kadd(kitOf(q0,q0.s/3|0),G.ex.q);kLog(q0.kt,`收到你赠的【${inf(G.ex.q)[0]}】`)}if(G.ex.lk){S(`${nmK(k)}接过${inf(G.ex.q)[0]}，眼睛一亮，嘴上却说：“谁要你破费。”（已放进${TA(k)}的储物袋）`,'g');ar(k,10,14)}else{S(`${nmK(k)}收下了【${inf(G.ex.q)[0]}】，只淡淡道了声谢——看来这并非${TA(k)}心头所好。（已放进${TA(k)}的储物袋）`,'p');ar(k,1,3)}}],['陪'+TA(k)+'闲逛',()=>{S(`你陪${nmK(k)}逛了一整天坊市，${TA(k)}话不多，却一直走在你身侧。`,'g');ar(k,3,6)}],['寒暄几句',()=>{say(`你与${nmK(k)}寒暄几句便各自散去。`);aff(k,1)}]]:v==1?ANS.map((a,j)=>[a,()=>{const c=ANSC[t][j];S(c==2?`${nmK(k)}${ANSG[t]}`:c==1?`${nmK(k)}不置可否，只是轻轻点了点头。`:`${nmK(k)}${ANSB[j]}`,c==2?'g':c==1?'p':'e');c==2?ar(k,7,11):c==1?aff(k,1):ar(k,-6,-2)}]):v==2?[['并肩迎战',()=>{const D=G.np[k];sf(G.enc,1,{ally:{k,s:D.s,h:dlH({k,s:D.s})},ow:()=>{S(`兽潮退去，${nmK(k)}背靠着你喘息，许久才低声道：“……你还不错。”`,'g');ar(k,9,13)}})}],['各自突围',()=>{hurt(.05,'你独自杀出一条血路，');if(!G.over){S(`${nmK(k)}看你的眼神多了几分轻视。`,'e');ar(k,-8,-4)}}]]:[['一同进去',()=>{if(pt(60)){const q=lk(1);add(q);S(`你们互为照应，一路破开机关，在遗迹深处寻得【${inf(q)[0]}】${tag(q)}。${nmK(k)}难得笑了。`,'g');ar(k,6,10)}else{hurt(.1,`机关骤发，${nmK(k)}一把将你推开，自己却被擦伤；你也没能全身而退，`);if(!G.over){S(`你为${TA(k)}包扎伤口时，${TA(k)}的耳根悄悄红了。`,'g');ar(k,4,7)}}}],['婉言谢绝',()=>{S(`${nmK(k)}撇撇嘴：“胆小鬼。”`,'p');aff(k,-3)}]]},()=>{const m=others().filter(i=>!ready(i));const k=wp(m,i=>1+G.np[i].f/8);G.ex={k,v:ri(0,3)};if(G.ex.v==0){const c=pk(['A','P','T','S']);G.ex.q=pool([c],g=>g<=2);G.ex.c=P$(G.ex.q);G.ex.lk=c==LIKE[DLC[k][2]]}if(G.ex.v==2)G.enc=genB()},()=>others().some(i=>!ready(i))?(G.dl?1.2:4):0],
@@ -2414,7 +2466,7 @@ const cnt=cs=>Object.keys(G.iv).filter(k=>cs.includes(k[0])).reduce((x,k)=>x+G.i
 const RS=(h,t,bs,c='')=>`<div class="rw sr${c}"><div class="si"><b>${h}</b><p>${t}</p></div><div class="sb">${bs}</div></div>`,BB=(t,f,d=0,c='buy')=>`<button class="${c}" onclick="${f}"${d?' disabled':''}>${t}</button>`;
 const R=(h,t,x='')=>`<div class="rw"><div><b>${h}</b><p>${t}</p></div>${x}</div>`,B=(t,f,d=0)=>`<button class="s" onclick="${f}"${d?' disabled':''}>${t}</button>`,BC=(...a)=>`<div class="bc">${a.join('')}</div>`,no='<p class="no">暂无</p>';
 const tv=z=>{const M=MB[z.i],r=M[6].filter(s=>s.length>2).map(s=>`${NK[s[1]]}${Math.round(sv(s,z.lv,M[1]))}${s[1]=='po'?'%生命/回合':'%'}`);if(z.i==1)r.push(`寻宝${trP(z.lv)}%`);if(z.i==5)r.push(`回复${8+z.lv}%`);if(z.i==6)r.push(`护盾${10+1.5*z.lv}%`);if(z.i==10)r.push('必定双倍伤害');if(z.i==16)r.push('俯冲借速增伤');if(z.i==17)r.push(`回复${10+z.lv}%`);if(z.i==18)r.push(`群疗${8+z.lv}%`);if(z.i==19)r.push(`群盾${10+z.lv}%，免疫1回合`);if(z.i==20)r.push('攻击为神识攻击');return r.join('，')||'看穿迷障'};
-const bp=(z,x)=>{const M=MB[z.i];return R(`${pNF(z)}${z.lv>=8?'<span class="rt rtH">人形</span>':''}${tag('B'+z.i)}　${z.lv}级（${lvl(z.lv)}）`,`生命：${Math.max(0,Math.round(z.h))}/${bH(z)}　速度：${bsp(z.i,z.lv)}　神识：${snOf(be(z))}　寿元：${z.ag||0}/${pLz(z)}岁${oldW(z.ag||0,pLz(z))?' <b style="color:var(--hp)">寿元将尽</b>':''}　修炼：${z.lv>=13?'已满级':z.xp+'/'+xn(z.lv)} 等级上限：${pLv(z)}级${z.limR?'（天资所限）':''}<br>自动修炼：${z.lv>=13?'已满级':`每年约+${Math.round(xn(z.lv)*pcr(z))}（${pcrT(z)}）`}<br>契约：${z.bd?'滴血认主（完美发挥）':'仅烙印（只发挥5层实力）'}<div class="pif" style="margin-top:4px"><label>名字<input id="pnm" maxlength="8" value="${z.nm||''}" placeholder="给${M[0]}起个名字（1～8字）"><button class="s" onclick="pRen(${x})">✏ 命名</button></label>${G.pne?`<p class="pie">${G.pne}</p>`:''}</div><br>神通「${M[4]}」：${M[5]}<br>当前：${tv(z)}${bst(z)}`)+`<div class="ch">${B(z.d?'收回':dN()>=dmax()?'出战（已满）':'出战',`act(()=>dep(${x}))`,!!C||(!z.d&&dN()>=dmax()))}${z.bd?'':B(`滴血认主（余${bq()}）`,`act(()=>bond(${x}))`,!!C||bq()<1)}${z.bd?'':B(`出售${bv(z)}`,`act(()=>sellB(${x}))`,!!C)}</div>${eqUI(z.eq,k=>`eqP(${x},'${k}')`,j=>`uneqP(${x},${j})`)}${petKitUI(z,x)}${hv('P12')&&z.lv<13?`<div class="ch">${B(`喂逆天改命丹×${hv('P12')}`,`act(()=>feedNT(${x}))`,!!C)}</div>`:''}<div class="lb">${z.lv>=13?'已臻13级，无需再喂养':z.lv>=pLv(z)&&z.xp>=xn(z.lv)-1?`已达等级上限${pLv(z)}级（主人对应等级+1）`:'喂养培养（距下一级还需'+(xn(z.lv)-z.xp)+'，每次喂养最多升1级）'}</div><div class="ch">${(()=>{const lk=z.lv>=13||z.lv>=pLv(z)&&z.xp>=xn(z.lv)-1;return B(`灵石${fcost(z)}（+${fcost(z)}）`,`act(()=>feed(${x},'$'))`,G.st<fcost(z)||lk)+['W0','W2','W1'].map(w=>B(`${IT[w][0]}×${hv(w)}（+${FP[w]}%）`,`act(()=>feed(${x},'${w}'))`,!hv(w)||lk)).join('')})()}</div>${petPills().length?`<div class="lb">喂丹药（下品+20%、中品+35%、上品+60%、极品+100%；今年已炼化${pyN(z)}/${PYL}颗；延寿丹、万年灵芝、养魂丹、九窍玲珑丹另有奇效，不占次数）</div><div class="ch">${petPills().map(k=>{const sp=FSP.includes(k);return B(`${IT[k][0]}×${hv(k)}（${k=='P14'?'寿元+25':k=='P15'?'寿元+60':k=='P16'?'神识+15%':k=='P18'?'神识+40%':'+'+FPP[rar(k)[0]]+'%'}）`,`act(()=>feed(${x},'${k}'))`,sp?(k=='P14'&&(z.lbn||0)>=3||k=='P15'&&z.lzn||k=='P18'&&z.snq):(z.lv>=13||pyN(z)>=PYL||z.lv>=pLv(z)&&z.xp>=xn(z.lv)-1))}).join('')}</div>`:''}</div>`};
+const bp=(z,x)=>{const M=MB[z.i];return R(`${pNF(z)}${z.lv>=8?'<span class="rt rtH">人形</span>':''}${tag('B'+z.i)}　${z.lv}级（${lvl(z.lv)}）`,`生命：${Math.max(0,Math.round(z.h))}/${bH(z)}　速度：${bsp(z.i,z.lv)}　神识：${snOf(be(z))}　寿元：${z.ag||0}/${pLz(z)}岁${oldW(z.ag||0,pLz(z))?' <b style="color:var(--hp)">寿元将尽</b>':''}　修炼：${z.lv>=13?'已满级':z.xp+'/'+xn(z.lv)} 等级上限：${pLv(z)}级${z.limR?'（天资所限）':''}<br>自动修炼：${z.lv>=13?'已满级':`每年约+${Math.round(xn(z.lv)*pcr(z))}（${pcrT(z)}）`}<br>契约：${z.bd?'滴血认主（实力+10%）':'仅烙印（全部实力）'}<div class="pif" style="margin-top:4px"><label>名字<input id="pnm" maxlength="8" value="${z.nm||''}" placeholder="给${M[0]}起个名字（1～8字）"><button class="s" onclick="pRen(${x})">✏ 命名</button></label>${G.pne?`<p class="pie">${G.pne}</p>`:''}</div><br>神通「${M[4]}」：${M[5]}<br>当前：${tv(z)}${bst(z)}`)+`<div class="ch">${B(z.d?'收回':dN()>=dmax()?'出战（已满）':'出战',`act(()=>dep(${x}))`,!!C||(!z.d&&dN()>=dmax()))}${z.bd?'':B(`滴血认主（余${bq()}）`,`act(()=>bond(${x}))`,!!C||bq()<1)}${z.bd?'':B(`出售${bv(z)}`,`act(()=>sellB(${x}))`,!!C)}</div>${eqUI(z.eq,k=>`eqP(${x},'${k}')`,j=>`uneqP(${x},${j})`)}${petKitUI(z,x)}${hv('P12')&&z.lv<13?`<div class="ch">${B(`喂逆天改命丹×${hv('P12')}`,`act(()=>feedNT(${x}))`,!!C)}</div>`:''}<div class="lb">${z.lv>=13?'已臻13级，无需再喂养':z.lv>=pLv(z)&&z.xp>=xn(z.lv)-1?`已达等级上限${pLv(z)}级（主人对应等级+1）`:'喂养培养（距下一级还需'+(xn(z.lv)-z.xp)+'，每次喂养最多升1级）'}</div><div class="ch">${(()=>{const lk=z.lv>=13||z.lv>=pLv(z)&&z.xp>=xn(z.lv)-1;return B(`灵石${fcost(z)}（+${fcost(z)}）`,`act(()=>feed(${x},'$'))`,G.st<fcost(z)||lk)+['W0','W2','W1'].map(w=>B(`${IT[w][0]}×${hv(w)}（+${FP[w]}%）`,`act(()=>feed(${x},'${w}'))`,!hv(w)||lk)).join('')})()}</div>${petPills().length?`<div class="lb">喂丹药（下品+20%、中品+35%、上品+60%、极品+100%；今年已炼化${pyN(z)}/${PYL}颗；延寿丹、万年灵芝、养魂丹、九窍玲珑丹另有奇效，不占次数）</div><div class="ch">${petPills().map(k=>{const sp=FSP.includes(k);return B(`${IT[k][0]}×${hv(k)}（${k=='P14'?'寿元+25':k=='P15'?'寿元+60':k=='P16'?'神识+15%':k=='P18'?'神识+40%':'+'+FPP[rar(k)[0]]+'%'}）`,`act(()=>feed(${x},'${k}'))`,sp?(k=='P14'&&(z.lbn||0)>=3||k=='P15'&&z.lzn||k=='P18'&&z.snq):(z.lv>=13||pyN(z)>=PYL||z.lv>=pLv(z)&&z.xp>=xn(z.lv)-1))}).join('')}</div>`:''}</div>`};
 const row=k=>{const c=k[0],q=IT[k],b=[];
 if('STMZF'.includes(c))b.push(B('参悟',`act(()=>study('${k}'))`,!!C));
 if(c=='P')b.push(B('服用',`act(()=>eat('${k}'))`,pdis(k)));
@@ -2437,7 +2489,7 @@ sec('秘术',li(G.se.map(i=>`<b>${SE[i][0]}</b>${tag('T'+i)}${i>=5&&C.su[i]||i==
 sec('阵法',li(G.zf.map(i=>{const z=ZF[i],za=C.za[i]||0,ms=za?'':zMiss(i);return`<b>${z[0]}</b>${tag('Z'+i)} ${za?`阵势运转中（剩${za}回合）`:ms?`<span style="color:var(--hp)">缺${ms}</span>`:'材料已备齐'}<br><small>${FZ(z[3])}</small>`})));
 const af=Object.keys(G.iv).filter(k=>k[0]=='A').sort();sec('储物袋中的法宝',li(af.map(k=>{const a=AF[+k.slice(1)],cd=C.cd['a'+k.slice(1)]||0;return`<b>${a[0]}</b>${tag(k)}×${hv(k)}${cd?`（冷却${cd}）`:''}<br><small>${a[2]}</small>`})))}
 else{const isP=!!U.r,D=U.D,mine=canEq(U);
-if(isP){const z=U.r,M=MB[z.i];L.push(R(`${pNF(z)}${z.lv>=8?'<span class="rt rtH">人形</span>':''}${tag('B'+z.i)}　${z.lv}级（${lvl(z.lv)}）`,`${hp}<br>契约：${z.bd?'滴血认主（完美发挥）':'仅烙印（五成实力）'}${st?'<br>'+st:''}`));sec('天赋神通',li([`<b>「${M[4]}」</b>${M[5]}<br><small>当前：${tv(z)}</small>`]))}
+if(isP){const z=U.r,M=MB[z.i];L.push(R(`${pNF(z)}${z.lv>=8?'<span class="rt rtH">人形</span>':''}${tag('B'+z.i)}　${z.lv}级（${lvl(z.lv)}）`,`${hp}<br>契约：${z.bd?'滴血认主（实力+10%）':'仅烙印（全部实力）'}${st?'<br>'+st:''}`));sec('天赋神通',li([`<b>「${M[4]}」</b>${M[5]}<br><small>当前：${tv(z)}</small>`]))}
 else{const c=DLC[D.k],T0=dlS(D);L.push(R(`${c[0]}<span class="rt rtL">${D===G.dl?'道侣':'同伴'}</span>　${lab(D.s)}　${D.r?lrT(D.r):''}`,`${hp}<br>${c[3]}·${T0.n}${st?'<br>'+st:''}`));sec('流派天赋',li([T0.tl]));sec('法术',li(T0.sp.map(i=>`<b>${SP[i][0]}</b>${tag('S'+i)}<br><small>${SP[i][2]}</small>`)))}
 if(U.kt)L.push(kitHTML(U.kt,U.dl?dlS(U.D).sp:[],1));
 const eq=U.eq||[];if(mine){const bag=Object.keys(G.iv).filter(k=>k[0]=='A').sort();
@@ -2479,7 +2531,7 @@ else if(k=='help'){tt='玩法说明';h=`<div class="hp"><h3>🎯 目标</h3><p>�
 <h3>⏳ 时间怎么流逝</h3><p>· <b>打坐修炼</b>：过一年，修为稳定增长，回复气血灵力。<br>· <b>外出历练</b>：每次三个月（4次为一年），触发剧情、战斗与奇遇，修为少量增长。<br>· <b>尝试突破</b>：修为圆满后才能突破，耗时一年；失败会损失修为并受伤。<br>· <b>炼丹炼器</b>：每开一炉三个月起，修为只有少许增长。</p>
 <h3>📜 剧情与抉择</h3><p>紫色框是剧情岔路口，你的选择会立刻改变下一幕，也可能在几十年后以另一个故事回来。你认识的人也在过自己的人生——他们会相识、结拜、相爱、反目，消息见「人物志 · 江湖传闻」。</p>
 <h3>⚔ 战斗</h3><p>回合制，按速度依次出手。默认攻击血量最低的敌人，点击敌人可锁定目标。法术耗灵力，法宝有冷却，秘术多为每场限次——它们和普攻一样各占一次出手；丹药服用不占出手，但同一场里服得越多药力越弱。不同来源的同类效果会叠加。开启「手下留情」后，致命一击会改为封禁敌人，战后决定其生死（学会搜魂术还能读取其功法）；可在 ⚙ 设置中设为默认开启。学会天眼通后，遇敌时能看出对方修为比你高还是低（只能看穿神识比你弱的人）。战斗中没有逃跑按钮，只有血影遁、燃魂疾影能脱身。</p>
-<h3>🐾 灵兽与同伴</h3><p>学会驭兽烙印后，可把气血低于10%的妖兽收为灵兽（一生次数有限）。灵兽8级化为人形，会自己修炼、收集宝物。可在灵兽袋中给灵兽起名字。道侣、金兰、徒弟都会与你并肩作战；你可以把主修、法术、秘术玉简与丹药、法宝赠给他们，他们参悟后会在战斗中使用。</p>
+<h3>🐾 灵兽与同伴</h3><p>学会驭兽烙印后，可把气血低于10%的妖兽收为灵兽，不限数量。灵兽8级化为人形，会自己修炼、收集宝物。可在灵兽袋中给灵兽起名字。道侣、金兰、徒弟都会与你并肩作战；你可以把主修、法术、秘术玉简与丹药、法宝赠给他们，他们参悟后会在战斗中使用。</p>
 <h3>💞 情缘与道心</h3><p>情缘达到70且相处5次以上，对方会向你表白。道心记录你的善恶：魔性深重会招来心魔劫与正道追杀，侠义之名则会让人记住你。</p>
 <h3>🔥 炼丹炼器</h3><p>可选的技艺之路：入门后一炉炉积累熟练度，品级上限受境界限制。顶级丹药法宝需要上古丹方、天地灵物，成功率极低。也可以请精通此道的道侣好友代炼。</p>
 <h3>👁 神识之道</h3><p>神识决定查探与神识攻击的强弱。专修神识的修士可以走「神识流」：主修《紫府养神经》或极稀有的《太虚炼神诀》（普攻化为神识攻击，无视护盾），再寻觅养魂丹、九窍玲珑丹、太虚魂灯与一生一次的「洗魂泉」机缘——神识越强，神识刺、噬魂钉、摄魂术越致命。</p>
@@ -2490,7 +2542,14 @@ else if(k=='set'){tt='设置';const th=(document.documentElement.dataset&&docume
 h=`<h3>⛓ 手下留情</h3><label class="mc"><input type="checkbox"${G.mcd?' checked':''} onchange="G.mcd=this.checked?1:0;draw()"><span>每场战斗默认开启手下留情<small>开启后，致命一击会改为封禁敌人，战后由你处置；切磋不受影响。战斗中也可以随时临时切换。</small></span></label>
 <h3>◐ 主题</h3><div class="tabs">${[['','跟随系统'],['light','亮色'],['dark','暗色']].map(([v,n])=>`<button class="${th==v?'on':''}" onclick="setThm('${v}')">${n}</button>`).join('')}</div>
 <h3>✨ 特效</h3><div class="tabs">${[['1','华丽'],['0','简洁']].map(([v,n])=>`<button class="${((()=>{try{return localStorage.getItem('xxfx')||'1'}catch(e){return'1'}})())==v?'on':''}" onclick="setFx('${v}')">${n}</button>`).join('')}</div><p class="no">华丽：只在关键时刻播放——突破天光、收服与胜利的粒子光环、道侣花瓣、险境震屏。简洁：关闭这些特效（更省电）。系统开启「减弱动态效果」时自动简洁。</p>
-<h3>💾 存档</h3><p class="no">进度在每次操作后自动保存在本机浏览器中。清除浏览器数据会丢失存档。</p>`}
+<h3>💾 存档</h3><p class="no">进度在每次操作后自动保存在本机浏览器中。清除浏览器数据会丢失存档；版本更新时会自动延续旧存档，不会清空。</p>
+<div class="ch">${B('生成存档码','doExport()')}${EXPC?B('📋 复制到剪贴板','copyExport()'):''}</div>
+${EXPC?`<textarea id="expta" readonly style="width:100%;min-height:70px;margin-top:6px;font-size:10.5px;word-break:break-all" onclick="this.select()">${EXPC}</textarea><p class="no">把这段文字保存起来，或发到另一台设备上，在下方「导入存档」里粘贴即可继续修行。</p>`:''}
+${EXPMSG?`<p class="pie">${EXPMSG}</p>`:''}
+<h3>📥 导入存档</h3><p class="no">粘贴从其他设备导出的存档码，将会<b>覆盖当前这一世的进度</b>，请确认后再操作。</p>
+<textarea id="impta" placeholder="粘贴存档码到这里" style="width:100%;min-height:70px;font-size:10.5px;word-break:break-all"></textarea>
+<div class="ch">${B('导入存档','doImport()')}</div>
+${IMPMSG?`<p class="pie">${IMPMSG}</p>`:''}`}
 else if(k=='mcH'){tt='手下留情与封禁';h=`<div class="hp"><p><b>没开启</b>：你和同伴的攻击照常致命，敌人气血归零即阵亡。</p><p><b>开启后</b>：只有在「这一击会打死敌人」时才生效——敌人不会死，而是被<b>⛓封禁</b>：经脉被封、四肢被缚，<b>无法行动，也不能被任何人治疗</b>。</p><p>敌人全部倒下或被封禁后，战斗进入<b>战后处置</b>，你逐个决定：斩杀、收缴储物袋后放走、直接放走、驭兽烙印（妖兽）、搜魂（需学会搜魂术，魔道）。</p><p>持续伤害（燃烧、中毒）与斩仙飞刀同样遵守手下留情。切磋比试中不能使用。</p><p>「默认开启」勾选后，以后每场战斗开始时自动开启；也可以在右上角 ⚙ 设置中修改。</p></div>`}
 else if(k=='o'){tt='战斗规则';h=R('① 出手顺序','每回合开始时，按全场单位的<b>当前速度</b>从快到慢排好出手队列（顶部那一行），速度相同者同时出手。疾速、迟缓等变化从<b>下一回合</b>起生效。')+R('② 一次出手','施展一门法术、祭出一件法宝（包括灵兽、同伴佩戴的法宝）、施展一门秘术、布下一座阵法、普攻，各占<b>一次出手</b>；<b>服用丹药不占出手</b>，可在出手前随时服用，但同一场战斗里每多服一颗药力就打一次折扣（100%→75%→56%→42%……最低10%）。敌我双方完全相同。')+R('③ 多次出手','速度达到对方阵营最快者的<b>2倍</b>，本回合可出手2次；达到<b>3倍</b>可出手3次。')+R('④ 锁定目标','我方默认攻击敌方<b>剩余血量比例最低</b>的一员；点击敌人可手动锁定，再点一次取消。敌方同样优先攻击我方血量比例最低的单位。')+R('⑤ 回合结束','所有人出手后，结算燃烧、中毒等持续伤害与状态回合数，每人回复5点灵力（同伴、敌人的灵力上限为100），然后进入下一回合。')+R('⑥ 效果叠加','不同法术、法宝、秘术、丹药带来的同类效果（强化、虚弱、疾速、迟缓、燃烧、中毒、护盾、治疗）<b>叠加生效</b>；同一来源重复施加只刷新回合。')+R('⑦ 手下留情与封禁','没开启时，致命一击照常击杀敌人。开启后，你和同伴（含持续伤害、斩仙飞刀）的<b>致命一击</b>不会杀死敌人，而是将其<b>封禁</b>（无法行动、不能被治疗）；可勾选「默认开启」。来敌全部倒下或被封禁后，战斗结束，你逐个决定封禁者的生死。')+R('⑧ 胜负','击败全部敌人即胜利；你的气血归零即死亡（涅槃、九转还魂丹、金兰舍命可能救你一命）。战斗中没有逃跑按钮，只有血影遁、燃魂疾影能脱身。')+(C?R('当前速度',allU().map(u=>`${nmU(u)}：${SPD(u)}（本回合出手${nAct(u)}次）`).join('<br>')):'')}
 else if(k=='p'){if(G.sa!==G.age)shopGen();tt='坊市';const sh=G.slk?[G.slk,...G.shop.filter(q=>q!=G.slk)]:G.shop;
@@ -2602,7 +2661,7 @@ $('ac').innerHTML=G.over?b(G.over==2?'再入轮回，重修一世':'转世重生
 :!G.lr?`<p class="no">仙途未启：先定下名字、性别，并测出满意的灵根（可无限重测）。踏上仙途后三者都不能再改。</p>`+b('🔮 入门：定名测灵',"po('lr')",'p one')
 :b(`🧘 打坐修炼<small>耗时一年 · 修为+${sitG()}</small>`,'act(sit)')+b(`🗺 外出历练<small>三个月 · 本年第${(G.ec||0)+1}/4次</small>`,'act(go)')+b(`⚡ 尝试突破<small>${!full?`修为${Math.floor(G.x/n*100)}%，未圆满`:rate<0?'已撞上天命瓶颈':`成功率约${rate}% · 耗时一年`}</small>`,'act(bt)',full&&rate>=0?'p':'',!full)+b('🔥 丹房器房<small>炼丹 · 炼器 · 请人代炼</small>',"po('cr')");
 if(G.over&&$('dg').open)$('dg').close();else rp();
-try{localStorage.setItem('xx',JSON.stringify(G))}catch(e){}}
+(()=>{try{const data=JSON.stringify(G);const prev=localStorage.getItem('xx');localStorage.setItem('xx',data);if(prev)try{localStorage.setItem('xx_bak',prev)}catch(e3){}if(G.svErr)G.svErr=0}catch(e){if(!G.svErr){G.svErr=1;S('⚠️ 存档保存失败——可能是浏览器存储已满或处于隐私模式，刚才的改动没能保存下来。建议尽快在「⚙ 设置」里生成一份存档码备份。','e')}}})()}
 $('dg').onclose=()=>{PO=null};$('dg').onclick=e=>{if(e.target==e.currentTarget)e.currentTarget.close()};
 try{const t=localStorage.getItem('xxt');if(t&&document.documentElement.dataset)document.documentElement.dataset.theme=t}catch(e){}
 load();draw();try{fxInit()}catch(e){}
