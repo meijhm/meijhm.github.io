@@ -514,7 +514,7 @@
 }</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>互动小说 · 文字修仙 v2.3.1</title>
-<style nonce="LYQ7VTYLRPgpIRXcjCeQBw==">
+<style nonce="PZaKxk+kkHNm76wqy4NA0A==">
 :root{--bg:#ece5d6;--bg2:#e3dac6;--cd:rgba(255,251,242,.78);--cds:rgba(255,251,242,.94);--c2:rgba(92,72,38,.065);--ink:#29251e;--dm:#7a6f5f;--jd:#2c7a6a;--gd:#9c6f18;--ln:rgba(120,92,44,.2);--hp:#b4432d;--mp:#386ca6;--pu:#7650b8;--gl:rgba(156,111,24,.28);--sh:0 10px 28px -14px rgba(70,50,20,.35),0 1px 2px rgba(70,50,20,.08);--mt1:rgba(90,78,58,.10);--mt2:rgba(70,60,44,.16);color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1017;--bg2:#0f1822;--cd:rgba(19,29,39,.74);--cds:rgba(19,29,39,.96);--c2:rgba(255,255,255,.045);--ink:#e7ece6;--dm:#8ea1a3;--jd:#5fd2b9;--gd:#e4c06f;--ln:rgba(228,192,111,.15);--hp:#e2674f;--mp:#5ba8ea;--pu:#b48df2;--gl:rgba(228,192,111,.3);--sh:0 14px 34px -16px rgba(0,0,0,.75),0 1px 2px rgba(0,0,0,.3);--mt1:rgba(60,110,120,.12);--mt2:rgba(30,60,72,.35);color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0a1017;--bg2:#0f1822;--cd:rgba(19,29,39,.74);--cds:rgba(19,29,39,.96);--c2:rgba(255,255,255,.045);--ink:#e7ece6;--dm:#8ea1a3;--jd:#5fd2b9;--gd:#e4c06f;--ln:rgba(228,192,111,.15);--hp:#e2674f;--mp:#5ba8ea;--pu:#b48df2;--gl:rgba(228,192,111,.3);--sh:0 14px 34px -16px rgba(0,0,0,.75),0 1px 2px rgba(0,0,0,.3);--mt1:rgba(60,110,120,.12);--mt2:rgba(30,60,72,.35);color-scheme:dark}
@@ -906,7 +906,7 @@ h1{font-size:14px;letter-spacing:.18em;gap:6px}h1 small{display:none}.seal{width
 </head>
 <body>
 <div id="app">
-<header id="top"><div class="tb l"><button onclick="po('help')" title="玩法说明">❓ 玩法</button></div><h1><span class="tt">互动小说</span><small>文字修仙 · v2.3.7</small></h1><div class="tb r"><button onclick="po('set')" title="设置">⚙ 设置</button></div></header>
+<header id="top"><div class="tb l"><button onclick="po('help')" title="玩法说明">❓ 玩法</button></div><h1><span class="tt">互动小说</span><small>文字修仙 · v2.3.9</small></h1><div class="tb r"><button onclick="po('set')" title="设置">⚙ 设置</button></div></header>
 <div id="hd">
 <div id="nb"><section class="cd" id="stat"><div id="who"></div><div id="bars"></div><div id="kv"></div></section><nav class="cd" id="rt" aria-label="菜单"></nav></div>
 <section class="cd" id="bt"><div id="ordA"></div><div class="bf"><div class="bs" id="cbA"></div><div class="bs" id="cbE"></div></div></section>
@@ -917,7 +917,7 @@ h1{font-size:14px;letter-spacing:.18em;gap:6px}h1 small{display:none}.seal{width
 <div id="tst"></div>
 <dialog id="dg"><div class="dh"><b id="dtt"></b><button class="dx" aria-label="关闭" title="关闭" onclick="$('dg').close()">✕</button></div><div id="dc"></div></dialog>
 <script>
-const SAVEV=45,RN=['炼气','筑基','金丹','元婴','化神'],SN=['初期','中期','后期'],LIFE=[90,200,500,1200,3000],YR=[2,5,12,30,80],SC=[1,3,9,27,81],NM=['玄清子','陆长生','云无心','柳青岚','白九霄','苏慕尘'],NG={wk:'虚弱',bn:'燃烧',bl:'致盲',po:'中毒',pa:'麻痹',ch:'魅惑',sw:'迟缓'},NK={bn:'燃烧',bn2:'燃烧',bl:'致盲',po:'中毒',pa:'麻痹',ch:'魅惑',cr:'暴击',th:'雷罚麻痹',dr:'虚弱',qs:'速度+',cb:'连咬',gw:'罡风迟缓'};
+const SAVEV=47,RN=['炼气','筑基','金丹','元婴','化神'],SN=['初期','中期','后期'],LIFE=[90,200,500,1200,3000],YR=[2,5,12,30,80],SC=[1,3,9,27,81],NM=['玄清子','陆长生','云无心','柳青岚','白九霄','苏慕尘'],NG={wk:'虚弱',bn:'燃烧',bl:'致盲',po:'中毒',pa:'麻痹',ch:'魅惑',sw:'迟缓'},NK={bn:'燃烧',bn2:'燃烧',bl:'致盲',po:'中毒',pa:'麻痹',ch:'魅惑',cr:'暴击',th:'雷罚麻痹',dr:'虚弱',qs:'速度+',cb:'连咬',gw:'罡风迟缓'};
 const BRN=['炼气期','筑基初期','筑基中期','筑基后期','金丹初期','金丹中期','金丹后期','元婴初期','元婴中期','元婴后期','化神初期','化神中期','化神后期'];
 const $=i=>document.getElementById(i),rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pt=p=>Math.random()*100<p;
 const need=s=>Math.round(400*Math.pow(1.55,s)),lab=s=>RN[s/3|0]+SN[s%3],KK=x=>Math.pow(1.45,x),sq=L=>L<2?1:L+1,ek=L=>L<2?1:KK(L+1),bigR=L=>L<2?0:Math.min(4,(L+1)/3|0),lvl=L=>BRN[Math.min(L,13)-1];
@@ -2489,7 +2489,7 @@ function story(o){
       n.ok?sxSafe(n.ok,false,nid+'.ok'):undefined);if(n.x)ND[nid][3]=sxSafe(n.x,'',nid+'.x')};
   reg(id,o);Object.entries(o.sub||{}).forEach(([k,n])=>reg(id+'.'+k,n));
   const w0=o.w==null?.25:o.w;
-  EV.push({n:id,pk:o.pk||PKC,cd:o.cd==null?20:o.cd,
+  EV.push({n:id,pk:o.pk||PKC,free:o.free?1:0,cd:o.cd==null?20:o.cd,
     w:sxSafe(()=>{if(o.once&&sxG(id).n)return 0;if(o.min!=null&&G.s<o.min)return 0;if(o.max!=null&&G.s>o.max)return 0;if(o.need&&!o.need())return 0;return typeof w0=='function'?w0():w0},0,id+'.w'),
     i:sxSafe(()=>{const s=sxS(id);s.n=(s.n||0)+1;s.a=G.age;return o.i?o.i()||{}:{}},{},id+'.i')});
   SXR.push(id)
@@ -3233,7 +3233,7 @@ const pkW=e=>{const P=e&&PACKS[e.pk];return P&&P.wm!=null?P.wm:1};
 const pkOff=e=>{const p=e&&e.pk;if(!p)return false;if(OFF.has(p))return true;const P=PACKS[p];if(!P||P.lock)return false;const s=G.sx&&G.sx._pk;return!!(s&&s.off&&s.off.includes(p))};
 function pkTog(id){const P=PACKS[id];if(!P||P.lock)return;const s=sxS('_pk');s.off=s.off||[];const i=s.off.indexOf(id);if(i>=0)s.off.splice(i,1);else s.off.push(id);draw()}
 const pkCnt=id=>EV.filter(e=>e&&e.pk===id&&!(e.n&&String(e.n).startsWith('_gone_'))).length;
-function pkHTML(){return`<h3>📚 故事包</h3><p class="no">关闭某个故事包后，外出历练不会再遇到其中的剧情（已经开始的剧情、若干年后的续篇照常发生）。「江湖历练」为常驻包，不可关闭。</p>`+Object.values(PACKS).map(p=>{const on=!pkOff({pk:p.id});return RS(`${p.n}<small>（${pkCnt(p.id)} 则）</small>`,p.d+(p.id=='auction'&&G&&aucBan()>G.age?`<br><b style="color:var(--hp)">各家拍卖行拒你入场，还有${aucBan()-G.age}年。</b>`:''),p.lock?'<span class="no">常驻</span>':B(on?'✔ 已开启':'✖ 已关闭',`pkTog('${p.id}')`))}).join('')}
+function pkHTML(){return`<h3>📚 故事包</h3><p class="no">关闭某个故事包后，外出历练不会再遇到其中的剧情（已经开始的剧情、若干年后的续篇照常发生）。「江湖历练」为常驻包，不可关闭。<br>每个故事包里的剧情会洗牌轮流出现：一轮之内每则只遇到一次，遇完再重新洗牌。遭遇战、结缘、状态引发的后果、逆天改命机缘、拍卖会等特殊事件不参与轮换。</p>`+Object.values(PACKS).map(p=>{const on=!pkOff({pk:p.id});return RS(`${p.n}<small>（${pkCnt(p.id)} 则${G&&G.sx&&G.sx._bag&&G.sx._bag[p.id]?` · 第${G.sx._bag[p.id].r}轮已遇${bagSeen(p.id)}则`:''}）</small>`,p.d+(p.id=='auction'&&G&&aucBan()>G.age?`<br><b style="color:var(--hp)">各家拍卖行拒你入场，还有${aucBan()-G.age}年。</b>`:''),p.lock?'<span class="no">常驻</span>':B(on?'✔ 已开启':'✖ 已关闭',`pkTog('${p.id}')`))}).join('')}
 
 // ----- 写剧情用的小工具 -----
 const xT=(t,k='p')=>{S(t,k);return null};
@@ -3978,7 +3978,7 @@ story({id:'x_au2_forger',cd:50,w:.22,need:()=>auBag().length>0,i:()=>({k:auBag()
   o:()=>{const c=xS(40);return[[`赔钱（${lsF(c)}）`,()=>{ST(-Math.min(G.st,c),'赝品赔偿');return xT('供奉收下赔偿，冷冷地说：“下不为例。”','e')}],['死不认账',()=>{const s=sxS('x_auction');s.ban=Math.max(s.ban||0,G.age+15);rumMe(`${G.n}被指倒卖赝品`);return xT('你被各家拍卖行拒之门外十五年，名字也传遍了坊市。','e')}]]}}}});
 
 // 9. 故人遗物
-story({id:'x_au2_relic',cd:40,w:.3,need:()=>Object.keys(G.np).some(k=>KND(+k)==0&&[-2,-3].includes(G.np[k].st)),i:()=>({k:+pk(Object.keys(G.np).filter(k=>KND(+k)==0&&[-2,-3].includes(G.np[k].st)))}),
+story({id:'x_au2_relic',cd:40,w:.3,need:()=>Object.keys(G.np).some(k=>DLC[+k]&&KND(+k)==0&&[-2,-3].includes(G.np[k].st)),i:()=>({k:+pk(Object.keys(G.np).filter(k=>DLC[+k]&&KND(+k)==0&&[-2,-3].includes(G.np[k].st)))}),
  t:d=>`拍卖目录的最后一页，写着一行小字：「${nmK(d.k)}旧物一件，玉簪，起拍${lsF(xS(6))}」。${G.np[d.k].st==-3?`${TA(d.k)}已经不在人世了。`:`${TA(d.k)}离开你很多年了。`}`,
  o:d=>{const c=xS(6);return[[`去拍回来（${lsF(c)}）`,()=>{ST(-c,`拍回${nmK(d.k)}的旧物`);G.dx=(G.dx||0)+.05;bio(`在拍卖会上拍回${nmK(d.k)}的旧物`);return xT(`没有人跟你争。你把玉簪攥在手里，簪头刻着一个很小的字——是你的名字。（下一次突破成功率+5%）`,'k')},G.st<c],['合上目录',()=>xT('你没有去。可那一夜，你梦见了'+TA(d.k)+'。','p')]]}});
 
@@ -5041,7 +5041,46 @@ const LOVEW=1.7;PACKS.love.wm=LOVEW;
 
 
 const evC=e=>typeof e[1]=='function'?e[1]():e[1],evW=e=>pkOff(e)?0:pkW(e)*(!Array.isArray(e)?(OFF.has(e.n)||G.age-(G.evc[e.n]??-99)<(e.cd||0)?0:e.w()):e[3]?e[3]():1);
-function go(){if(!G.lr){po('lr');return}if(G.nd)return;G.nxp=0;G.ec=(G.ec||0)+1;if(G.ec>=4){G.ec=0;S('光阴荏苒，又是一年。');adv(1);if(G.over)return}if(G.sec!=null&&!(G.np[G.sec]&&G.np[G.sec].st==0&&G.dl))G.sec=null;if(G.nd||C){draw();return}{const ae=aucDue();if(ae){G.ev=-1;G.evc[ae.n]=G.age;G.nxp=1;goN(ae.n,ae.i());if(G.nd||C)return;G.nxp=0}}if(pqGo())return;const ix=EV.map((e,i)=>i).filter(i=>evW(EV[i])>0);if(!ix.length){S('一路风平浪静。');trip();return}const ei=wp(ix,i=>evW(EV[i])),e=EV[ei];if(!Array.isArray(e)){G.ev=-1;G.evc[e.n]=G.age;G.nxp=1;goN(e.n,e.i?e.i():{});if(!G.nd&&!C){G.nxp=0;S('一路风平浪静。');trip()}return}G.ev=ei;const enc0=G.enc;if(e[2])e[2]();S(typeof e[0]=='function'?e[0]():e[0]);if(G.enc&&G.enc!==enc0){const t=scanTxt(G.enc);if(t)S(t,'s')}if(G.egg)S('……一股令你神魂战栗的恐怖威压扑面而来——对方的修为，竟比你高出整整三个级别！（天外凶星）','e')}
+
+
+// ---------- v2.3.9：专属有缘人剧情线提速 ----------
+// 出现权重 ×ARCW；两章之间的最短间隔 ×ARCCD（原 5 年→3 年；温雪见 8→5；阿阮、千叶 6→4）
+const ARCW=2,ARCCD=.6;
+EV.forEach(e=>{if(e&&!Array.isArray(e)&&ARCS.includes(e.n)){const w0=e.w;e.w=()=>w0()*ARCW;e.cd=Math.max(1,Math.round((e.cd||5)*ARCCD))}});
+
+// ======================================================================
+// ===================== v2.3.8 故事包轮换（洗牌） =====================
+// ======================================================================
+// 每个故事包像一副牌：开局把包里的事件洗成一个随机顺序，依次经历，每个事件一轮只遇到一次；
+// 一轮遇完再重新洗牌（新顺序与上一轮不同，且不会以上一轮最后一个开头）。
+// · 包与包之间的出现频率不变：轮到的那个事件，带着本包所有可遇事件的权重总和去和别的包竞争。
+// · 暂时遇不到的事件（境界不够、条件不满足、冷却中）先跳过，等条件满足、本轮还没遇过时再轮到它。
+// · 特殊事件不进牌堆，仍按原来的权重随机出现：见 BAGFREE；新剧情写 story({...,free:1}) 也可以设为特殊事件。
+const BAGFREE={
+ battle:['#0','#1','#2','#7','#8','#14'],                        // 遭遇战：妖兽、恶修拦路 / 夺宝、仇家寻仇——历练的底色
+ bond:['#17','#18','#19','#27','fr_meet','fr_hang','fr_oath'],   // 结识与情缘、友情的积累：初遇、再遇、表白、结拜
+ trig:['#20','#21','#25','#28','#32','#36','#38','hunt','gd_hunt','fam_letter','tu_teach'], // 状态触发的后果：吃醋、冷落、营救、黑化、追杀、家书、教徒
+ rare:['#41','#42','#43','#44'],                                // 逆天改命机缘：保持稀有
+ event:['x_auction']};                                          // 拍卖会：每 5 年必遇，其余时间按原权重随机
+const BAGX=new Set(Object.values(BAGFREE).flat());
+const evK=i=>Array.isArray(EV[i])?'#'+i:EV[i].n;
+const bagFree=i=>{const e=EV[i];return !e||!e.pk||BAGX.has(evK(i))||!!e.free||(!Array.isArray(e)&&ARCS.includes(e.n))};
+const bagS=p=>{const B=(G.sx._bag=G.sx._bag||{});return B[p]||(B[p]={o:[],s:[],r:0,l:null})};
+function bagShuf(p,S){const ks=EV.map((e,i)=>i).filter(i=>EV[i]&&EV[i].pk===p&&!bagFree(i)&&!(EV[i].n&&String(EV[i].n).startsWith('_gone_')));
+ const w=i=>{let x=0;try{x=evW(EV[i])}catch(e){}return Math.max(.05,x||0)};let o=[];
+ for(let t=0;t<8;t++){o=ks.map(i=>[evK(i),Math.pow(Math.random(),1/w(i))]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);if(o.length<2||(o.join()!==S.o.join()&&o[0]!==S.l))break}
+ S.o=o;S.s=[];S.r++}
+// 返回本次历练各事件的实际权重：特殊事件原样；牌堆里每包只有「轮到的那一张」有权重
+function bagW(ix){const W={},P={};ix.forEach(i=>{const x=evW(EV[i]);if(bagFree(i))W[i]=x;else(P[EV[i].pk]=P[EV[i].pk]||[]).push([i,x])});
+ for(const p in P){const L=P[p],tot=L.reduce((a,b)=>a+b[1],0),S=bagS(p);if(!S.o.length)bagShuf(p,S);let U=L.filter(([i])=>!S.s.includes(evK(i)));
+  if(!U.length){const last=S.l;bagShuf(p,S);U=L.length>1?L.filter(([i])=>evK(i)!==last):L}
+  L.forEach(([i])=>{const k=evK(i);if(!S.o.includes(k))S.o.splice(ri(0,S.o.length),0,k)});
+  const h=U.slice().sort((a,b)=>S.o.indexOf(evK(a[0]))-S.o.indexOf(evK(b[0])))[0];W[h[0]]=tot}
+ return W}
+function bagHit(i){if(bagFree(i))return;const e=EV[i],S=bagS(e.pk),k=evK(i);if(!S.s.includes(k))S.s.push(k);S.l=k}
+const bagSeen=p=>{const S=G.sx&&G.sx._bag&&G.sx._bag[p];return S?S.s.length:0};
+
+function go(){if(!G.lr){po('lr');return}if(G.nd)return;G.nxp=0;G.ec=(G.ec||0)+1;if(G.ec>=4){G.ec=0;S('光阴荏苒，又是一年。');adv(1);if(G.over)return}if(G.sec!=null&&!(G.np[G.sec]&&G.np[G.sec].st==0&&G.dl))G.sec=null;if(G.nd||C){draw();return}{const ae=aucDue();if(ae){G.ev=-1;G.evc[ae.n]=G.age;G.nxp=1;goN(ae.n,ae.i());if(G.nd||C)return;G.nxp=0}}if(pqGo())return;const ix=EV.map((e,i)=>i).filter(i=>evW(EV[i])>0);if(!ix.length){S('一路风平浪静。');trip();return}const BW=bagW(ix),ei=wp(ix,i=>BW[i]||0),e=EV[ei];bagHit(ei);if(!Array.isArray(e)){G.ev=-1;G.evc[e.n]=G.age;G.nxp=1;goN(e.n,e.i?e.i():{});if(!G.nd&&!C){G.nxp=0;S('一路风平浪静。');trip()}return}G.ev=ei;const enc0=G.enc;if(e[2])e[2]();S(typeof e[0]=='function'?e[0]():e[0]);if(G.enc&&G.enc!==enc0){const t=scanTxt(G.enc);if(t)S(t,'s')}if(G.egg)S('……一股令你神魂战栗的恐怖威压扑面而来——对方的修为，竟比你高出整整三个级别！（天外凶星）','e')}
 function trip(nt){const x=Math.round(rnd(.6,1)*yY()/4);G.x+=x;S(`此番历练，修为+${x}。`,'g');if(dlOK())dlTrip(x);if(!C&&!nt)tre()}
 function pick(i){if(G.over||G.ev<0)return;const f=evC(EV[G.ev])[i][1];G.ev=-1;f();G.egg=0;if(!G.over){if(G.nd||C)G.nxp=1;else trip()}draw()}
 const TX={wk:'虚弱',bf:'强化',bn:'燃烧',bl:'致盲',po:'中毒',pa:'麻痹',ch:'被魅惑',inj:'重伤',hd:'敛气',rv:'复生',qk:'疾速',sw:'迟缓',im:'免疫',gh:'血影虚化',lm:'天命瓶颈',ol:'寿元将尽',sl:'残魂寄体',bd:'⛓封禁'},PCT={wk:1,bf:1,po:1,qk:1,sw:1};
