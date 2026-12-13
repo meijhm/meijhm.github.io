@@ -513,8 +513,8 @@
   --link-outline: none !important;
 }</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>互动小说 · 文字修仙 v2.3</title>
-<style nonce="aWqWhFwuV+SPe2foVLIw3w==">
+<title>互动小说 · 文字修仙 v2.3.1</title>
+<style nonce="Y35r6RioRlYj/wHFw0eeig==">
 :root{--bg:#ece5d6;--bg2:#e3dac6;--cd:rgba(255,251,242,.78);--cds:rgba(255,251,242,.94);--c2:rgba(92,72,38,.065);--ink:#29251e;--dm:#7a6f5f;--jd:#2c7a6a;--gd:#9c6f18;--ln:rgba(120,92,44,.2);--hp:#b4432d;--mp:#386ca6;--pu:#7650b8;--gl:rgba(156,111,24,.28);--sh:0 10px 28px -14px rgba(70,50,20,.35),0 1px 2px rgba(70,50,20,.08);--mt1:rgba(90,78,58,.10);--mt2:rgba(70,60,44,.16);color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1017;--bg2:#0f1822;--cd:rgba(19,29,39,.74);--cds:rgba(19,29,39,.96);--c2:rgba(255,255,255,.045);--ink:#e7ece6;--dm:#8ea1a3;--jd:#5fd2b9;--gd:#e4c06f;--ln:rgba(228,192,111,.15);--hp:#e2674f;--mp:#5ba8ea;--pu:#b48df2;--gl:rgba(228,192,111,.3);--sh:0 14px 34px -16px rgba(0,0,0,.75),0 1px 2px rgba(0,0,0,.3);--mt1:rgba(60,110,120,.12);--mt2:rgba(30,60,72,.35);color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0a1017;--bg2:#0f1822;--cd:rgba(19,29,39,.74);--cds:rgba(19,29,39,.96);--c2:rgba(255,255,255,.045);--ink:#e7ece6;--dm:#8ea1a3;--jd:#5fd2b9;--gd:#e4c06f;--ln:rgba(228,192,111,.15);--hp:#e2674f;--mp:#5ba8ea;--pu:#b48df2;--gl:rgba(228,192,111,.3);--sh:0 14px 34px -16px rgba(0,0,0,.75),0 1px 2px rgba(0,0,0,.3);--mt1:rgba(60,110,120,.12);--mt2:rgba(30,60,72,.35);color-scheme:dark}
@@ -899,7 +899,7 @@ h1{font-size:14px;letter-spacing:.18em;gap:6px}h1 small{display:none}.seal{width
 </head>
 <body>
 <div id="app">
-<header id="top"><div class="tb l"><button onclick="po('help')" title="玩法说明">❓ 玩法</button></div><h1><span class="tt">互动小说</span><small>文字修仙 · v2.3</small></h1><div class="tb r"><button onclick="po('set')" title="设置">⚙ 设置</button></div></header>
+<header id="top"><div class="tb l"><button onclick="po('help')" title="玩法说明">❓ 玩法</button></div><h1><span class="tt">互动小说</span><small>文字修仙 · v2.3.3</small></h1><div class="tb r"><button onclick="po('set')" title="设置">⚙ 设置</button></div></header>
 <div id="hd">
 <div id="nb"><section class="cd" id="stat"><div id="who"></div><div id="bars"></div><div id="kv"></div></section><nav class="cd" id="rt" aria-label="菜单"></nav></div>
 <section class="cd" id="bt"><div id="ordA"></div><div class="bf"><div class="bs" id="cbA"></div><div class="bs" id="cbE"></div></div></section>
@@ -910,7 +910,7 @@ h1{font-size:14px;letter-spacing:.18em;gap:6px}h1 small{display:none}.seal{width
 <div id="tst"></div>
 <dialog id="dg"><div class="dh"><b id="dtt"></b><button class="dx" aria-label="关闭" title="关闭" onclick="$('dg').close()">✕</button></div><div id="dc"></div></dialog>
 <script>
-const SAVEV=38,RN=['炼气','筑基','金丹','元婴','化神'],SN=['初期','中期','后期'],LIFE=[90,200,500,1200,3000],YR=[2,5,12,30,80],SC=[1,3,9,27,81],NM=['玄清子','陆长生','云无心','柳青岚','白九霄','苏慕尘'],NG={wk:'虚弱',bn:'燃烧',bl:'致盲',po:'中毒',pa:'麻痹',ch:'魅惑',sw:'迟缓'},NK={bn:'燃烧',bn2:'燃烧',bl:'致盲',po:'中毒',pa:'麻痹',ch:'魅惑',cr:'暴击',th:'雷罚麻痹',dr:'虚弱',qs:'速度+',cb:'连咬',gw:'罡风迟缓'};
+const SAVEV=41,RN=['炼气','筑基','金丹','元婴','化神'],SN=['初期','中期','后期'],LIFE=[90,200,500,1200,3000],YR=[2,5,12,30,80],SC=[1,3,9,27,81],NM=['玄清子','陆长生','云无心','柳青岚','白九霄','苏慕尘'],NG={wk:'虚弱',bn:'燃烧',bl:'致盲',po:'中毒',pa:'麻痹',ch:'魅惑',sw:'迟缓'},NK={bn:'燃烧',bn2:'燃烧',bl:'致盲',po:'中毒',pa:'麻痹',ch:'魅惑',cr:'暴击',th:'雷罚麻痹',dr:'虚弱',qs:'速度+',cb:'连咬',gw:'罡风迟缓'};
 const BRN=['炼气期','筑基初期','筑基中期','筑基后期','金丹初期','金丹中期','金丹后期','元婴初期','元婴中期','元婴后期','化神初期','化神中期','化神后期'];
 const $=i=>document.getElementById(i),rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pt=p=>Math.random()*100<p;
 const need=s=>Math.round(400*Math.pow(1.55,s)),lab=s=>RN[s/3|0]+SN[s%3],KK=x=>Math.pow(1.45,x),sq=L=>L<2?1:L+1,ek=L=>L<2?1:KK(L+1),bigR=L=>L<2?0:Math.min(4,(L+1)/3|0),lvl=L=>BRN[Math.min(L,13)-1];
@@ -1943,7 +1943,7 @@ const mcb=C.spar?'':`<div class="mcr"><label class="mc" title="开启后，你�
 const fl=C.fl?`<div class="flh">⚡ 身化疾影，速度翻倍！此刻可随时脱身（必定成功）</div>`+b('疾影脱身<small>必定逃离战斗</small>',"A('f')",'fb one'):'';
 if(P.sk>0||P.pa==2)return th+fl+b('（被困住，无法行动）<small>点击跳过本次出手</small>',"A('w')",'s one');
 o.push(th+fl+mcb+b('⚔ 普攻<small>回复5%灵力</small>',"A('n')",P.pa==1?'one':''));if(P.pa==1){o.push('<p class="no">麻痹余波：本次只能普攻。</p>');return o.join('')}
-if(!C.spar)o.push(b(`🏃 逃跑<small>1/4 几率脱身（${FLEEP}%）· 失败则浪费本次出手</small>`,"A('r')",'s'));
+if(!C.spar)o.push(b(`🏃 逃跑<small>1/4几率脱身</small>`,"A('r')",'s'));
 if(G.sp.length){o.push(lb(`法术 · 灵力${G.mp}/${mm()}`));G.sp.forEach(i=>{const s=SP[i],c=Math.ceil(mm()*s[1]/100),cd=C.cd['s'+i]||0;o.push(b(`${s[0]}<small>${cd?`冷却${cd}回合`:G.mp<c?`灵力不足（需${c}）`:`耗灵${c} · ${spTag(s[3])}`}</small>`,`A('s',${i})`,'',G.mp<c||cd>0,IT['S'+i][1]))})}
 const se=G.se.filter(i=>i>0&&i!=8&&i!=10);
 if(se.length){o.push(lb('秘术 · 不耗灵力'));se.forEach(i=>{let sub='',dis=0,cls='k1';const left=2-bb();
@@ -2225,7 +2225,7 @@ nd('boy1',d=>`那几人被你一瞪，一哄而散。少年抹了把脸上的血
 nd('boy_back',d=>d.t?`一名${lab(clamp(G.s,1,14))}的青年修士在你洞府外长跪不起：“恩公可还记得当年市集里那个护着半块馒头的小子？我是${d.n}。这些年，我没有一天忘记过您。”`:`一个黑袍魔修拦在你面前，脸上有一道狰狞的旧疤：“你不记得我了？${d.n}——当年在市集里被人打得半死，满街修士没有一个停下来。你也是其中一个。”`,d=>d.t?[['扶他起来',()=>{const q=lk(2);gain(q);S(`${d.n}奉上一件${inf(q)[0]}${tag(q)}：“这是我在秘境里拼了命才得来的，恩公一定要收下。”`,'g');gdA(3);bio(`当年接济的少年${d.n}前来报恩`)}]]:[['“……对不起。”',()=>{if(pt(40+Math.max(0,G.gd)/2)){S(`${d.n}愣住了，半晌，冷笑一声：“一句对不起，就想抵我半条命？”可他终究没有出手，转身消失在风里。`,'p');gdA(2)}else{S(`“晚了！”${d.n}眼中魔光暴涨，悍然出手！`,'e');sf([cvX(d.n,1)],1.1,{solo:1})}}],['拔剑',()=>{sf([cvX(d.n,1)],1.1,{solo:1})}]]);
 
 // ===================== 洗魂泉（v1.9.4：稀有的神识机缘，一生一次） =====================
-nd('hun0',d=>`你追着一缕奇异的幽光，误入一处上古战场的断崖之下。崖底有一口幽蓝的古泉，泉水不起一丝波澜，倒映出的却不是你的脸，而是漫天流转的星辰。泉边残碑上刻着几行古篆：「洗魂泉。神魂入泉，九死一生；生则识海重开，神识倍增。」（当前神识 ${mySn()}）`,d=>{const ch=hunCh();return[[`以神魂入泉（成功率约${ch}%）`,()=>{G.hunq=1;if(pt(ch)){G.snx=(G.snx||0)+.5;bang('洗魂成功','神识永久+50%','purple');S(`泉水没过眉心的一刹那，你的识海轰然炸开——万千星辰倒灌而入，又一点点沉淀成你自己的东西。不知过了多久，你睁开眼，崖底的每一粒尘埃、每一缕风都清晰如掌纹。神识永久+50%（当前神识 ${mySn()}）。`,'k');bio('洗魂泉中洗炼神魂，识海重开')}else{G.snx=(G.snx||0)+.1;if(!G.wk||G.wk.p<30)G.wk={p:30,y:3};S(`泉水寒彻神魂，你的识海几乎被冻成齑粉！你拼尽最后一丝清明挣出泉面，神魂受创：虚弱（30%）持续3年。所幸识海经此一番淬炼，神识仍永久+10%（当前神识 ${mySn()}）。`,'e')}}],['以玉瓶取一瓶泉水带走',()=>{G.hunq=1;add('P16',2);S('你不敢以神魂相试，只用玉瓶小心盛了一瓶泉水。回到洞府，你以泉水为引炼出两颗【养魂丹】。古泉在你身后无声地干涸了。（养魂丹×2）','g')}],['此地太过凶险，离开',()=>{S('你退出断崖。身后的幽光闪了闪，熄灭了。','p');return null}]]});
+nd('hun0',d=>`你追着一缕奇异的幽光，误入一处上古战场的断崖之下。崖底有一口幽蓝的古泉，泉水不起一丝波澜，倒映出的却不是你的脸，而是漫天流转的星辰。泉边残碑上刻着几行古篆：「洗魂泉。神魂入泉，九死一生；生则识海重开，神识倍增。」（当前神识 ${mySn()}）`,d=>{const ch=hunCh();return[[`以神魂入泉`,()=>{G.hunq=1;if(pt(ch)){G.snx=(G.snx||0)+.5;bang('洗魂成功','神识永久+50%','purple');S(`泉水没过眉心的一刹那，你的识海轰然炸开——万千星辰倒灌而入，又一点点沉淀成你自己的东西。不知过了多久，你睁开眼，崖底的每一粒尘埃、每一缕风都清晰如掌纹。神识永久+50%（当前神识 ${mySn()}）。`,'k');bio('洗魂泉中洗炼神魂，识海重开')}else{G.snx=(G.snx||0)+.1;if(!G.wk||G.wk.p<30)G.wk={p:30,y:3};S(`泉水寒彻神魂，你的识海几乎被冻成齑粉！你拼尽最后一丝清明挣出泉面，神魂受创：虚弱（30%）持续3年。所幸识海经此一番淬炼，神识仍永久+10%（当前神识 ${mySn()}）。`,'e')}}],['以玉瓶取一瓶泉水带走',()=>{G.hunq=1;add('P16',2);S('你不敢以神魂相试，只用玉瓶小心盛了一瓶泉水。回到洞府，你以泉水为引炼出两颗【养魂丹】。古泉在你身后无声地干涸了。（养魂丹×2）','g')}],['此地太过凶险，离开',()=>{S('你退出断崖。身后的幽光闪了闪，熄灭了。','p');return null}]]});
 const hunCh=()=>clamp(Math.round(40+(bo('sn')>=.6?20:0)+(G.snb||0)*30+(canEye()?5:0)+((G.gd||0)>=40?5:0)),20,85);
 // ===================== 灵狐报恩 / 寻仇 =====================
 nd('fox0',d=>'密林深处，一头受了重伤的银狐将三只幼崽护在身下，冲你龇着牙。它的皮毛泛着淡淡银光，眼中灵光流转——是一头颇有灵性、离化形不远的银狐。后腿上的伤口很深，像是被猎妖修士的法器所伤。',d=>[['替它疗伤（疗伤丹×1）',()=>{tk('P1');S('银狐警惕地看着你替它敷药，最后，轻轻舔了舔你的手背。','g');gdA(4);later('fox_thank',ri(15,30),{t:1});return null},!hv('P1')],['放它们离开',()=>{S('你退后几步。银狐叼起幼崽，一瘸一拐地消失在密林里，临走前回头看了你一眼。','p');gdA(2);later('fox_thank',ri(20,35),{t:0});return null}],['斩杀母狐，取它的妖丹',()=>{add('W1',3);ST(10*sc(),'灵狐皮毛');S('你取下了七级灵狐的妖丹，剥下银色的皮毛。三只幼崽缩在草丛里瑟瑟发抖，其中一只死死盯着你，眼睛红得像血。（妖丹×3）','e');gdA(-6);later('fox_hate',ri(15,30),{});return null}],...(G.se.includes(1)&&petRoom()?[[`收服一只幼崽${yinT()}`,()=>{sf([[8,clamp(Lp(),1,7)]],.6,{fixed:1,ow:()=>{const o=fOut(8),cub=()=>{if(!petRoom())return 0;const b=mkb(8,1,0);bzAdd(b);yin();return 1};
@@ -2408,7 +2408,7 @@ if(pt(p*100)){const n=crYield(c,r,g,1);add(crK(r),n);S(`${nmK(k)}闭关数月，
 nd('craft',d=>{const c=d.c,r=CRL[d.j],D=DAO[c];return`你净手焚香，开启${D.fu}，将${Object.entries(crMat(r)).map(([k,n])=>MA[+k.slice(1)][0]+'×'+n).join('、')}依次投入炉中，炼制【${crN(r)}】${tag(crK(r))}。炉火渐旺，到了最要紧的控火关头——`},d=>{const c=d.c,r=CRL[d.j],g=crGr(c),sn=mySn()>=crSn(r);return[...CFM.map((f,m)=>[`${f[0]}（成功率${Math.round(crP(c,r,m,g)*100)}%${m==3&&!sn?`，需神识${crSn(r)}`:''}）`,()=>{doCraft(c,d.j,m);return null},m==3&&!sn]),['熄火作罢（不消耗材料与时间）',()=>{say('你熄灭了炉火，把材料原样收了回去。');G.nxp=0;return null}]]});
 // 技艺相关剧情
 nd('cr_school',d=>{const c=d.c,D=DAO[c];return c?'万剑山的铸剑炉一年一度招收学徒。炉前热浪滚滚，一位赤膊的老匠师抡着铁锤，头也不回地喊：“想学炼器的，先给我拉一年风箱！”':'丹王谷的山门外排起了长队——丹王谷一年一度招收药童。一位白须长老捋须道：“炼丹之道，七分火候，三分心性。想学的，先在谷中守一年药炉。”'},d=>{const c=d.c,D=DAO[c],p=P$('F'+c);return[[`拜师学艺一年（耗时一年，修为增长只有打坐的一半）`,()=>{const g=Math.round(1.15*yY()*.5);G.x+=g;adv(1);if(G.over)return null;crS(c).on=1;S(`这一年，你${c?'抡锤、拉风箱、辨识灵铁':'识药、看火、捣药熬膏'}，手上磨出了一层厚茧（修为+${g}）。出师那天，${c?'老匠师':'长老'}破天荒地点了点头。你踏入了${D.n}！`,'k');crXP(c,15);bio(`于${c?'万剑山铸剑炉':'丹王谷'}学艺，踏入${D.n}`);return null}],[`买一本《${D.n}入门》自学（${p}灵石）`,()=>{if(G.st<p){say('灵石不够。');return null}ST(-p,`购买${D.n}入门`);add('F'+c);S(`你买下一本《${D.n}入门》。（在储物袋中点「参悟」即可入门）`,'g');return null}],['修行要紧，婉拒',()=>null]]});
-nd('cr_old',d=>{const r=CRL[d.j];return`山谷深处有一间被熏得漆黑的草庐，一位须发焦黄的老丹师倚在破丹炉旁，气若游丝：“小友……老夫炸了一辈子炉，就差最后一炉【${crN(r)}】……若你肯替我守完这一炉，我这卷上古丹方，便传给你……”`},d=>{const r=CRL[d.j],c=0,g=crGr(c),p=clamp(crBase(c,r,Math.max(4,g))+.25,.1,.6);return[[`替他守炉（耗时一年，成功率约${Math.round(p*100)}%）`,()=>{spendQ(4);if(G.over)return null;const k=FRI[crK(r)];if(pt(p*100)){add(crK(r));add(k);S(`第三百六十个夜晚，炉盖自行弹开，一枚灵丹冲天而起！老丹师望着那缕丹光，笑着闭上了眼睛。你得到了【${crN(r)}】${tag(crK(r))}，和他一生心血写成的${IT[k][0]}${tag(k)}。`,'k');bang('丹成！',crN(r),'gold');bio(`替老丹师守完最后一炉，得传上古丹方`);gdA(3)}else{S('炉火在最后一夜熄灭了。老丹师没有说话，只是把一叠被烟熏黄的手札塞进你怀里，便再也没有醒来。','e');crS(c).on=1;crXP(c,30)}return null}],['收下他的手札，替他料理后事',()=>{crS(0).on=1;crXP(0,20);S('你替老人合上眼，把他葬在草庐后的桃树下。他的手札里写满了一生炸炉的教训，字字是血。（丹道熟练度增加）','p');gdA(2);return null}],['趁他油尽灯枯，夺走丹方',()=>{const k=FRI[crK(r)];add(k);S(`你一把夺过丹方。老丹师瞪大了眼睛，喉咙里咯咯作响，终究没能说出一个字。（得到${IT[k][0]}${tag(k)}）`,'e');gdA(-15);return null}]]});
+nd('cr_old',d=>{const r=CRL[d.j];return`山谷深处有一间被熏得漆黑的草庐，一位须发焦黄的老丹师倚在破丹炉旁，气若游丝：“小友……老夫炸了一辈子炉，就差最后一炉【${crN(r)}】……若你肯替我守完这一炉，我这卷上古丹方，便传给你……”`},d=>{const r=CRL[d.j],c=0,g=crGr(c),p=clamp(crBase(c,r,Math.max(4,g))+.25,.1,.6);return[[`替他守炉（耗时一年）`,()=>{spendQ(4);if(G.over)return null;const k=FRI[crK(r)];if(pt(p*100)){add(crK(r));add(k);S(`第三百六十个夜晚，炉盖自行弹开，一枚灵丹冲天而起！老丹师望着那缕丹光，笑着闭上了眼睛。你得到了【${crN(r)}】${tag(crK(r))}，和他一生心血写成的${IT[k][0]}${tag(k)}。`,'k');bang('丹成！',crN(r),'gold');bio(`替老丹师守完最后一炉，得传上古丹方`);gdA(3)}else{S('炉火在最后一夜熄灭了。老丹师没有说话，只是把一叠被烟熏黄的手札塞进你怀里，便再也没有醒来。','e');crS(c).on=1;crXP(c,30)}return null}],['收下他的手札，替他料理后事',()=>{crS(0).on=1;crXP(0,20);S('你替老人合上眼，把他葬在草庐后的桃树下。他的手札里写满了一生炸炉的教训，字字是血。（丹道熟练度增加）','p');gdA(2);return null}],['趁他油尽灯枯，夺走丹方',()=>{const k=FRI[crK(r)];add(k);S(`你一把夺过丹方。老丹师瞪大了眼睛，喉咙里咯咯作响，终究没能说出一个字。（得到${IT[k][0]}${tag(k)}）`,'e');gdA(-15);return null}]]});
 nd('cr_order',d=>{const c=d.c,r=CRL[d.j];d.pay=Math.round(V(crK(r))*3);return`万宝楼的掌柜亲自登门，满脸堆笑：“久闻道友${DAO[c].n}了得！敝楼有位贵客急需一份【${crN(r)}】${tag(crK(r))}，三个月内交货，酬劳${d.pay}灵石——材料嘛，就劳烦道友自备了。”`},d=>{const c=d.c,r=CRL[d.j],ms=crMiss(r),p=crP(c,r,1);return[[`接下订单（成功率${Math.round(p*100)}%${ms?'，缺'+ms:''}）`,()=>{const n0=hv(crK(r));doCraft(c,d.j,1);if(hv(crK(r))>n0){tk(crK(r));ST(d.pay,`万宝楼订单·${crN(r)}`);S(`你如期交货，掌柜笑得合不拢嘴，奉上${d.pay}灵石：“下回还找您！”`,'g')}else S('交不出货，掌柜脸上的笑容淡了几分，拱拱手走了。','e');return null},!!ms],['婉拒',()=>null]]});
 
 // ===================== v1.7 新增事件（按权重随机抽取；cd 为冷却年数）=====================
@@ -2479,7 +2479,7 @@ function story(o){
   const id=o.id,reg=(nid,n)=>{if(ND[nid])return;const T=n.t,O=n.o;
     nd(nid,sxSafe(d=>typeof T=='function'?T(d):T,'',nid+'.t'),
       sxSafe(d=>(O?O(d)||[]:[['继续前行',()=>null]]).filter(Boolean).map(x=>[x[0],sxSafe(x[1]||(()=>null),null,nid+'>'+x[0]),!!x[2]]),[['继续前行',()=>null]],nid+'.o'),
-      n.ok?sxSafe(n.ok,false,nid+'.ok'):undefined)};
+      n.ok?sxSafe(n.ok,false,nid+'.ok'):undefined);if(n.x)ND[nid][3]=sxSafe(n.x,'',nid+'.x')};
   reg(id,o);Object.entries(o.sub||{}).forEach(([k,n])=>reg(id+'.'+k,n));
   const w0=o.w==null?.25:o.w;
   EV.push({n:id,pk:o.pk||PKC,cd:o.cd==null?20:o.cd,
@@ -2791,7 +2791,10 @@ const RMCAP=2; // 每场战斗最多掉落几份珍品 / 灵物
 const AUC={
  fee:[3,15],                 // 大厅号牌、雅间的费用（×境界系数，按下品灵石计）
  lots:4,                     // 每场普通拍品件数（另有 1 件压轴）
- fake:15, comm:.1,           // 赝品几率%（仅丹药/法宝/玉简/阵法书）、寄拍佣金比例
+ fake:15, comm:.1, pledge:.8,  // 抵押作价（估价×0.8）
+ w0:1.2, wmax:4, rich:40, cd:4,  // 出现权重：基础1.2，身上灵石越多越常遇到（每有 40×境界系数 灵石 +1，最高4）；冷却4年
+ ban:[30,20,60],  // 违约后的拒客年数：束手就擒 / 以身抵债 / 拼死突围
+           // 赝品几率%（仅丹药/法宝/玉简/阵法书）、寄拍佣金比例
  // 材料拍品：普通拍品有 mat% 是材料，按 [材料, 数量下限, 上限, 权重] 抽取；压轴有 finMat% 是高阶灵物
  mat:28, mats:[['W8',1,3,5],['W9',1,3,5],['W16',1,3,3],['W17',1,3,3],['W18',1,2,3],['W19',1,3,3],['W6',1,1,3],['W10',1,1,1],['W11',1,1,1]],
  finMat:20, finMats:[['W12',1,1,3],['W13',1,1,3],['W14',1,1,1],['W15',1,1,1]],
@@ -2848,56 +2851,247 @@ const aucCat=k=>k[0],aucName=L=>`${inf(L.k)[0]}${L.n>1?'×'+L.n:''}`,aucInc=L=>M
 const aucRv=()=>{const r=pk(AUC.rv);return{n:r[0].replace('{s}',pk([...CS])),st:r[1],lo:r[2],hi:r[3],g:r[4]}};
 function aucLot(fin){let k,n=1;const M=fin?(pt(AUC.finMat)?AUC.finMats:null):(pt(AUC.mat)?AUC.mats:null);if(M){const m=wp(M,x=>x[3]);k=m[0];n=ri(m[1],m[2])}else k=pool(['P','S','M','T','A','Z','E','B','F'],fin?(g=>g>=3):()=>true,fin?2:0);
  const v=Math.max(1,Math.round(V(k)*n*(fin?1.3:1))),r=aucRv(),f=!fin&&'PASTMZ'.includes(k[0])&&pt(AUC.fake)?1:0;
- return{k,n,v,b:Math.max(1,Math.round(v*rnd(.55,.85))),c:Math.round(v*rnd(r.lo,r.hi)*(fin?1.2:1)),r,f,kf:0,kr:0,pb:0,fin:fin?1:0}}
+ const c0=Math.round(v*rnd(r.lo,r.hi)*(fin?1.2:1)),rs=[{n:r.n,st:r.st,c:c0,g:r.g,k:-1,sh:0}];for(let i=ri(AUC.extra[0],AUC.extra[1]);i>0;i--){const q=aucRv();if(!rs.some(x=>x.n==q.n))rs.push({n:q.n,st:q.st,c:Math.round(v*rnd(q.lo,q.hi)*.85),g:q.g,k:-1,sh:0})}if(!fin&&pt(AUC.shill))rs.push({n:pk(AUC.shn),st:'shill',c:Math.round(v*rnd(1.15,1.6)),g:0,k:-1,sh:1});
+ return{k,n,v,b:Math.max(1,Math.round(v*rnd(.55,.85))),c:c0,r,f,kf:0,kr:0,pb:0,fin:fin?1:0,rs}}
 const aucL=d=>d.L[d.j];
-function aucNext(d){d.j++;d.m='';if(d.cs&&!d.csd&&d.j>=2){d.csd=1;return'x_auction.mine'}if(d.j<d.L.length)return'x_auction.lot';
- const spent=d.won.reduce((a,w)=>a+w.x,0),fin=d.won.some(w=>w.fin&&!w.f);d.amb=!d.vip&&d.won.length&&pt(clamp(25+(fin?30:0)+(d.gr?25:0)-(G.hide?20:0),5,85))?1:0;d.spent=spent;return'x_auction.after'}
-function aucWin(d,x,how){const L=aucL(d);ST(-x,`拍卖会·${aucName(L)}`);let t=`${how||''}拍卖师木槌连敲三下：“${lsF(x)}，第三次——成交！恭喜这位道友！”`;
+function aucNext(d){d.j++;d.m='';d.lb=null;d.ix='';d.evn=d.evn||0;if(!d.kick&&d.evn<AUC.evMax&&d.j<d.L.length&&pt(AUC.evP)){const L=AUCEV.filter(e=>!e.ok||e.ok(d));if(L.length){d.ev=pk(L).id;d.evn++;return'x_auction.ev'}}return aucCont(d)}
+function aucCont(d){while(d.j<d.L.length&&d.L[d.j].sold)d.j++;{const q=aucCqCur(d);if(q&&!d.kick&&d.j<d.L.length&&d.j>=2+aucCq(d).indexOf(q))return'x_auction.mine'}if(d.j<d.L.length)return'x_auction.lot';aucRet(d);
+ const spent=d.won.reduce((a,w)=>a+w.x,0),fin=d.won.some(w=>w.fin&&!w.f);d.amb=!d.vip&&d.won.length&&pt(clamp(25+(fin?30:0)+(d.gr?25:0)-(G.hide?20:0),5,85))?1:0;d.spent=spent;return aucGiftable(d).length?'x_auction.door':'x_auction.after'}
+// 验资与抵押（v2.3.1）：质押之物按估价 AUC.pledge 折算进验资额度；成交时灵石不够先以抵押物抵付；仍付不出则违约
+const aucPV=d=>(d.pl||[]).reduce((a,[k,n])=>a+Math.round(V(k)*n*AUC.pledge),0),aucCap=d=>G.st+aucPV(d);
+const aucMin=d=>Math.min(...d.L.map(x=>x.b));
+const aucPlOK=k=>!['W3','W4','W7'].includes(k)&&k[0]!='B'&&hv(k)>0&&V(k)>=10;
+function aucRet(d){aucCsRet(d);const L=d.pl||[];if(!L.length)return;L.forEach(([k,n])=>add(k,n));S(`质库执事把你抵押的${L.map(([k,n])=>`【${inf(k)[0]}】${n>1?'×'+n:''}`).join('、')}如数奉还。`,'p');d.pl=[]}
+function aucPay(d,x){if(G.st>=x){ST(-x,`拍卖会·${aucName(aucL(d))}`);return ''}
+ const need=x-G.st;if(aucPV(d)<need)return null;
+ const L=(d.pl||[]).slice().sort((a,b)=>V(b[0])-V(a[0])),used=[];let got=0;
+ while(got<need&&L.length){const it=L.shift();got+=Math.round(V(it[0])*it[1]*AUC.pledge);used.push(it)}
+ d.pl=L;const st0=G.st;if(st0)ST(-st0,`拍卖会·${aucName(aucL(d))}`);const ch=got-need;if(ch>0)ST(ch,'拍卖会·抵押找零');
+ return `你名下的灵石不够，执事当场以抵押的${used.map(([k,n])=>`【${inf(k)[0]}】${n>1?'×'+n:''}`).join('、')}作价抵付${ch>0?`，找回${lsF(ch)}`:''}。`}
+function aucWin(d,x,how){const L=aucL(d),R=aucRs(L),xp=Math.round(x*(d.disc||1));const pay=aucPay(d,xp);if(pay==null){const w=R[d.lb]||R[0];d.df={x,n:aucName(L),r:w?w.n:L.r.n};return'x_auction.default'}
+ let t=`${how||''}拍卖师木槌连敲三下：“${lsF(x)}，第三次——成交！恭喜这位道友！”${xp<x?`（拍卖行只收了你${lsF(xp)}）`:''}${pay}`;if(L.ql&&!L.f){G.mb=(G.mb||0)+.01;t+='两件法宝在你的储物袋里相互嗡鸣了一整夜。（灵力上限永久+1%）'}
  if(L.f){const q=pool([L.k[0]],g=>g==0);gain(q);t+=L.kf?`你早知它是赝品，却还是拍了下来——就当买个教训。（实得【${inf(q)[0]}】${tag(q)}）`:`可回到住处细看，你才发现【${aucName(L)}】竟是做旧的赝品，手艺之精湛，连拍卖行都看走了眼。（实得【${inf(q)[0]}】${tag(q)}）`}
  else{gain(L.k,L.n);t+=`你得到了【${aucName(L)}】${tag(L.k)}。`}
  S(t,L.f&&!L.kf?'e':'g');if(L.fin&&!L.f)bang('拍得压轴之宝',aucName(L),'gold');
- if(pt(L.r.g)){d.gr=1;d.gn=L.r.n}d.won.push({k:L.k,n:L.n,x,fin:L.fin,f:L.f,rv:L.r.n,st:L.r.st});return aucNext(d)}
-function aucLose(d,p){const L=aucL(d);S(`${L.r.n}以${lsF(p)}拍得【${aucName(L)}】。${L.kf?'你看着对方志得意满的样子，心里暗暗好笑——那是件赝品。':L.fin?'全场掌声雷动，你却只能看着压轴之宝落入他人之手。':''}`,'p');return aucNext(d)}
-function aucBid(d,x,jump){const L=aucL(d),inc=aucInc(L);let pre='';
- if(!d.my0&&pt(L.fin?35:10)){d.my0=1;L.r={n:AUC.myst[0],st:'myst',g:20};L.c=Math.max(L.c,Math.round(L.v*rnd(AUC.myst[1],AUC.myst[2])));pre='就在这时，楼上传来一阵轻笑——神秘买家杀了进来！'}
- if(jump&&x>=L.c*.85)return aucWin(d,x,`${pre}你一口气把价码抬高三成，全场哗然。${pk(AUC.quit[L.r.st]||AUC.quit.calm)}`);
- if(x+inc<=L.c){const s=L.r.st,np=Math.min(L.c,x+inc*(s=='proud'?ri(1,3):s=='myst'?ri(2,4):1));d.p=np;d.m=`${pre}你举牌报价${lsF(x)}。${pk(AUC.up[s]||AUC.up.calm)}`;return'x_auction.bid'}
- return aucWin(d,x,`${pre}你举牌报价${lsF(x)}。${pk(AUC.quit[L.r.st]||AUC.quit.calm)}`)}
-function aucEnd(d){const fin=d.won.find(w=>w.fin&&!w.f);if(fin){rumMe(`${G.n}于${d.h[0]}${d.h[1]}以${lsF(fin.x)}拍得压轴之宝【${inf(fin.k)[0]}】`);bio(`于${d.h[0]}拍得压轴之宝【${inf(fin.k)[0]}】`);if(fin.st=='proud'&&!'BW'.includes(fin.k[0]))later('x_auction.buy',ri(5,15),{k:fin.k,x:fin.x,rv:fin.rv})}return null}
+ const tp=R.filter(r=>!r.sh).sort((a,b)=>b.c-a.c)[0]||{n:L.r.n,st:L.r.st,g:L.r.g||0,k:-1};if(pt(tp.g)||R.some(r=>kFoe(r.k))){d.gr=1;d.gn=(R.find(r=>kFoe(r.k))||tp).n}d.won.push({li:d.j,k:L.k,n:L.n,x:xp,fin:L.fin,f:L.f,rv:tp.n,st:tp.st});return aucNext(d)}
 
-story({id:'x_auction',w:.8,cd:6,
- i:()=>{const h=pk(AUC.house),L=[];for(let j=0;j<AUC.lots;j++)L.push(aucLot(0));L.push(aucLot(1));return{h,L,j:0,vip:0,ex:0,intel:0,won:[],p:0,m:'',my0:0,gr:0,cs:null,csd:0,amb:0}},
+// （v2.3.2：竞价逻辑移至下方「多人竞价」模块）
+function aucEnd(d){const fin=d.won.find(w=>w.fin&&!w.f&&!w.gv);if(fin){rumMe(`${G.n}于${d.h[0]}${d.h[1]}以${lsF(fin.x)}拍得压轴之宝【${inf(fin.k)[0]}】`);bio(`于${d.h[0]}拍得压轴之宝【${inf(fin.k)[0]}】`);if(fin.st=='proud'&&!'BW'.includes(fin.k[0]))later('x_auction.buy',ri(5,15),{k:fin.k,x:fin.x,rv:fin.rv})}return null}
+
+
+// ---------- 拍卖会 v2.3.2：多人竞价 · 托 · 熟人到场 · 手动出价 ----------
+// 每件拍品有一组竞拍者 L.rs：[{n 名字, st 风格, c 心理价, g 记仇几率, k 熟人编号(-1=陌生人), sh 是否为托, out 已退出}]
+const aucRs=L=>{if(!L.rs)L.rs=[{n:L.r.n,st:L.r.st,c:L.c,g:L.r.g||0,k:-1,sh:0}];return L.rs};
+const kAll=()=>Object.keys(G.np||{}).map(Number).filter(k=>G.np[k]&&DLC[k]&&!isDL(k)&&[0,-1,-4].includes(G.np[k].st));
+const kFoe=k=>k>=0&&!!G.np[k]&&G.np[k].st==-1;
+const kRel=k=>isDL(k)?'道侣':kFoe(k)?'仇人':isTu(k)?'徒弟':isFr(k)?'知交':'有缘人';
+const aucMinBid=d=>{const L=aucL(d);return d.lb!=null?d.p+aucInc(L):L.b};
+// 灵石数额解析：「1200」「3中品50下品」「2上品」
+const lsP=s=>{s=String(s||'').replace(/[\s,，]/g,'');if(!s)return NaN;if(/^\d+(\.\d+)?$/.test(s))return Math.round(+s);let t=0,ok=0;const r=s.replace(/(\d+(?:\.\d+)?)(极品|上品|中品|下品)?/g,(m,n,u)=>{ok=1;t+=(+n)*(u?LST.find(x=>x[0]==u)[1]:1);return''});return ok&&!r.replace(/灵石/g,'')?Math.round(t):NaN};
+const aucIn=(d,ph)=>`<div class="ch" style="margin:4px 0 8px"><input id="aucx" type="text" autocomplete="off" value="${String(d.ix||'').replace(/"/g,'')}" placeholder="${ph||'自定出价（下品灵石，也可写 3中品50下品）'}" style="flex:1;min-width:0;padding:9px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--cd);color:var(--ink);font-size:14px"></div>`;
+const aucStay=(d,id)=>{G.nd={id,d};return undefined};
+const aucLine=r=>r.k>=0?(kFoe(r.k)?pk([`${r.n}冷笑一声，看都不看你一眼便举了牌。`,`${r.n}慢悠悠地举起号牌，冲你扬了扬下巴。`,`“你要的，我偏要。”${r.n}举牌的时候，声音大得半个大厅都听得见。`]):pk([`${r.n}冲你歉意地笑了笑，还是举了牌。`,`${r.n}犹豫了一下，咬着嘴唇举了牌。`,`${r.n}回头看了你一眼，眼神有些复杂，号牌却没有放下。`])):r.sh?pk(AUC.up.shill):pk(AUC.up[r.st]||AUC.up.calm);
+const aucQuitL=r=>r.k>=0?(kFoe(r.k)?`${r.n}咬着牙放下了号牌，眼神像刀子一样剜了你一下。`:`${r.n}叹了口气，放下了号牌。`):r.sh?pk(AUC.quit.shill):`（${r.n}）${pk(AUC.quit[r.st]||AUC.quit.calm)}`;
+// 开拍：其他买家之间先叫上几轮
+function aucOpen(d){const L=aucL(d);if(L.op)return'';L.op=1;d.p=L.b;d.lb=null;d.mine=0;const R=aucRs(L),inc=aucInc(L),out=[];let p=L.b,lead=null;
+ const n0=pt(60)?ri(1,4):0;for(let i=0;i<n0;i++){const c=R.filter(r=>r!==lead&&r.c>=(lead?p+inc:p));if(!c.length)break;const r=pk(c);if(lead)p+=inc*(r.st=='proud'?ri(1,2):1);lead=r;out.push(`${r.n}${i?'跟了一手':'率先举牌'}：${lsF(p)}`)}
+ if(lead){d.p=p;d.lb=R.indexOf(lead)}return out.length?out.join('；')+'。':''}
+function aucBid(d,x,jump){const L=aucL(d),inc=aucInc(L),R=aucRs(L);let pre='';
+ if(!d.my0&&pt(L.fin?35:10)){d.my0=1;const c=Math.round(L.v*rnd(AUC.myst[1],AUC.myst[2]));R.push({n:AUC.myst[0],st:'myst',c,g:20,k:-1,sh:0});L.r={n:AUC.myst[0],st:'myst',g:20};L.c=Math.max(L.c,c);pre='就在这时，楼上传来一阵轻笑——天字号雅间的灯笼亮了。'}
+ d.mine=x;const q=R.filter(r=>!r.out&&r.c<x+inc);q.forEach(r=>r.out=1);const qt=q.slice(0,2).map(aucQuitL).join('');
+ const act=R.filter(r=>!r.out);
+ if(!act.length)return aucWin(d,x,`${pre}你举牌报价${lsF(x)}。${qt}`);
+ if(jump&&x>=Math.max(...act.map(r=>r.c))*.85){act.forEach(r=>r.out=1);return aucWin(d,x,`${pre}你一口气报出${lsF(x)}，全场哗然。${act.slice(0,2).map(aucQuitL).join('')}`)}
+ const top=act.reduce((a,b)=>a.c>b.c?a:b),rs=pt(60)?top:pk(act),k=rs.st=='proud'?ri(1,3):rs.st=='myst'?ri(2,4):kFoe(rs.k)?ri(2,3):1;
+ let np=Math.min(rs.c,x+inc*k),m=`${pre}你举牌报价${lsF(x)}。${qt}${aucLine(rs)}（${lsF(np)}）`;d.lb=R.indexOf(rs);
+ const o2=act.filter(r=>r!==rs&&r.c>=np+inc);if(o2.length&&pt(35)){const r2=pk(o2);np=Math.min(r2.c,np+inc*(r2.st=='proud'?2:1));m+=`<br>话音未落，${r2.n}又举了牌：${lsF(np)}。`;d.lb=R.indexOf(r2)}
+ d.p=np;d.m=m;return'x_auction.bid'}
+function aucIBid(d,nid){const L=aucL(d),raw=String(($('aucx')||{}).value||'').trim(),x=lsP(raw),mn=aucMinBid(d);d.ix=raw;
+ if(!(x>0)){S('执事看了看你的号牌：“道友，出价写清楚些。”','p');return aucStay(d,nid)}
+ if(x<mn){S(`拍卖师笑了笑：“道友，眼下的价码是${lsF(d.lb!=null?d.p:L.b)}，再出价不能低于${lsF(mn)}。”`,'p');return aucStay(d,nid)}
+ d.ix='';return aucBid(d,Math.min(x,1e13),x>=Math.round(Math.max(mn,d.p)*1.3)?1:0)}
+function aucWatch(d){const L=aucL(d),R=aucRs(L),inc=aucInc(L),a=R.filter(r=>!r.out&&r.c>=Math.max(d.p,L.b)).sort((x,y)=>y.c-x.c);
+ if(!a.length)return aucLose(d,0,null);const w=a[0],s=a[1],p=s?Math.min(w.c,Math.max(d.p,s.c+inc)):Math.max(d.p,L.b);
+ if(a.length>=2)S(`台下${a.slice(0,3).map(r=>r.n).join('、')}你来我往，价码一路涨了上去。`,'p');return aucLose(d,p,w)}
+function aucLose(d,p,w){const L=aucL(d),R=aucRs(L);if(w===undefined){w=d.lb!=null?R[d.lb]:null;if(!w)w=R.filter(r=>!r.out&&r.c>=p).sort((x,y)=>y.c-x.c)[0]||null}
+ if(!w){S(`台下无人举牌，【${aucName(L)}】流拍了。`,'p');return aucNext(d)}
+ if(w.sh){S(`${w.n}以${lsF(p)}「拍得」【${aucName(L)}】。可散场时他并没有去交割——这件拍品被拍卖行悄悄收回了库房。${L.shk?'你心里有数：那是拍卖行的托。':''}`,'p');return aucNext(d)}
+ let t=`${w.n}以${lsF(p)}拍得【${aucName(L)}】。${L.kf?'你看着对方志得意满的样子，心里暗暗好笑——那是件赝品。':L.fin?'全场掌声雷动，你却只能看着压轴之宝落入他人之手。':''}`;
+ if(L.tp&&!L.f)t+=`${w.n}遥遥冲你举了举杯——那张纸条，原来是他塞的。`;
+ if(w.k>=0&&G.np[w.k]){if(kFoe(w.k))t+=`${w.n}冲你扬了扬手里的锦盒，笑得很得意。`;else if(lv(w.k)>=60&&pt(40)&&!L.f){gain(L.k,L.n);like(w.k,2);t+=`散场时，${w.n}把锦盒塞进你怀里：“早知道你喜欢，我就不跟你争了。”`}}
+ S(t,'p');return aucNext(d)}
+function aucWink(d){const L=aucL(d),R=aucRs(L),w=R[d.lb];w.wk=1;if(lv(w.k)>=40){w.out=1;like(w.k,1);S(`${w.n}愣了一下，冲你笑了笑，放下了号牌。`,'g');return aucBid(d,d.mine||L.b,0)}like(w.k,-1);S(`${w.n}装作没看见。`,'p');return aucStay(d,'x_auction.bid')}
+function aucExpose(d){const L=aucL(d),R=aucRs(L),w=R[d.lb];
+ if(pt(55)){w.out=1;S(`你站起身，指着${w.n}：“这位道友每次举牌前，都要先看一眼拍卖师的手势——敢问是哪家的买家？”满堂哗然。执事脸色一变，赔着笑把${w.n}请了出去，连声说“误会”。`,'k');return aucBid(d,d.mine||L.b,0)}
+ S(`你站起身指认${w.n}是托。执事面不改色：“道友喝多了。”两名护卫一左一右，把你“请”出了大厅。`,'e');d.kick=1;d.j=d.L.length-1;return aucNext(d)}
+// 熟人到场
+function aucKnown(d){const s=sxS('x_auction'),kn=kAll().filter(k=>pt(kFoe(k)?45:28)).slice(0,3);
+ if(s.foe!=null&&kFoe(s.foe)&&!kn.includes(s.foe))kn.push(s.foe);
+ kn.forEach(k=>{const foe=kFoe(k),pool0=d.L.filter(x=>!x.fin),lot=foe&&k===s.foe?d.L[d.L.length-1]:pt(25)?d.L[d.L.length-1]:pk(pool0);
+  aucRs(lot).push({n:nmK(k),st:foe?'evil':'calm',c:Math.round(lot.v*(foe?rnd(1.5,2.2):rnd(.9,1.35))),g:foe?100:0,k,sh:0})});
+ d.kn=kn;d.dlp=dlOK()&&pt(50)?1:0}
+// 席间事件
+const aucGo=d=>{d.ev=null;return aucCont(d)};
+const aucQuit=d=>{aucRet(d);aucEnd(d);return null};
+function aucFight(d,list,m,win){sf(list,m,{ow:sxSafe(()=>{win&&win();const nx=aucGo(d);if(nx)goN(nx,d)},null,'ow'),ofl:sxSafe(()=>{aucRet(d);S('等你回过神来，今夜的拍卖已经散了。','p')},null,'ofl')})}
+function aucTake(d,L,x,how){const pay=aucPay(d,x);if(pay==null)return 0;L.sold=1;let t=how+pay;if(L.f){const q=pool([L.k[0]],g=>g==0);gain(q);t+=`回去细看，才发现是件赝品。（实得【${inf(q)[0]}】${tag(q)}）`}else{gain(L.k,L.n);t+=`你得到了【${aucName(L)}】${tag(L.k)}。`}S(t,'g');d.won.push({li:d.j,k:L.k,n:L.n,x,fin:L.fin,f:L.f,rv:'拍卖行',st:'calm'});return 1}
+
+
+// ===================== 拍卖会 · 席间事件（v2.3.2）=====================
+// 每场拍卖最多 AUC.evMax 次，在两件拍品之间按 AUC.evP% 几率发生。新增事件只需往 AUCEV 里追加一条。
+AUC.up.shill=['角落里一个不起眼的人举了举牌，不紧不慢。','后排有人跟了一手，举牌的时机掐得刚刚好。','一个戴斗笠的人懒洋洋地抬了抬号牌。'];
+AUC.quit.shill=['那个不起眼的人放下号牌，低头喝起了茶。'];
+AUC.shn=['后排的灰衣客','角落里的胖商人','戴斗笠的人','靠窗的白面书生'];
+AUC.shill=22;AUC.extra=[0,2];AUC.evP=40;AUC.evMax=2;
+const aucNx=d=>d.L[d.j];
+const AUCEV=[
+ {id:'glow',ok:d=>!!aucNx(d),t:d=>`执事捧着下一件拍品【${aucName(aucNx(d))}】经过你的座位时，锦盒忽然自己震了一下，盒缝里透出一缕光，直直照在你身上。四周几道目光一齐转了过来。`,
+  o:d=>{const L=aucNx(d);return[[`当场开口，按起拍价${lsF(L.b)}买下它`,()=>{if(pt(55)){aucTake(d,L,L.b,'拍卖师沉吟片刻，竟点了头：“宝物择主，本楼不拦。”');return aucGo(d)}aucRs(L).forEach(r=>r.c=Math.round(r.c*1.3));S('拍卖师笑着摇头：“规矩就是规矩。”可台下好几个人的眼神，都变得热切起来。','p');return aucGo(d)},aucCap(d)<L.b],
+   G.s>=3&&['以神识探一探锦盒',()=>{if(L.f){L.kf=1;S('你神识一触，盒里那股光是一张光符贴出来的。','k')}else{L.kr=1;S('盒中灵韵自然流转，是真东西。','g')}return aucGo(d)}],['按住锦盒，不动声色',()=>aucGo(d)]]}},
+ {id:'thief',t:'你身边的座位不知什么时候换了一个人。拍卖师报价的时候，你觉得腰间的储物袋轻轻动了一下。',
+  o:d=>[['一把扣住那只手',()=>{if(pt(60)){ST(xS(5),'拍卖会·小贼的赔礼');S('你扣住了一只细瘦的手腕。小贼脸都白了，把这一晚偷来的灵石全倒了出来求你别声张。','g')}else{const v=Math.min(G.st,xS(3));if(v)ST(-v,'拍卖会·被偷');S('那只手滑得像泥鳅，一眨眼就没影了。'+(v?`你的灵石少了${lsF(v)}。`:''),'e')}return aucGo(d)}],
+   ['装作不知',()=>{const v=Math.min(G.st,xS(3));if(v)ST(-v,'拍卖会·被偷');S(v?`散场时你一摸，少了${lsF(v)}。`:'那只手在你空空的储物袋里摸了半天，悻悻地缩了回去。','p');return aucGo(d)}],
+   ['反手去摸他的储物袋',()=>{gdA(-2);if(pt(50)){ST(xS(6),'拍卖会·反偷');S('你比他快。他的储物袋里鼓鼓囊囊，全是今晚的“收成”。','p');return aucGo(d)}S('你的手刚伸过去，就被执事按住了。','e');d.kick=1;d.j=d.L.length-1;return aucNext(d)}]]},
+ {id:'typo',ok:d=>!!aucNx(d),t:d=>{const L=aucNx(d);return`拍卖师一时口误，把下一件【${aucName(L)}】的起拍价报成了${lsF(Math.max(1,Math.round(L.b/10)))}——全场先是一愣，随即举牌声响成了一片。`},
+  o:d=>{const L=aucNx(d),c=Math.max(1,Math.round(L.b/10));return[[`抢先举牌：${lsF(c)}`,()=>{if(pt(30)){aucTake(d,L,c,'拍卖师的脸抽了一下，还是落了槌：“本楼……说话算话。”')}else S('拍卖师擦了擦汗：“口误，口误，不作数！”满堂嘘声。','p');return aucGo(d)},aucCap(d)<c],
+   ['举手提醒拍卖师',()=>{gdA(1);S('拍卖师连忙改口，散场后亲自给你送来一份谢礼：'+gainT(lk(0))+'。','g');return aucGo(d)}],['不出声',()=>aucGo(d)]]}},
+ {id:'brawl',t:'前排两位修士为了上一件拍品吵了起来，一言不合，剑光便亮了起来。桌椅翻倒，拍卖台上的锦盒摇摇欲坠。',
+  o:d=>[['护住拍卖台',()=>{aucFight(d,[cvX('闹事修士',0,[0]),cvX('闹事修士',-1,[2])],.85,()=>{d.disc=.85;S('闹事的人被你制住了。拍卖行的东家亲自过来道谢：“今晚道友拍下的东西，本楼只收八五成。”','g')});return null}],
+   ['趁乱离场',()=>aucQuit(d)],['坐着看热闹',()=>{if(pt(30))hurt(.06,'一道剑气擦着你的耳朵飞过，');return G.over?null:aucGo(d)}]]},
+ {id:'note',ok:d=>!!aucNx(d),t:'一个跑堂的少年往你手里塞了一张折好的纸条，转身就钻进了人群。纸条上只有一行字：「下一件是假的。」',
+  o:d=>{const L=aucNx(d);return[['收进袖子',()=>{L.tp=1;return aucGo(d)}],['追上那个少年问个清楚',()=>{if(pt(50)){if(L.f)L.kf=1;else L.kr=1;S(L.f?'少年被你拎住后领，哭丧着脸说：“是后厨的老刘叫我送的，他说那东西是他亲手做旧的！”':'少年被你拎住后领，老实交代：“是三号桌那位爷让我送的，给了我一块灵石……”','k')}else S('少年钻进人堆，再也找不着了。','p');return aucGo(d)}],['揉成一团扔了',()=>aucGo(d)]]}},
+ {id:'insert',t:'一个衣衫褴褛的散修冲上台，跪在拍卖师面前：“求您……让我卖了它。我娘等着灵石救命。”他手里捧着一块古旧的玉佩。拍卖师看了看，叹了口气：“临时加拍一件。”',
+  o:d=>{const c=xS(8);return[[`举牌：${lsF(c)}`,()=>{ST(-c,'拍卖会·加拍玉佩');gdA(2);S('没人跟你争。散修冲你磕了三个头，攥着灵石跑了出去。'+(pt(30)?'你回去细看那块玉佩，玉心里竟封着一缕剑意：'+gainT(lk(2)):'玉佩温润，是块好玉：'+gainT(lk(0)))+'。','g');return aucGo(d)},G.st<c],
+   ['举牌帮他把价抬上去',()=>{gdA(2);if(pt(60)){S('你一举牌，台下又有几个人跟了进来，最后被一位富商拍走，价钱比散修想的翻了一倍。他回头冲你作揖。','g');return aucGo(d)}const c2=xS(12);if(G.st>=c2){ST(-c2,'拍卖会·加拍玉佩');S('没人跟了——东西落在了你手里。'+gainT(lk(0))+'。散修红着眼眶向你一拜。','p')}else S('没人跟了，你又拿不出那么多灵石。执事看了看你，叹口气，自己掏钱替你垫了。','p');return aucGo(d)}],['不管',()=>aucGo(d)]]}},
+ {id:'blind',t:()=>`拍卖行临时推出十只封死的「暗宝匣」，每只一口价${lsF(xS(6))}，里面装着什么，连拍卖师都不知道。`,
+  o:d=>{const c=xS(6),open=()=>{const r=Math.random();return r<.3?gm('W0'):r<.75?gainT(lk(0)):r<.95?gainT(lk(1)):gainT(lk(2))};return[[`买一只（${lsF(c)}）`,()=>{ST(-c,'拍卖会·暗宝匣');S('匣子打开：'+open()+'。','p');return aucGo(d)},G.st<c],[`买三只（${lsF(c*3)}）`,()=>{ST(-c*3,'拍卖会·暗宝匣');S('三只匣子依次打开：'+[open(),open(),open()].join('、')+'。','p');return aucGo(d)},G.st<c*3],['不买',()=>aucGo(d)]]}},
+ {id:'dark',t:'满楼的灯火忽然同时熄灭。黑暗里一阵骚动——有人在抢拍卖台上的锦盒！',
+  o:d=>[['出手拦人',()=>{aucFight(d,[cvX('夜盗',0,[0]),cvX('夜盗',-1,[2])],.85,()=>{ST(xS(10),'拍卖会·护宝谢礼');S('灯重新亮起来时，两个夜盗被你按在地上。拍卖行送来一份谢礼。','g')});return null}],
+   ['趁黑也摸一把',()=>{gdA(-4);if(pt(50)){S('你摸到了一只锦盒，揣进了袖子：'+gainT(lk(1))+'。','p');return aucGo(d)}sxS('x_auction').ban=Math.max(sxG('x_auction').ban||0,G.age+5);S('灯亮了。你的手还搭在锦盒上。执事什么也没说，只是把你的名字记进了账簿。（五年内，拍卖行不再欢迎你）','e');return aucQuit(d)}],['原地不动',()=>aucGo(d)]]},
+ {id:'qizou',t:'邻座一位白发老修士忽然浑身抽搐，七窍渗血——走火入魔了。周围的人纷纷避开，没人敢碰他。',
+  o:d=>[hv('P1')&&['喂他一颗疗伤丹',()=>{tk('P1');gdA(2);S('老修士缓过气来，握着你的手说不出话，最后把一只旧锦囊塞给了你：'+gainT(lk(1))+'。','g');return aucGo(d)}],
+   ['以灵力替他梳理经脉',()=>{hurt(.05,'他体内乱窜的灵力反冲进你的经脉，');if(G.over)return null;gdA(2);if(pt(50))S('老修士醒了，冲你点点头，没多说什么。散场时，你在座位上发现了一枚玉简：'+gainT(pool(['S','T'],g=>g>=1))+'。','g');return aucGo(d)}],
+   ['不管',()=>{gdA(-1);S('执事把他抬了出去。拍卖照常进行。','p');return aucGo(d)}]]},
+ {id:'drink',ok:d=>!!aucNx(d),t:'一位侍者端来一杯「楼主请的」灵酒，酒香扑鼻。',
+  o:d=>{if(d.dbad==null)d.dbad=pt(45)?1:0;const bad=d.dbad;return[['一饮而尽',()=>{if(bad){aucNx(d).sl=1;S('酒入喉，一股甜腻的困意涌了上来。','e')}else{G.mp=mm();S('好酒。灵力都满了。','g')}return aucGo(d)}],G.s>=3&&['以神识探一探酒',()=>{S(bad?'酒里掺了「醉仙散」——有人不想你清醒着看下一件拍品。你把酒倒进了花盆。':'酒里什么都没有，只是一杯好酒。你喝了。','k');if(!bad)G.mp=mm();return aucGo(d)}],['婉拒',()=>aucGo(d)]]}},
+ {id:'fame',ok:()=>(G.bio||[]).length>=8,t:()=>`拍卖师忽然停了下来，朝你的方向一揖：“今夜有贵客——${G.n}道友也到了！”满堂目光齐刷刷落在你身上。`,
+  o:d=>[['起身还礼',()=>{rumMe(`${G.n}现身${d.h[0]}拍卖会`);d.L.slice(d.j).forEach(L=>aucRs(L).forEach(r=>r.c=Math.round(r.c*1.15)));S('掌声四起。可接下来，你每看一件拍品，台下就有好几个人跟着打量那一件。','p');return aucGo(d)}],
+   ['“下一件，我志在必得。”',()=>{const L=aucNx(d);if(L)aucRs(L).forEach(r=>{if(r.st=='proud'||kFoe(r.k))r.c=Math.round(r.c*1.3);else if(pt(60))r.c=Math.round(r.c*.7)});S('大厅安静了一瞬。有人低下了头，也有人笑了。','p');return aucGo(d)}],['压低斗笠',()=>aucGo(d)]]},
+ {id:'lend',ok:d=>(d.kn||[]).some(k=>!kFoe(k)&&G.np[k]),t:d=>{const k=d.kn.find(k=>!kFoe(k)&&G.np[k]);d.lk=k;return`${nmK(k)}挤到你身边，压低声音：“下一件我非拿下不可，可灵石差了一点……能不能借我${lsF(xS(10))}？”`},
+  o:d=>{const k=d.lk,c=xS(10);return[[`借给${TA(k)}`,()=>{ST(-c,`借给${nmK(k)}`);like(k,4);later('x_auction.repay',ri(2,6),{k,c});return aucGo(d)},G.st<c],[`塞给${TA(k)}，不用还`,()=>{ST(-c,`赠予${nmK(k)}`);like(k,7);gdA(1);return aucGo(d)},G.st<c],['“我也不宽裕。”',()=>{like(k,-2);return aucGo(d)}]]}},
+ {id:'qiling',ok:d=>!!G.as&&!!aucNx(d)&&aucNx(d).k[0]=='A',t:d=>`下一件【${aucName(aucNx(d))}】被捧上台的一刻，你识海里的器灵猛地一震：“那是……我的兄弟。”`,
+  o:d=>[['“我把它带回来。”',()=>{aucNx(d).ql=1;return aucGo(d)}],['“只是一件法宝罢了。”',()=>{if(G.as.temper==0&&pt(40))G.as.temper=1;S('器灵一整晚都没再出声。','p');return aucGo(d)}]]},
+ {id:'mouse',ok:()=>G.bz.some(z=>z.d&&z.i==1),t:'出战的噬金鼠从你袖口钻了出来，冲着预展台吱吱乱叫，小爪子拼命比划。',
+  o:d=>[['顺着它比划的方向看',()=>{const L=d.L.slice(d.j).find(x=>x.f&&!x.kf);if(L){L.kf=1;S(`它指着【${aucName(L)}】，嫌弃地打了个喷嚏。`,'k')}else{const L2=d.L.slice(d.j).sort((a,b)=>b.v-a.v)[0];if(L2){L2.kr=1;S(`它盯着【${aucName(L2)}】直流口水。`,'k')}}return aucGo(d)}],['把它塞回袖子里',()=>aucGo(d)]]},
+ {id:'dljc',ok:d=>d.dlp&&dlOK(),t:()=>`台上换了一位风姿绰约的${G.sex?'男':'女'}拍卖师。${nmK(G.dl.k)}靠在你肩上，忽然掐了你一把：“你看得眼睛都直了。”`,
+  o:d=>[['“我在看拍品。”',()=>{like(G.dl.k,pt(50)?1:-2);return aucGo(d)}],[`握住${TA(G.dl.k)}的手`,()=>{like(G.dl.k,3);return aucGo(d)}],['“是挺好看的。”',()=>{like(G.dl.k,-4);S(`${nmK(G.dl.k)}整晚都没理你。`,'e');return aucGo(d)}]]},
+];
+
+
+// ---------- 拍卖会 v2.3.3：寄拍升级 · 散场赠礼 ----------
+// 寄拍：一场最多寄 AUC.csMax 件，可设底价；寄拍品作为一件真正的拍品，有陌生买家与在场熟人竞价。
+AUC.csMax=2;AUC.csFee=.05;
+const aucTier=k=>(rar(k)||[0])[0];
+const aucCsOK=k=>aucPlOK(k)&&(V(k)>=30||aucTier(k)>=2);
+const aucCsL=()=>Object.keys(G.iv).filter(aucCsOK).sort((a,b)=>V(b)-V(a)).slice(0,8);
+const aucCq=d=>{if(!d.cq){d.cq=[];if(d.cs&&!d.csd)d.cq.push({k:d.cs,res:0});d.cs=null}return d.cq};
+const aucCqCur=d=>aucCq(d).find(x=>!x.done);
+function aucCsRet(d){const L=aucCq(d).filter(x=>!x.done);if(!L.length)return;L.forEach(x=>{x.done=1;add(x.k)});S(`后堂朝奉把你寄拍的${L.map(x=>`【${inf(x.k)[0]}】`).join('、')}原样退了回来。`,'p')}
+function aucCsBuild(d,q){if(q.rs)return q.rs;const v=V(q.k),t=aucTier(q.k),rs=[];
+ for(let i=ri(2,4);i>0;i--){const r=aucRv();if(!rs.some(x=>x.n==r.n))rs.push({n:r.n,st:r.st,c:Math.round(v*rnd(r.lo,r.hi)*.9),k:-1})}
+ (d.kn||[]).filter(k=>G.np[k]&&!kFoe(k)&&pt(35)).forEach(k=>rs.push({n:nmK(k),st:'calm',c:Math.round(v*rnd(.9,1.4)),k}));
+ if(t>=3&&pt(30))rs.push({n:AUC.myst[0],st:'myst',c:Math.round(v*rnd(1.8,2.6)),k:-1});
+ q.b=Math.max(1,Math.round(v*.7));q.rs=rs;return rs}
+function aucCsRes(d,q,how){const v=V(q.k),rs=(q.rs||[]).slice().sort((a,b)=>b.c-a.c),top=rs[0],sec=rs[1],fl=Math.max(q.b,q.res||0),inc=Math.max(1,Math.round(q.b*.1));q.done=1;
+ if(!top||top.c<fl){add(q.k);const hi=top?Math.max(q.b,Math.min(top.c,fl-inc)):0;S(`${how||''}${top?`台下最高只喊到${lsF(hi)}，${q.res&&hi>=q.b?`没到你定的底价${lsF(q.res)}，`:''}拍卖师摇了摇头`:'台下一片安静，竟无人举牌'}——【${inf(q.k)[0]}】流拍，原样退了回来。`,'p');return aucCont(d)}
+ const p=Math.max(fl,Math.min(top.c,sec?sec.c+inc:fl)),net=Math.round(p*(1-AUC.comm));ST(net,`寄拍所得·${inf(q.k)[0]}`);
+ let t=`${how||''}${rs.slice(0,3).map(r=>r.n).join('、')}${rs.length>1?'你来我往，':''}最终${top.n}以${lsF(p)}拍下了你的【${inf(q.k)[0]}】。扣除一成佣金，你实得${lsF(net)}。`;
+ if(top.k>=0&&G.np[top.k]){like(top.k,2);t+=`${top.n}捧着锦盒，隔着人群冲你笑了笑。`}
+ if(aucTier(q.k)>=3&&p>=v*1.5)rumMe(`${G.n}寄拍的【${inf(q.k)[0]}】在${d.h[0]}拍出${lsF(p)}`);
+ S(t,'g');return aucCont(d)}
+// 散场赠礼：拍到的东西可以送给今夜在场的人
+const aucPresent=d=>{const L=(d.kn||[]).filter(k=>G.np[k]&&[0,-1,-4].includes(G.np[k].st)).map(k=>({k,n:nmK(k),rel:kRel(k)}));if(d.dlp&&dlOK())L.unshift({k:G.dl.k,n:nmK(G.dl.k),rel:'道侣',dl:1});return L};
+function aucGiftTo(d,w){const out=aucPresent(d),L=w.li!=null?d.L[w.li]:null;if(L&&L.rs)L.rs.filter(r=>r.k<0&&!r.sh).forEach(r=>{if(!out.some(x=>x.n==r.n))out.push({k:-1,n:r.n,st:r.st,rel:'与你争过这件'})});
+ if(L&&L.rs)out.forEach(x=>{if(x.k>=0&&L.rs.some(r=>r.k===x.k))x.want=1});return out.slice(0,6)}
+const aucGiftable=d=>(d.won||[]).filter(w=>!w.f&&!w.gv&&hv(w.k)>=(w.n||1)&&aucGiftTo(d,w).length);
+function aucGive(d,w,r){const t=aucTier(w.k),it=`【${inf(w.k)[0]}】`;tk(w.k,w.n||1);w.gv=r.n;let s;
+ if(r.dl){like(r.k,3+t);s=`${r.n}接过锦盒，嘴上说着“乱花钱”，一路上却攥着没撒手。`}
+ else if(r.k>=0&&kFoe(r.k)){if(pt(30)){add(w.k,w.n||1);w.gv=0;s=`${r.n}把锦盒推了回来：“谁稀罕你的东西。”转身就走，走了几步，又回头看了你一眼。`}else{s=`${r.n}盯着锦盒看了很久，一句话也没说，收进了袖子里。`;if(pt(35+t*8))later('x_auction.fret',ri(1,6),{k:r.k,it:w.k})}}
+ else if(r.k>=0){like(r.k,3+t*2+(r.want?3:0));s=r.want?`${r.n}愣住了：“这……我方才明明……”话没说完，眼圈先红了。`:`${r.n}有些意外，接过锦盒，郑重地收好了。`;if(pt(35+t*5))later('x_auction.kret',ri(2,12),{k:r.k,it:w.k})}
+ else{s=pk([`${r.n}怔了怔，双手接过锦盒，深深看了你一眼，什么也没说。`,`${r.n}张了张嘴，最后只抱了抱拳，把你的样子仔细记了一遍。`,`${r.n}接过锦盒，问了你的名号，郑重地记下了。`]);if(pt(50+t*5))later('x_auction.sret',ri(3,20),{n:r.n,st:r.st||'calm',it:w.k})}
+ S(`你把${it}递了过去。${s}`,'p');return aucGiftable(d).length?'x_auction.door':'x_auction.after'}
+
+story({id:'x_auction',cd:AUC.cd,need:()=>!((sxG('x_auction').ban||0)>G.age),
+ w:()=>{const r=G.st/(AUC.rich*sc());return clamp(AUC.w0+r,AUC.w0,AUC.wmax)},
+ i:()=>{const h=pk(AUC.house),L=[];for(let j=0;j<AUC.lots;j++)L.push(aucLot(0));L.push(aucLot(1));const d={h,L,j:0,vip:0,ex:0,intel:0,won:[],p:0,m:'',my0:0,gr:0,cs:null,csd:0,amb:0,pl:[],watch:0};aucKnown(d);return d},
  t:d=>`坊市里贴出一张洒金告示：【${d.h[0]}·${d.h[1]}】今夜开槌，拍品${d.L.length}件，压轴之宝秘不示人。${d.h[0]}${d.h[2]}。门口早已排起长队——验资、领号牌、交押金，一样也不能少。`,
- o:d=>{const f=xS(AUC.fee[0]),v=xS(AUC.fee[1]),hasC=Object.keys(G.iv).some(k=>'PASTMZEF'.includes(k[0])&&V(k)>=30);return[
+ o:d=>{const f=xS(AUC.fee[0]),v=sxG('x_auction').vipc?0:xS(AUC.fee[1]),hasC=aucCsL().length>0;return[
   [`领号牌入大厅（${lsF(f)}）`,()=>{ST(-f,'拍卖会·号牌');d.vip=0;return'x_auction.hall'},G.st<f],
-  [`包一间雅间（${lsF(v)}：隐去身份，多鉴一件，散场走密道）`,()=>{ST(-v,'拍卖会·雅间');d.vip=1;return'x_auction.hall'},G.st<v],
-  hasC&&[`先去后堂寄拍一件宝物（${lsF(f)}）`,()=>{ST(-f,'拍卖会·号牌');d.vip=0;return'x_auction.consign'},G.st<f],
+  [v?`包一间雅间（${lsF(v)}）`:'凭贵宾玉牌入雅间',()=>{ST(-v,'拍卖会·雅间');d.vip=1;return'x_auction.hall'},G.st<v],
+  hasC&&[`先去后堂寄拍宝物（${lsF(f)}）`,()=>{ST(-f,'拍卖会·号牌');d.vip=0;return'x_auction.consign'},G.st<f],
   ['不去凑这个热闹',()=>null]]},
  sub:{
-  consign:{t:'后堂的朝奉戴着水晶镜片，接过宝物便细细端详：“寄拍抽一成佣金，起拍价按本楼估价走。道友要寄哪一件？”',
-   o:d=>[...Object.keys(G.iv).filter(k=>'PASTMZEF'.includes(k[0])&&V(k)>=30).sort((a,b)=>V(b)-V(a)).slice(0,4).map(k=>[`寄拍【${inf(k)[0]}】${tag(k)}（估价${lsF(V(k))}）`,()=>{tk(k);d.cs=k;S(`朝奉给你开了一张寄拍凭据，【${inf(k)[0]}】被小心地放进了锦盒。`,'p');return'x_auction.hall'}]),
-    ['想了想，还是不寄了',()=>'x_auction.hall']]},
-  hall:{t:d=>`${d.vip?'伙计躬身把你引进二楼雅间，珠帘半垂，楼下大厅一览无余。':'你在大厅后排找了个位置坐下，四周坐满了各宗各派的修士。'}预展台上，今夜的拍品一字排开：<br>`+d.L.map((L,j)=>L.fin?`压轴：锦盒封存，开拍时揭晓`:`${j+1}号【${aucName(L)}】${tag(L.k)}　估价${lsF(L.v)}${L.kf?'（你看出是赝品）':L.kr?'（你确认是真品）':''}`).join('<br>'),
+  consign:{t:d=>{const q=aucCq(d);return`后堂的朝奉戴着水晶镜片，接过宝物便细细端详：“寄拍抽一成佣金，起拍价按本楼估价七成走。道友若怕贱卖，可以定个底价——不到底价，本楼不落槌。一场最多寄${AUC.csMax}件。”${q.length?`<br>已寄：${q.map(x=>`【${inf(x.k)[0]}】${x.res?`（底价${lsF(x.res)}）`:''}`).join('、')}`:''}`},
+   x:d=>aucIn(d,'底价（可不填；不到这个数就不卖）'),
+   o:d=>{const q=aucCq(d);return[...(q.length<AUC.csMax?aucCsL():[]).map(k=>[`寄拍【${inf(k)[0]}】${tag(k)}（估价${lsF(V(k))}）`,()=>{const raw=String(($('aucx')||{}).value||'').trim(),r=raw?lsP(raw):0;if(raw&&!(r>0)){S('朝奉推了推镜片：“底价写清楚些，或者干脆不写。”','p');return aucStay(d,'x_auction.consign')}d.ix='';tk(k);q.push({k,res:r||0});S(`朝奉给你开了一张寄拍凭据，【${inf(k)[0]}】被小心地放进了锦盒${r?`，凭据上写着「底价${lsF(r)}」`:''}。`,'p');return q.length<AUC.csMax&&aucCsL().length?'x_auction.consign':'x_auction.hall'}]),
+    q.length?['就这些，进场',()=>'x_auction.hall']:['想了想，还是不寄了',()=>'x_auction.hall']]}},
+  hall:{t:d=>`${d.vip?'伙计躬身把你引进二楼雅间，珠帘半垂，楼下大厅一览无余。':'你在大厅后排找了个位置坐下，四周坐满了各宗各派的修士。'}${(d.kn||[]).length?`人群里，你看见了${d.kn.filter(k=>G.np[k]).map(k=>`${nm(k)}（${kRel(k)}）`).join('、')}。`:''}${d.dlp&&dlOK()?`${nm(G.dl.k)}陪你一起来了。`:''}${aucCq(d).length?`后堂收下了你寄拍的${aucCq(d).map(x=>`【${inf(x.k)[0]}】`).join('、')}。`:''}预展台上，今夜的拍品一字排开：<br>`+d.L.map((L,j)=>L.fin?`压轴：锦盒封存，开拍时揭晓`:`${j+1}号【${aucName(L)}】${tag(L.k)}　估价${lsF(L.v)}${L.kf?'（你看出是赝品）':L.kr?'（你确认是真品）':''}`).join('<br>'),
    o:d=>[...d.L.map((L,j)=>!L.fin&&!L.kf&&!L.kr&&d.ex<(d.vip?3:2)&&[`上前鉴看${j+1}号【${inf(L.k)[0]}】`,()=>{d.ex++;const p=clamp(45+12*rl()+(d.vip?10:0)+8*(sxG('x_au_appraise').lv||0),10,95);if(pt(p)){if(L.f){L.kf=1;S(`你借着灯光细看，${inf(L.k)[0]}的纹路里有一道新磨的痕迹——是赝品！`,'k')}else{L.kr=1;S(`你以神识细细探过一遍，灵韵自然，确是真品。`,'g')}}else S(`你看了半天，看不出什么端倪。`,'p');return'x_auction.hall'}]),
     !d.intel&&[`塞给伙计一块灵石，打听今晚的买家（${lsF(xS(1))}）`,()=>{ST(-xS(1),'拍卖会·打听');d.intel=1;S('伙计左右看看，压低声音：“'+d.L.map((L,j)=>`${L.fin?'压轴':j+1+'号'}，${L.r.n}${L.c>L.v*1.5?'志在必得':'只是随便看看'}`).join('；')+'。”','p');return'x_auction.hall'},G.st<xS(1)],
-    ['入席——开槌！',()=>{S('一声清越的钟鸣，大厅里安静下来。白须拍卖师登台，向四方一揖：“诸位道友，今夜的拍卖，开始了。”','k');return'x_auction.lot'}]]},
-  lot:{t:d=>{const L=aucL(d);return`${L.fin?'灯火一暗，侍女捧上一只玄色锦盒，盒盖开启的刹那，满堂宝光！拍卖师的声音都高了几分：“压轴之宝——':'拍卖师揭开红绸：“第'+(d.j+1)+'件拍品——'}【${aucName(L)}】${tag(L.k)}！”${pk(AUC.intro[aucCat(L.k)]||AUC.intro.W)}（${inf(L.k)[1]}）<br>本楼估价${lsF(L.v)}，起拍价${lsF(L.b)}，每次加价不少于${lsF(aucInc(L))}。${d.intel||d.vip?`<br>（你注意到${L.r.n}已经坐直了身子。）`:''}`},
-   o:d=>{const L=aucL(d);return[[`举牌——起拍价 ${lsF(L.b)}`,()=>{d.p=L.b;return aucBid(d,L.b,0)},G.st<L.b],['静观其变',()=>aucLose(d,Math.min(L.c,Math.round(L.b*rnd(1.3,1.9))))]]}},
-  bid:{t:d=>{const L=aucL(d);return`${d.m}<br>当前最高价：<b>${lsF(d.p)}</b>（${L.r.n}）。拍卖师环视全场：“还有没有更高的？”`},
-   o:d=>{const L=aucL(d),a=d.p+aucInc(L),b=Math.round(d.p*1.3);return[
-    [`跟价：${lsF(a)}`,()=>aucBid(d,a,0),G.st<a],
-    [`一口气加三成：${lsF(b)}（压对方的气势）`,()=>aucBid(d,b,1),G.st<b],
-    !L.pb&&(G.s>=3||d.vip)&&[d.vip?'让雅间伙计去探对方的底':'以神识探查对方虚实',()=>{L.pb=1;const lo=Math.round(L.c*rnd(.85,.95)),hi=Math.round(L.c*rnd(1.05,1.15));S(`${d.vip?'伙计回来附耳低语':'你神识悄然扫过，对方的储物袋灵光起伏'}——${L.r.n}的底线，大约在${lsF(lo)}到${lsF(hi)}之间。`,'s');return'x_auction.bid'}],
-    ['放手，让给对方',()=>aucLose(d,d.p)]]}},
-  mine:{t:d=>`拍卖师拿起一只锦盒：“下一件，是一位道友寄拍的【${inf(d.cs)[0]}】${tag(d.cs)}，起拍价${lsF(Math.round(V(d.cs)*.7))}！”你坐在台下，手心微微出汗。`,
-   o:d=>{const v=V(d.cs);const nx=()=>{if(d.j<d.L.length)return'x_auction.lot';d.j--;return aucNext(d)};return[
-    ['静看竞价',()=>{if(pt(10)){add(d.cs);S(`台下一片安静，竟无人举牌——流拍了。锦盒原样退了回来。`,'p')}else{const p=Math.round(v*rnd(.95,1.9)),net=Math.round(p*(1-AUC.comm));ST(net,`寄拍所得·${inf(d.cs)[0]}`);S(`几家争了几轮，最终以${lsF(p)}落槌。扣除一成佣金，你实得${lsF(net)}。`,'g')}d.cs=null;return nx()}],
-    ['暗中托人抬价',()=>{if(pt(65)){const p=Math.round(v*rnd(1.5,2.4)),net=Math.round(p*(1-AUC.comm));ST(net,`寄拍所得·${inf(d.cs)[0]}`);S(`托儿几次恰到好处的举牌，把价码抬上了天，最终以${lsF(p)}成交。（实得${lsF(net)}）`,'g');gdA(-1)}else{const p=Math.round(v*rnd(1.3,1.8)),fee=Math.round(p*AUC.comm);ST(-Math.min(G.st,fee),`寄拍佣金·托价失手`);add(d.cs);S(`托儿抬得太狠，对家全都收了手——东西砸在了自己手里。宝物退回，还白白赔上${lsF(fee)}的佣金。`,'e')}d.cs=null;return nx()}]]}},
-  after:{t:d=>{const w=d.won.map(x=>`【${inf(x.k)[0]}】`).join('、');return(d.vip?'散场后，雅间伙计提着灯笼，领你从一条密道离开了坊市。':'夜深散场，人潮从楼里涌出，各自御器而去。')+(w?`今夜你拍得${w}，共花费${lsF(d.spent)}。`:'今夜你空手而归。')+(d.amb?`<br>你刚出坊市三十里，前方的山道上便亮起了几点幽光——${d.gn?`是${d.gn}的人！`:'有人盯上了你的储物袋！'}“道友今夜好大的手笔，”为首那人笑道，“东西留下，人可以走。”`:'')},
+    ['入席',()=>'x_auction.yz']]},
+  yz:{t:d=>`开槌之前，执事捧着账簿挨席验资：“本楼规矩——举牌之人，须有相应的身家。灵石不够的，可以拿宝物到质库作押。”<br>你名下灵石：${lsF(G.st)}；质押之物作价：${lsF(aucPV(d))}${d.pl.length?`（${d.pl.map(([k,n])=>`【${inf(k)[0]}】${n>1?'×'+n:''}`).join('、')}）`:''}；<b>验资额度：${lsF(aucCap(d))}</b>。<br>今夜最低的起拍价是${lsF(aucMin(d))}。`,
+   o:d=>[...Object.keys(G.iv).filter(aucPlOK).sort((a,b)=>V(b)-V(a)).slice(0,6).map(k=>[`抵押【${inf(k)[0]}】${tag(k)}（作价${lsF(Math.round(V(k)*AUC.pledge))}）`,()=>{tk(k);const e=d.pl.find(x=>x[0]==k);if(e)e[1]++;else d.pl.push([k,1]);return'x_auction.yz'}]),
+    d.pl.length&&['赎回全部抵押',()=>{aucRet(d);return'x_auction.yz'}],
+    ['验资完毕，领牌入席',()=>{S(`执事在你的号牌上盖了一方朱印：验资${lsF(aucCap(d))}。一声清越的钟鸣，大厅里安静下来。白须拍卖师登台，向四方一揖：“诸位道友，今夜的拍卖，开始了。”`,'k');return'x_auction.lot'},aucCap(d)<aucMin(d)],
+    ['不举牌，只旁听',()=>{d.watch=1;aucRet(d);S('你把号牌压在了袖子里。一声清越的钟鸣，今夜的拍卖开始了。','p');return'x_auction.lot'}]]},
+  lot:{t:d=>{const L=aucL(d),R=aucRs(L),op=aucOpen(d),kn=R.filter(r=>r.k>=0&&G.np[r.k]);return`${L.fin?'灯火一暗，侍女捧上一只玄色锦盒，盒盖开启的刹那，满堂宝光！拍卖师的声音都高了几分：“压轴之宝——':'拍卖师揭开红绸：“第'+(d.j+1)+'件拍品——'}【${aucName(L)}】${tag(L.k)}！”${pk(AUC.intro[aucCat(L.k)]||AUC.intro.W)}（${inf(L.k)[1]}）<br>本楼估价${lsF(L.v)}，起拍价${lsF(L.b)}，每次加价不少于${lsF(aucInc(L))}。${L.tp?'<br>你想起了袖子里那张纸条。':''}${L.sl?'<br>你眼皮发沉，台上的东西看着都有些重影。':''}${kn.length?`<br>你看见${kn.map(r=>nmK(r.k)).join('、')}也直起了身子。`:''}${d.intel||d.vip?`<br>（你注意到${R.filter(r=>r.k<0&&!r.sh).map(r=>r.n).slice(0,3).join('、')}已经坐直了身子。）`:''}${op?'<br>'+op:''}${d.lb!=null?`<br>当前最高价：<b>${lsF(d.p)}</b>（${R[d.lb].n}）。`:''}`},
+   x:d=>d.watch?'':aucIn(d),
+   o:d=>{const L=aucL(d),R=aucRs(L),a=d.lb!=null?d.p+aucInc(L):L.b;return[!d.watch&&[d.lb!=null?`跟价：${lsF(a)}`:`举牌——起拍价 ${lsF(L.b)}`,()=>aucBid(d,a,0),aucCap(d)<a||!!L.sl],
+    !d.watch&&!L.sl&&['按上面填写的数出价',()=>aucIBid(d,'x_auction.lot')],
+    L.sl&&!d.watch&&['掐自己一把，强打精神',()=>{L.sl=0;hurt(.02,'你狠狠掐了一下掌心，');return G.over?null:aucStay(d,'x_auction.lot')}],
+    ['静观其变',()=>aucWatch(d)]]}},
+  bid:{t:d=>{const L=aucL(d),R=aucRs(L),w=R[d.lb]||R[0],on=R.filter(r=>!r.out).length;return`${d.m}<br>当前最高价：<b>${lsF(d.p)}</b>（${w.n}${w.k>=0&&G.np[w.k]?`·${kRel(w.k)}`:''}）。${on>1?`场上仍有${on}家在争。`:''}拍卖师环视全场：“还有没有更高的？”`},
+   x:d=>aucIn(d),
+   o:d=>{const L=aucL(d),R=aucRs(L),w=R[d.lb]||R[0],a=d.p+aucInc(L),b=Math.round(d.p*1.3);return[
+    [`跟价：${lsF(a)}`,()=>aucBid(d,a,0)],
+    [`一口气加三成：${lsF(b)}`,()=>aucBid(d,b,1)],
+    ['按上面填写的数出价',()=>aucIBid(d,'x_auction.bid')],
+    !L.pb&&(G.s>=3||d.vip)&&[d.vip?'让雅间伙计去探对方的底':'以神识探查对方虚实',()=>{L.pb=1;const lo=Math.round(w.c*rnd(.85,.95)),hi=Math.round(w.c*rnd(1.05,1.15));if(w.sh)L.shk=1;S(`${d.vip?'伙计回来附耳低语':'你神识悄然扫过，对方的储物袋灵光起伏'}——${w.n}的底线，大约在${lsF(lo)}到${lsF(hi)}之间。${w.sh?(d.vip?'伙计又补了一句：“这人是楼里的。”':'可那储物袋几乎是空的——他根本付不起这个价。'):''}`,'s');return aucStay(d,'x_auction.bid')}],
+    w.k>=0&&G.np[w.k]&&!kFoe(w.k)&&!w.wk&&[`冲${nmK(w.k)}使个眼色`,()=>aucWink(d)],
+    w.sh&&L.shk&&!w.xp&&[`当众指认${w.n}是托`,()=>{w.xp=1;return aucExpose(d)}],
+    ['放手',()=>aucLose(d,d.p)]]}},
+  ev:{t:d=>{const e=AUCEV.find(x=>x.id==d.ev);return e?(typeof e.t=='function'?e.t(d):e.t):''},
+   o:d=>{const e=AUCEV.find(x=>x.id==d.ev);return e?e.o(d):[['继续',()=>aucGo(d)]]}},
+  repay:{t:d=>`${nmK(d.k)}登门还钱来了，比当年借的还多出两成：“那件东西，我拍到了。”`,o:d=>[['收下',()=>{ST(Math.round(d.c*1.2),`${nmK(d.k)}还钱`);like(d.k,2);return null}],['“不用还了。”',()=>{like(d.k,5);gdA(1);return null}]]},
+  mine:{t:d=>{const q=aucCqCur(d),rs=aucCsBuild(d,q),kn=rs.filter(r=>r.k>=0);return`拍卖师拿起一只锦盒：“下一件，是一位道友寄拍的【${inf(q.k)[0]}】${tag(q.k)}，起拍价${lsF(q.b)}${q.res?`，寄拍人定了底价`:''}！”${aucTier(q.k)>=3?'锦盒一开，前排好几个人同时站了起来。':''}你坐在台下，手心微微出汗。${rs.length?`<br>${rs.filter(r=>r.k<0&&r.st!='myst').slice(0,3).map(r=>r.n).join('、')}已经拿起了号牌。`:''}${kn.length?`<br>你看见${kn.map(r=>r.n).join('、')}也举起了号牌。`:''}`},
+   o:d=>{const q=aucCqCur(d),rs=q.rs||[],v=V(q.k);return[
+    ['静看竞价',()=>aucCsRes(d,q)],
+    ['暗中托人抬价',()=>{gdA(-1);if(pt(65)){rs.forEach(r=>r.c=Math.round(r.c*rnd(1.25,1.5)));return aucCsRes(d,q,'托儿几次恰到好处的举牌，把价码一路抬了上去。')}const p=Math.round(v*rnd(1.3,1.8)),fee=Math.round(p*AUC.comm);ST(-Math.min(G.st,fee),'寄拍佣金·托价失手');add(q.k);q.done=1;S(`托儿抬得太狠，对家全都收了手——东西砸在了自己手里。宝物退回，还白白赔上${lsF(fee)}的佣金。`,'e');return aucCont(d)}],
+    ...rs.filter(r=>r.k>=0).slice(0,2).map(r=>[`冲${r.n}点点头，以起拍价让给${TA(r.k)}`,()=>{q.done=1;const net=Math.round(q.b*(1-AUC.comm));ST(net,`寄拍所得·${inf(q.k)[0]}`);like(r.k,4);S(`你冲${r.n}点了点头。台下其他人还没反应过来，拍卖师已经落了槌——${lsF(q.b)}，归${r.n}。${r.n}回头看你，眼睛亮亮的。（实得${lsF(net)}）`,'g');return aucCont(d)}]),
+    [`临时撤拍（手续费${lsF(Math.max(1,Math.round(q.b*AUC.csFee)))}）`,()=>{const f=Math.max(1,Math.round(q.b*AUC.csFee));ST(-Math.min(G.st,f),'寄拍撤拍手续费');add(q.k);q.done=1;S('你冲台上摆了摆手。拍卖师会意，把锦盒收了回去。','p');return aucCont(d)}]]}},
+  door:{t:d=>{const P=aucPresent(d);return`散场时，人潮挤在门口。${P.length?`${P.map(x=>x.n).join('、')}也还没走。`:''}你摸了摸储物袋里今夜拍到的东西。`},
+   o:d=>[...aucGiftable(d).slice(0,4).map(w=>[`把【${inf(w.k)[0]}】${tag(w.k)}送人`,()=>{d.gi=d.won.indexOf(w);return'x_auction.gift'}]),['走吧',()=>'x_auction.after']]},
+  gift:{t:d=>{const w=d.won[d.gi];return`你把【${inf(w.k)[0]}】拿在手里，看了看门口的人。`},
+   o:d=>{const w=d.won[d.gi];if(!w||w.gv||!(hv(w.k)>=(w.n||1)))return[['算了',()=>'x_auction.door']];return[...aucGiftTo(d,w).map(r=>[`送给${r.n}（${r.rel}）`,()=>aucGive(d,w,r)]),['算了',()=>aucGiftable(d).length?'x_auction.door':'x_auction.after']]}},
+  kret:{ok:d=>!!G.np[d.k]&&[0,-4].includes(G.np[d.k].st),t:d=>pk([`${nmK(d.k)}来了，手里提着一壶酒，说是路过。`,`${nmK(d.k)}托人捎来一封信，信封里还夹着一样东西。`,`你在坊市里撞见了${nmK(d.k)}。${TA(d.k)}一把拉住你：“正要去找你。”`]),
+   o:d=>{const r=Math.random();return[['听'+TA(d.k)+'说',()=>{if(r<.4)return xT(`${TA(d.k)}什么也没多说，只把一只锦囊塞进你手里：${gainT(lk(pt(40)?2:1))}。`,'g');if(r<.65){G.dx=(G.dx||0)+.06;return xT(`你们聊了一夜。${TA(d.k)}说起自己闭关时的一点体悟，你听着听着，心里有个地方忽然通了。（下一次突破成功率+6%）`,'k')}if(r<.85){like(d.k,3);return xT(`${TA(d.k)}只是来看看你，坐了一会儿，说了些家长里短，就走了。`,'g')}return xT(`${TA(d.k)}压低声音告诉你一个消息：${pk(['城西有一处刚现世的洞府','某家拍卖行下个月有一件好东西','有人在打听你的行踪'])}。`+xG(.5),'p')}]]}},
+  fret:{ok:d=>!!G.np[d.k],t:d=>`${nmK(d.k)}站在你洞府门口，手里拿着那只锦盒，盒子已经空了。${TA(d.k)}看着你，半天没说话。`,
+   o:d=>[['请'+TA(d.k)+'进来喝杯茶',()=>{const q=G.np[d.k];if(q.st==-1&&pt(55)){q.st=0;q.f=Math.max(q.f||0,25);if(sxG('x_auction').foe===d.k)sxS('x_auction').foe=null;bio(`与${nmK(d.k)}冰释前嫌`);return xT(`一壶茶喝到天黑。临走时，${TA(d.k)}在门口站住了：“以前的事……算了。”`,'k')}return xT(`${TA(d.k)}喝完了茶，起身就走。走到门口，回头说了一句：“别以为这样我就会放过你。”语气却没有从前那么硬了。`,'p')}],['关上门',()=>xT(`门外的脚步声站了很久，才慢慢远了。`,'p')]]},
+  sret:{t:d=>({poor:`一位气度沉稳的金丹修士登门拜访，你看了半天才认出来——是当年拍卖会上，那个与你争【${inf(d.it)[0]}】的${d.n}。`,proud:`一顶八抬大轿停在你洞府门前，下来一个管家模样的人：“我家公子说，当年拍卖会上那份情，${d.n}一直记着。”`,evil:`深夜，一个黑衣人翻进了你的洞府，扯下面巾——是${d.n}。“别出声。我只说一句话就走。”`,myst:`你的桌上多了一只玄色锦盒，盒底压着一张纸条：「天字号雅间，谢过。」`}[d.st]||`一个似曾相识的人在路上拦住了你：“道友还记得我吗？当年拍卖会上，${d.n}。”`),
+   o:d=>[['……',()=>{if(d.st=='evil'){if(pt(60)){G.dx=(G.dx||0)+.05;return xT('“下个月别走北边那条路。”他说完就翻墙走了。你照做了。后来听说，那条路上死了好几个人。','k')}return xT('他说了一句“保重”，就消失在夜色里。','p')}if(d.st=='myst')return xT('锦盒里是：'+gm(pk(['W12','W13','W10','W11'])),'k');if(d.st=='proud'){ST(xS(25),'世家谢礼');return xT('管家留下一箱灵石，躬身告退。','g')}return xT(`${d.n}留下一份礼物：${gainT(lk(pt(30)?2:1))}，说什么也不肯带回去。`,'g')}]]},
+
+  after:{t:d=>{const w=d.won.map(x=>`【${inf(x.k)[0]}】${x.gv?`（送给了${x.gv}）`:''}`).join('、');return(d.vip?'散场后，雅间伙计提着灯笼，领你从一条密道离开了坊市。':'夜深散场，人潮从楼里涌出，各自御器而去。')+(w?`今夜你拍得${w}，共花费${lsF(d.spent)}。`:'今夜你空手而归。')+(d.amb?`<br>你刚出坊市三十里，前方的山道上便亮起了几点幽光——${d.gn?`是${d.gn}的人！`:'有人盯上了你的储物袋！'}“道友今夜好大的手笔，”为首那人笑道，“东西留下，人可以走。”`:'')},
    o:d=>d.amb?[['迎战',()=>{sxF(genC(),.95,()=>{ST(xS(10),'拍卖会·截杀者储物袋');S('截杀者尽数伏诛。你从他们身上搜出了不少灵石——看来干这一行的，不止今夜一次。','g');aucEnd(d)});return null}],
      [`破财消灾（交出${lsF(Math.round(d.spent*.5))}）`,()=>{ST(-Math.round(d.spent*.5),'拍卖会·破财消灾');S('对方掂了掂灵石，让开了道路。你头也不回地离开了。','p');aucEnd(d);return null},G.st<Math.round(d.spent*.5)],
      [G.hide?'敛息遁走（敛气术）':'混入夜色，设法甩掉他们',()=>{if(pt(G.hide?85:45)){S('你收敛气息，借着夜色绕进一片密林，等你再回头时，那几点幽光已经不见了。','g');aucEnd(d);return null}S('没能甩掉——对方已经围了上来！','e');sxF(genC(),1,()=>{S('一场恶战之后，你带着拍品脱身而去。','g');aucEnd(d)});return null}]]
     :[[d.won.length?'满载而归':'回去吧',()=>aucEnd(d)]]},
+  default:{t:d=>`拍卖师的木槌悬在半空，没有落下。执事翻了翻账簿，脸色一点一点沉了下去：“道友名下灵石连同质押之物，总共不过${lsF(aucCap(d))}，却喊出了${lsF(d.df.x)}？”<br>满堂寂静。幕后走出两位拍卖行的供奉，一左一右，封住了你的退路。为首的老者淡淡道：“在本楼恶意抬价、拍下又付不出的人，三百年来，你是第七个。”`,
+   o:d=>[['束手就擒',()=>{aucCsRet(d);const s=sxS('x_auction');s.ban=G.age+AUC.ban[0];s.bad=(s.bad||0)+1;d.pl=[];const t0=G.st;if(t0)ST(-t0,'拍卖会·违约罚没');G.x=Math.round(G.x*.8);rumMe(`${G.n}在${d.h[0]}恶意抬价、拍下【${d.df.n}】却无力付款，被当众惩处`);bio(`在${d.h[0]}拍卖会上违约，被当众惩处`);hurt(.25,`供奉当众封了你的三处窍穴，罚没你身上全部灵石与质押之物，又将你的名字刻上了拍卖行的「失信碑」。${d.df.n}转给了${d.df.r}。你被扔出大门时，`);if(G.over)return null;return xT(`（修为折损两成；${AUC.ban[0]}年内，各家拍卖行都不会再让你进门）`,'e')}],
+    ['以身抵债',()=>{aucCsRet(d);const s=sxS('x_auction');s.ban=G.age+AUC.ban[1];s.bad=(s.bad||0)+1;d.pl=[];adv(3);if(G.over)return null;return xT(`你被押进拍卖行的后院，搬货、守库、擦了三年的拍品。三年后放你出来时，质押之物早已抵了债，执事只说了一句：“${AUC.ban[1]}年内，别再来了。”`,'e')}],
+    ['拼死突围',()=>{aucCsRet(d);const s=sxS('x_auction');s.ban=G.age+AUC.ban[2];s.bad=(s.bad||0)+1;d.pl=[];sxF([cvX('拍卖行供奉',2,[2,5,7]),cvX('拍卖行供奉',1,[0,1])],1.1,()=>{rumMe(`${G.n}在${d.h[0]}违约后打伤供奉、夺路而逃，被各家拍卖行列为拒客`);later('x_auction.hunt',ri(2,6),{h:d.h[0]});S('你杀出了一条血路。身后传来老者的声音：“天涯海角，本楼记住你了。”','e')});return null}]]},
+  hunt:{t:d=>`${d.h}的追债人终于找到了你——三个蒙面的供奉，手里拿着那块刻着你名字的失信碑拓片：“当年的账，连本带利。”`,
+   o:d=>{const c=xS(60);return[['再战一场',()=>{sxF([cvX('追债供奉',1,[2,5]),cvX('追债供奉',1,[0,1]),cvX('追债供奉',0,[4])],1,()=>S('追债人退走了。你知道，他们还会再来。','p'));return null}],
+    [`连本带利还清（${lsF(c)}）`,()=>{ST(-c,'偿还拍卖会旧债');const s=sxS('x_auction');s.ban=Math.min(s.ban||0,G.age+10);return xT('为首的供奉收下灵石，当着你的面把拓片撕了：“从此两清。十年之后，本楼的门还为你开着。”','p')},G.st<c]]}},
   buy:{t:d=>`${d.rv}找上门来，这一回倒是客客气气：“当年那件【${inf(d.k)[0]}】，在下念念不忘。愿出${lsF(Math.round(d.x*1.8))}，请道友割爱。”`,
    o:d=>[[`卖给他（${lsF(Math.round(d.x*1.8))}）`,()=>{tk(d.k);ST(Math.round(d.x*1.8),'转让拍品');S(`${d.rv}捧着锦盒，竟郑重地向你作了一揖：“君子不夺人所好，道友成全了。”`,'g');return null},!hv(d.k)],
     ['婉言谢绝',()=>{S(pt(50)?`${d.rv}叹了口气：“也罢。”临走时，他留下一句话：“日后道友若有难处，可来寻我。”`:`${d.rv}的脸色沉了下来，拂袖而去。`,'p');return null}]]}}});
@@ -2921,7 +3115,7 @@ pack('fate',{n:'逆天改命',d:'天机阁、雷劫、上古遗府、洗灵池�
 pack('qiyuan',{n:'奇遇传说',d:'古墓、秘境、赌石、问道大会、说书、残魂、隐世前辈。'});
 pack('pets',{n:'灵兽',d:'灵兽的心事、血脉觉醒与日常。'});
 pack('shanhe',{n:'山河拾遗',d:'v1.9.11 的 33 则仙凡小品：烂柯棋局、雾江渡口、迷路孩童、落魄剑客……'});
-pack('auction',{n:'拍卖会',d:'多幕大事件：鉴宝、竞价、压轴、寄拍与散场截杀。'});
+pack('auction',{n:'拍卖会',d:'多幕大事件：多人竞价、自定出价、托、熟人到场、席间风波、鉴宝、压轴、寄拍（可定底价）、散场赠礼与截杀。'});
 // 老式事件与 v1.9.11 / v2.0 剧情的归属（数字为老式事件的编号，字符串为剧情 id）
 const PKMAP={
  core:[0,1,2,3,7,8,9,10,11,12,13,14,15,16],
@@ -2976,7 +3170,7 @@ story({id:'x_laohei',cd:30,min:3,w:.25,
 
 story({id:'x_jianchi',cd:10,min:1,w:.3,
  t:()=>{const s=sxG('x_jianchi'),n=s.n||1;return n<=1?'一个背着七把剑的青年拦在路中间：“我叫剑痴。听说你剑法不错——来，打一场！”':`剑痴又来了，背上的剑变成了${6+n}把：“第${n}次！今天我一定赢你！”（目前你${s.w||0}胜${s.l||0}负）`},
- o:()=>{const s=sxS('x_jianchi');return[['拔剑（切磋，点到为止）',()=>{xSpar('剑痴',[2,0],.85+.03*Math.min(5,s.n||1),()=>{s.w=(s.w||0)+1;if(s.w>=5&&!s.g){s.g=1;S('剑痴愣愣地看着手里的断剑，忽然把背上最好的一把解下来塞给你：“我打不过你。它跟着你，比跟着我有出息。”你得到'+gainT(pool(['A'],g=>g>=1&&g<=3))+'。','k');bio('剑痴赠剑')}else S('剑痴把断剑插回背上，大笑三声：“好！下次再来！”'+xG(.4),'g')},()=>{s.l=(s.l||0)+1;S('剑痴收剑而立，兴奋得满脸通红：“我赢了！我终于赢了一次！”他请你喝了一整夜的酒。','p')});return null}],
+ o:()=>{const s=sxS('x_jianchi');return[['拔剑',()=>{xSpar('剑痴',[2,0],.85+.03*Math.min(5,s.n||1),()=>{s.w=(s.w||0)+1;if(s.w>=5&&!s.g){s.g=1;S('剑痴愣愣地看着手里的断剑，忽然把背上最好的一把解下来塞给你：“我打不过你。它跟着你，比跟着我有出息。”你得到'+gainT(pool(['A'],g=>g>=1&&g<=3))+'。','k');bio('剑痴赠剑')}else S('剑痴把断剑插回背上，大笑三声：“好！下次再来！”'+xG(.4),'g')},()=>{s.l=(s.l||0)+1;S('剑痴收剑而立，兴奋得满脸通红：“我赢了！我终于赢了一次！”他请你喝了一整夜的酒。','p')});return null}],
   ['“今天不打。”',()=>xT('剑痴蹲在路边，默默地数了半天自己的剑。')]]}});
 
 story({id:'x_tiechui',cd:20,w:.3,
@@ -3024,7 +3218,7 @@ story({id:'x_ql_memory',cd:30,w:.35,need:()=>!!G.as&&G.as.stage>=1,
 story({id:'x_ql_quarrel',cd:30,min:3,w:.3,need:()=>!!G.as,
  t:()=>`路遇一名修士，他背上的古剑忽然开口：“哟，这不是当年给我擦剑鞘的那个小破${pk(['葫芦','铜镜','铃铛'])}吗？”你的器灵当场炸了。`,
  o:()=>[['让器灵骂回去',()=>xT('两件法宝隔空对骂了半个时辰，从三千年前的旧账一路翻到昨天。最后对面的古剑骂不过，气得自己钻回了剑鞘。那位修士冲你拱拱手，一脸尴尬。'+xG(.2),'g')],
-  ['拔剑——让它们手底下见真章（切磋）',()=>{xSpar('古剑修士',[2,7],.9,()=>S('对方认输，红着脸把剑上的剑穗解下来赔给了你：'+gainT(lk(1))+'。你的器灵在识海里得意了整整一个月。','g'),()=>S('你输了。器灵一路上都在念叨：“我那是让着它。”','p'));return null}],
+  ['拔剑——让它们手底下见真章',()=>{xSpar('古剑修士',[2,7],.9,()=>S('对方认输，红着脸把剑上的剑穗解下来赔给了你：'+gainT(lk(1))+'。你的器灵在识海里得意了整整一个月。','g'),()=>S('你输了。器灵一路上都在念叨：“我那是让着它。”','p'));return null}],
   ['拉着器灵走人',()=>xT('器灵在识海里扑腾了一路：“别拦着我！”')]]});
 
 // ===================== 故事包 · 妖族奇谭（v2.1）=====================
@@ -3037,7 +3231,7 @@ story({id:'x_yz_ant',cd:30,w:.3,
 story({id:'x_yz_toad',cd:25,min:2,w:.25,
  t:'冰湖中央的冰层下，一只磨盘大的寒冰蟾正在冬眠，背上结着一层晶莹的冰魄。',
  o:()=>[['趁它冬眠，凿下一块冰魄',()=>{if(pt(55))return xT('寒冰蟾翻了个身，没醒。你得到'+gm('W18')+'。','g');hurt(.08,'冰面猛地裂开，一道寒气擦着你的脸射过，');return null}],
-  ['把它叫醒，打一场（可在战斗中烙印收服）',()=>{xBeast('寒冰蟾',0,.85,()=>S('寒冰蟾翻着白肚皮浮上了冰面。你凿下了它背上的冰魄：'+gm('W18')+'。','g'));return null}],
+  ['把它叫醒，打一场',()=>{xBeast('寒冰蟾',0,.85,()=>S('寒冰蟾翻着白肚皮浮上了冰面。你凿下了它背上的冰魄：'+gm('W18')+'。','g'));return null}],
   ['不惊扰它',()=>null]]});
 
 story({id:'x_yz_baize',once:1,min:3,w:.25,
@@ -3138,7 +3332,7 @@ story({id:'x_sc_dabi',cd:20,min:2,w:.25,
 
 story({id:'x_sc_tiguan',cd:15,w:.35,need:()=>!!G.ms,
  t:()=>`一伙人堵在「${G.ms.n}」的山门口叫阵：“听说这里新开了个门派？出来个人比划比划！输了，招牌摘下来给我们烧火！”`,
- o:()=>[['亲自出手（切磋）',()=>{xSpar('踢馆头领',[0,2],.95,()=>{G.ms.sc=(G.ms.sc||0)+6;if((G.ms.ds||0)<30)G.ms.ds=(G.ms.ds||0)+1;rumMe(`「${G.ms.n}」掌门一招击退踢馆之人`);S('踢馆的人灰溜溜地走了。消息传开，又有弟子慕名来投。','g')},()=>{G.ms.sc=Math.max(0,(G.ms.sc||0)-5);S('你输了半招。对方倒也没摘招牌，只是哈哈大笑着走了。门下弟子低着头，一整天没说话。','e')});return null}],
+ o:()=>[['亲自出手',()=>{xSpar('踢馆头领',[0,2],.95,()=>{G.ms.sc=(G.ms.sc||0)+6;if((G.ms.ds||0)<30)G.ms.ds=(G.ms.ds||0)+1;rumMe(`「${G.ms.n}」掌门一招击退踢馆之人`);S('踢馆的人灰溜溜地走了。消息传开，又有弟子慕名来投。','g')},()=>{G.ms.sc=Math.max(0,(G.ms.sc||0)-5);S('你输了半招。对方倒也没摘招牌，只是哈哈大笑着走了。门下弟子低着头，一整天没说话。','e')});return null}],
   ['派门下弟子迎战',()=>{if(pt(35+(G.ms.ds||0)*2)){G.ms.sc=(G.ms.sc||0)+8;return xT('门下弟子赢了！他回过头看你，眼里全是光。','k')}G.ms.sc=Math.max(0,(G.ms.sc||0)-3);return xT('弟子输了。你亲自出面，才把人客客气气地送走。','p')}],
   [`好吃好喝招待他们（${lsF(xS(5))}）`,()=>{ST(-Math.min(G.st,xS(5)),'招待踢馆者');return xT('对方喝得大醉，第二天走时红着脸说：“误会，误会。”','g')}]]});
 
@@ -3238,7 +3432,7 @@ story({id:'x_cd_tuihun',cd:40,w:.25,
 story({id:'x_cd_longaotian',cd:40,min:1,w:.25,
  t:'一个金发少年（金发！）负手立在路中央：“吾乃龙傲天，天命之子。你，配做我的第一个小弟。”他身后，三位绝色仙子齐齐点头。',
  o:()=>[['“好的，老大。”',()=>xT('你跟着他走了三天，眼看着他踩中七次狗屎运：捡到秘籍、遇到老爷爷、被仙子倒追……你默默离开了，临走时顺走了'+gainT(lk(0))+'当跟班的辛苦费。','p')],
-  ['一巴掌把他扇回现实（切磋）',()=>{xSpar('龙傲天',[0,2,7],.95,()=>S('他捂着脸坐在地上：“不可能……我可是主角……”三位仙子对视一眼，转身就走。'+xG(.5),'g'),()=>S('……他好像真的是主角。','e'));return null}],
+  ['一巴掌把他扇回现实',()=>{xSpar('龙傲天',[0,2,7],.95,()=>S('他捂着脸坐在地上：“不可能……我可是主角……”三位仙子对视一眼，转身就走。'+xG(.5),'g'),()=>S('……他好像真的是主角。','e'));return null}],
   ['绕道',()=>null]]});
 
 story({id:'x_cd_npc',once:1,w:.3,
@@ -3349,7 +3543,7 @@ story({id:'x_mz_trader',cd:30,min:2,w:.25,
 
 story({id:'x_mz_bat',cd:25,w:.3,
  t:'夜里，一群翅膀上长着人脸花纹的蝙蝠从山洞里涌出来，尖啸声刺得人头皮发麻——噬魂魔蝠。它们闻到了你的气息。',
- o:()=>[['迎战（可在战斗中烙印收服）',()=>{xBeast('噬魂魔蝠',0,.85,()=>S('魔蝠群散了。洞口的石缝里，堆着它们攒下的东西：'+gm('W1',3)+'。','g'),3);return null}],
+ o:()=>[['迎战',()=>{xBeast('噬魂魔蝠',0,.85,()=>S('魔蝠群散了。洞口的石缝里，堆着它们攒下的东西：'+gm('W1',3)+'。','g'),3);return null}],
   [G.hide?'收敛气息，躲进石缝（敛气术）':'屏住呼吸，躲进石缝',()=>{if(pt(G.hide?90:50))return xT('魔蝠群从你头顶呼啸而过，没有发现你。','p');S('一只魔蝠发现了你！','e');xBeast('噬魂魔蝠',0,.85,null,2);return null}]]});
 
 story({id:'x_mz_ape',cd:40,min:7,w:.2,
@@ -3360,7 +3554,7 @@ story({id:'x_mz_ape',cd:40,min:7,w:.2,
 
 story({id:'x_mz_prince',cd:40,min:6,w:.2,
  t:'一个身穿黑金长袍的年轻人站在山巅等你，背后是一对收拢的骨翼：“我是魔族少主。听说人族这一代，你算一号人物——来，打一场。不打生死，只分高下。”',
- o:()=>[['奉陪（切磋）',()=>{xSpar('魔族少主',[4,8,2],1,()=>{rumMe(`${G.n}与魔族少主论战山巅，胜了半招`);S('他收起骨翼，大笑：“好！人族不全是废物！”他丢给你一块魔晶，化作黑虹而去：'+gainT(lk(2))+'。','k')},()=>S('你输了半招。他扶起你，难得地没有嘲讽：“下次。下次我还来找你。”','p'));return null}],
+ o:()=>[['奉陪',()=>{xSpar('魔族少主',[4,8,2],1,()=>{rumMe(`${G.n}与魔族少主论战山巅，胜了半招`);S('他收起骨翼，大笑：“好！人族不全是废物！”他丢给你一块魔晶，化作黑虹而去：'+gainT(lk(2))+'。','k')},()=>S('你输了半招。他扶起你，难得地没有嘲讽：“下次。下次我还来找你。”','p'));return null}],
   ['跟他喝一杯，聊聊',()=>{gdA(1);G.dx=(G.dx||0)+.05;return xT('他说魔界没有太阳，所以他们想来人间。你说人间也有冬天。他愣了很久。（下一次突破成功率+5%）','g')}],
   ['不理他',()=>null]]});
 
@@ -3492,7 +3686,7 @@ story({id:'x_gy_village',cd:40,min:1,w:.25,
 pack('yaozu');
 story({id:'x_yz_zhaoqin',cd:40,min:2,w:.25,
  t:'青丘狐族在山门口搭了一座擂台，红绸飘飘：狐族公主比武招亲，只招人族修士！台下挤满了跃跃欲试的人。',
- o:()=>[['上台（切磋）',()=>{xSpar('狐族公主',[1,7],.9,()=>{S('公主收了手，眼睛亮晶晶的：“其实招亲是假的，我就是想找个人好好打一架。”她送你一缕狐火凝成的宝物：'+gainT(lk(1))+'。','g')},()=>S('你被一条狐尾扫下了擂台。公主趴在台边冲你吐舌头：“下次再来呀！”','p'));return null}],
+ o:()=>[['上台',()=>{xSpar('狐族公主',[1,7],.9,()=>{S('公主收了手，眼睛亮晶晶的：“其实招亲是假的，我就是想找个人好好打一架。”她送你一缕狐火凝成的宝物：'+gainT(lk(1))+'。','g')},()=>S('你被一条狐尾扫下了擂台。公主趴在台边冲你吐舌头：“下次再来呀！”','p'));return null}],
   ['在台下看热闹',()=>xT('一个时辰里，公主把十三个人扫下了擂台，没有一个能接她三招。'+xG(.3),'p')]]});
 
 story({id:'x_yz_kun',once:1,min:9,w:.15,
@@ -3610,6 +3804,320 @@ story({id:'x_au_vip',once:1,min:6,w:.3,need:()=>(sxG('x_auction').n||0)>=3,
   [`买下九转息壤（${lsF(b)}）`,()=>{ST(-b,'私拍·九转息壤');add('W15');bio('天字号雅间私拍，购得九转息壤');return xT('珠帘后伸出一只手，把锦盒推到你面前：'+mN('W15')+'。“合作愉快。”','k')},G.st<b],
   ['只是来看看',()=>xT('珠帘后的人轻轻笑了一声：“下次。”'+xG(.5),'p')]]}});
 
+
+// ===================== 故事包 · 拍卖会 · 扩写三（v2.3.2，30 则）=====================
+pack('auction');
+const auN=()=>sxG('x_auction').n||0,auBag=()=>Object.keys(G.iv).filter(k=>'PASTMZEF'.includes(k[0])&&V(k)>=30).sort((a,b)=>V(b)-V(a));
+const kFr=()=>kAll().filter(k=>!kFoe(k)),kEn=()=>kAll().filter(kFoe);
+
+// 1. 降价拍（荷兰式）
+story({id:'x_au2_dutch',cd:25,w:.3,need:()=>G.st>=xS(8),i:()=>{const k=pool(['P','S','A','T','M'],g=>g>=1),v=V(k);return{k,v,p:Math.round(v*2),r:[rnd(.65,1.05),rnd(.55,.95)].map(x=>Math.round(v*x)),nm:[aucRv().n,aucRv().n],n:0}},
+ t:d=>`南城的「倒拍行」规矩古怪：价钱从高往低报，谁先喊「停」，东西就归谁。今日拍的是【${inf(d.k)[0]}】${tag(d.k)}，开价${lsF(d.p)}。台下坐着${d.nm.join('、')}，都没有动。`,
+ o:d=>[['进去看看',()=>'x_au2_dutch.r'],['不凑热闹',()=>null]],
+ sub:{r:{t:d=>`拍卖师敲了一下铜锣：“${lsF(d.p)}——有没有人要？”`,
+  o:d=>[[`喊停：${lsF(d.p)}`,()=>{ST(-d.p,'倒拍行·'+inf(d.k)[0]);gain(d.k);return xT(`铜锣一响，【${inf(d.k)[0]}】归你了。${d.p<d.v?'你心里暗暗一喜——比坊市便宜。':d.p>d.v*1.3?'旁边有人小声嘀咕：“傻子。”':''}`,'g')},G.st<d.p],
+   ['再等等',()=>{d.n++;const np=Math.round(d.p*.85);const i=d.r.findIndex(x=>x>=np);if(i>=0)return xT(`拍卖师刚要开口，${d.nm[i]}已经抢先喊了停：“${lsF(np)}，我要了！”你慢了一步。`,'p');d.p=np;if(d.p<d.v*.3)return xT('价钱一路跌到了底，没人喊停。拍卖师叹了口气，收起了锦盒。','p');return'x_au2_dutch.r'}]]}}});
+
+// 2. 暗标（密封投标，手动输入）
+story({id:'x_au2_sealed',cd:30,w:.3,need:()=>G.st>=xS(10),i:()=>{const k=pool(['P','S','A','T','M','Z'],g=>g>=1),v=V(k);return{k,v,bs:[0,0,0].map(()=>Math.round(v*rnd(.7,1.5))),ns:[aucRv().n,aucRv().n,aucRv().n]}},
+ t:d=>`多宝斋的「暗标会」：拍品只有一件——【${inf(d.k)[0]}】${tag(d.k)}（${inf(d.k)[1]}）。每人写一个数封进铜箱，开箱时出价最高者得，按自己写的数付钱。投标须先把灵石押在柜上。`,
+ x:d=>aucIn(d),
+ o:d=>[['封好标书，投进铜箱',()=>{const raw=String(($('aucx')||{}).value||'').trim(),x=lsP(raw);d.ix=raw;if(!(x>0))return aucStay(d,'x_au2_sealed'),S('掌柜：“道友，标书上要写个数。”','p'),undefined;if(x>G.st){S(`掌柜看了看你押在柜上的灵石：“道友只押了${lsF(G.st)}，标书写不了这么多。”`,'p');return aucStay(d,'x_au2_sealed')}
+   const top=Math.max(...d.bs),i=d.bs.indexOf(top),open=d.ns.map((n,j)=>`${n}：${lsF(d.bs[j])}`).join('；');
+   if(x>top){ST(-x,'暗标·'+inf(d.k)[0]);gain(d.k);return xT(`铜箱打开，掌柜一张张念：${open}；${G.n}：${lsF(x)}。——${inf(d.k)[0]}归你。${x>top*1.3?'有人低声说：“写这么多，钱多烧的。”':x-top<d.v*.05?'你只比第二名多了一点点。':''}`,'g')}
+   return xT(`铜箱打开，掌柜一张张念：${open}；${G.n}：${lsF(x)}。——${d.ns[i]}以${lsF(top)}得标。`,'p')}],['不投了',()=>null]]});
+
+// 3. 慈善拍卖
+story({id:'x_au2_charity',cd:30,w:.25,t:'南边发了大水，天音阁办了一场义拍，所得灵石尽数换成粮食送往灾区。拍品都不值钱：一幅孩童画的山水、一只缺口的茶碗、一把老农的锄头。',
+ o:()=>{const a=xS(30),b=xS(8);return[[`把那幅孩童的画拍到${lsF(a)}`,()=>{ST(-a,'义拍');gdA(5);rumMe(`${G.n}在天音阁义拍上一掷千金`);return xT('满堂掌声。画上的山水歪歪扭扭，你把它挂在了洞府里最显眼的地方。'+xG(.3),'k')},G.st<a],
+  [`按寻常价钱拍下茶碗（${lsF(b)}）`,()=>{ST(-b,'义拍');gdA(2);return xT('你用它泡了一壶茶，茶有点漏，喝着却踏实。','g')},G.st<b],
+  [`直接捐${lsF(b)}，什么都不要`,()=>{ST(-b,'义拍捐赠');gdA(3);return xT('执事把你的名字写在了捐榜最后一行，字很小。','g')},G.st<b],['不参加',()=>null]]}});
+
+// 4. 藏宝图
+story({id:'x_au2_map',cd:40,w:.25,t:()=>`一张残缺的羊皮藏宝图被摆上了台，拍卖师说：“真假本楼不保。”起拍价${lsF(xS(10))}，台下一片哄笑，没人举牌。`,
+ o:()=>{const c=xS(10);return[[`举牌（${lsF(c)}）`,()=>{ST(-c,'拍卖·藏宝图');later('x_au2_map.dig',ri(1,3),{});return xT('你成了全场唯一的买家。有人笑出了声。','p')},G.st<c],['跟着笑',()=>null]]},
+ sub:{dig:{t:'你照着那张羊皮图，在一座荒山的半腰挖了三天。第三天傍晚，锄头碰到了一样硬东西。',
+  o:()=>[['挖出来',()=>{const r=Math.random();if(r<.35)return xT('是一口空箱子，箱底刻着：「被我先挖了。——某年某月某人」','p');if(r<.8)return xT('是一只生锈的铁盒：'+gainT(lk(1))+'。','g');bio('凭一张没人要的藏宝图，挖出了宝藏');return xT('是一整座被埋的洞府！'+gainT(lk(2))+'，还有'+gm(pk(['W10','W11','W12'])),'k')}]]}}});
+
+// 5. 代当拍卖师
+story({id:'x_au2_host',cd:50,w:.25,need:()=>(G.bio||[]).length>=6||(sxG('x_au_appraise').lv||0)>=1,i:()=>({s:0}),
+ t:'万宝楼的拍卖师病倒了，掌柜急得团团转，一眼看见了你：“道友见多识广，今晚这一场，替我主槌吧！佣金一成。”',
+ o:()=>[['接下木槌',()=>'x_au2_host.a'],['推辞',()=>null]],
+ sub:{a:{t:'第一件拍品是一柄平平无奇的铁剑，台下没人有兴趣。你清了清嗓子——',
+   o:d=>[['“此剑曾斩一头三阶妖狼。”（编的）',()=>{d.s+=pt(60)?2:-1;return'x_au2_host.b'}],['“此剑朴实无华，正适合初学剑的弟子。”',()=>{d.s+=1;return'x_au2_host.b'}],['“起拍价一块灵石。”',()=>{d.s+=pt(50)?2:0;return'x_au2_host.b'}]]},
+  b:{t:'第二件是一株灵草，台下两位丹修已经较上了劲，价钱却卡住了不动。',
+   o:d=>[['盯着其中一位：“道友，真让他拿走？”',()=>{d.s+=2;return'x_au2_host.c'}],['慢慢地数“一次——两次——”',()=>{d.s+=1;return'x_au2_host.c'}],['直接落槌',()=>'x_au2_host.c']]},
+  c:{t:'压轴是一件来历不明的古镜。台下忽然有人喊：“这镜子是假的！”全场骚动。',
+   o:d=>[['“假的？那这位道友为何坐到了第一排？”',()=>{d.s+=3;return'x_au2_host.e'}],['请喊话的人上台当场验',()=>{d.s+=pt(50)?3:-2;return'x_au2_host.e'}],['撤拍',()=>{d.s-=1;return'x_au2_host.e'}]]},
+  e:{t:d=>d.s>=5?'散场时，掌柜笑得合不拢嘴：“今晚的成交额，比平常多了一半！”':'散场时，掌柜擦着汗：“还……还行。”',
+   o:d=>[['领佣金',()=>{const g=xS(Math.max(2,d.s*4));ST(g,'代当拍卖师佣金');if(d.s>=5)rumMe(`${G.n}代万宝楼主槌一夜，满堂喝彩`);return xT(`你拿到了${lsF(g)}。`,'g')}]]}}});
+
+// 6. 围标
+story({id:'x_au2_ring',cd:40,w:.25,need:()=>auBag().length>0,i:()=>({k:auBag()[0]}),
+ t:d=>`你寄拍的【${inf(d.k)[0]}】${tag(d.k)}，起拍之后竟无人举牌。你很快看出了门道：台下几大世家坐在一起，交换着眼色——他们约好了压价，谁也不跟，等流拍后再私下低价收走。`,
+ o:d=>{const v=V(d.k);return[['当场撤拍',()=>xT('你把东西收了回来。几大世家的人面面相觑。','p')],
+  ['暗中找人做托，反将一军',()=>{gdA(-2);tk(d.k);if(pt(60)){const p=Math.round(v*rnd(1.4,1.8));ST(p,'寄拍所得');return xT(`托儿一举牌，世家里沉不住气的那位跟了进来，最后以${lsF(p)}成交。`,'g')}const p=Math.round(v*.5);ST(p,'寄拍所得');return xT(`托儿被认出来了。世家冷笑着放弃，东西最后以${lsF(p)}被一位散修拍走。`,'e')}],
+  ['当众点破他们围标',()=>{gdA(1);tk(d.k);ST(v,'拍卖行赔付');return xT('拍卖行不敢得罪你，也不敢得罪世家——最后自己掏钱按估价收下了你的东西。','g')}],
+  ['认栽，按底价卖',()=>{tk(d.k);ST(Math.round(v*.6),'寄拍所得');return xT('东西被世家低价收走了。','p')}]]}});
+
+// 7. 两家拍卖行抢贵宾
+story({id:'x_au2_houses',once:1,w:.35,need:()=>auN()>=2,
+ t:'万宝楼和天音阁的掌柜同一天找上门来，手里各捧着一块贵宾玉牌：“道友往后在本家拍卖，雅间分文不取。”两人说完，互相瞪了一眼。',
+ o:()=>[['收万宝楼的',()=>{const s=sxS('x_auction');s.vipc=1;s.vh='万宝楼';return xT('万宝楼的掌柜眉开眼笑，又塞给你一份见面礼：'+gainT(lk(0))+'。天音阁的掌柜拂袖而去。','g')}],
+  ['收天音阁的',()=>{const s=sxS('x_auction');s.vipc=1;s.vh='天音阁';G.mp=mm();return xT('天音阁的掌柜请你听了一夜的琴。万宝楼的掌柜叹了口气。（灵力全满）','g')}],
+  ['“两家都要。”',()=>{if(pt(40)){const s=sxS('x_auction');s.vipc=1;return xT('两个掌柜对视一眼，竟然都笑了：“道友好胃口。”','k')}return xT('两人同时把玉牌收了回去：“道友还是想清楚再说。”','p')}],['都不要',()=>null]]});
+
+// 8. 赝品大师
+story({id:'x_au2_forger',cd:50,w:.22,need:()=>auBag().length>0,i:()=>({k:auBag()[0]}),
+ t:d=>`一个手指上全是老茧的老头找上门：“你那件【${inf(d.k)[0]}】，借我三天，我给你做一件一模一样的。真的留着，假的拿去拍——两头吃。”`,
+ o:d=>[['把东西借给他',()=>{gdA(-6);ST(Math.round(V(d.k)*1.5),'出售赝品');if(pt(40))later('x_au2_forger.caught',ri(2,5),{k:d.k});return xT('三天后，你手里多了一件一模一样的东西。它在拍卖会上卖出了好价钱。','e')}],
+  ['把他扭送拍卖行',()=>{gdA(3);ST(xS(12),'举报赝品赏金');return xT('拍卖行顺藤摸瓜，端了一整条赝品作坊。你领了赏。','g')}],['“滚。”',()=>null]],
+ sub:{caught:{t:'当年那件假货被买家识破了。拍卖行的供奉拿着它找上门：“这东西，是从道友手里出去的吧？”',
+  o:()=>{const c=xS(40);return[[`赔钱（${lsF(c)}）`,()=>{ST(-Math.min(G.st,c),'赝品赔偿');return xT('供奉收下赔偿，冷冷地说：“下不为例。”','e')}],['死不认账',()=>{const s=sxS('x_auction');s.ban=Math.max(s.ban||0,G.age+15);rumMe(`${G.n}被指倒卖赝品`);return xT('你被各家拍卖行拒之门外十五年，名字也传遍了坊市。','e')}]]}}}});
+
+// 9. 故人遗物
+story({id:'x_au2_relic',cd:40,w:.3,need:()=>Object.keys(G.np).some(k=>KND(+k)==0&&[-2,-3].includes(G.np[k].st)),i:()=>({k:+pk(Object.keys(G.np).filter(k=>KND(+k)==0&&[-2,-3].includes(G.np[k].st)))}),
+ t:d=>`拍卖目录的最后一页，写着一行小字：「${nmK(d.k)}旧物一件，玉簪，起拍${lsF(xS(6))}」。${G.np[d.k].st==-3?`${TA(d.k)}已经不在人世了。`:`${TA(d.k)}离开你很多年了。`}`,
+ o:d=>{const c=xS(6);return[[`去拍回来（${lsF(c)}）`,()=>{ST(-c,`拍回${nmK(d.k)}的旧物`);G.dx=(G.dx||0)+.05;bio(`在拍卖会上拍回${nmK(d.k)}的旧物`);return xT(`没有人跟你争。你把玉簪攥在手里，簪头刻着一个很小的字——是你的名字。（下一次突破成功率+5%）`,'k')},G.st<c],['合上目录',()=>xT('你没有去。可那一夜，你梦见了'+TA(d.k)+'。','p')]]}});
+
+// 10. 长命锁
+story({id:'x_au2_lock',once:1,w:.35,need:()=>!!G.fam&&G.age-16>=40,
+ t:()=>`你路过一座凡人小镇，镇上正在办一场小小的拍卖。台上卖的是一把磨得发亮的长命锁——卖东西的少年说，这是他太爷爷${G.fam.sb}留下的，太爷爷说，锁原本有两半，另一半给了一个去山上修仙、再没回来的亲人。`,
+ o:()=>{const c=xS(2);return[[`拍下它（${lsF(c)}）`,()=>{ST(-c,'拍下长命锁');gdA(2);G.dx=(G.dx||0)+.08;bio('在凡间小镇拍回了另一半长命锁');return xT('你从怀里摸出自己那半块——离家那年娘塞给你的。两半锁合在一起，严丝合缝。少年看着你，愣住了。（下一次突破成功率+8%）','k')},G.st<c],
+  ['塞给少年一袋灵石，让他留着锁',()=>{ST(-Math.min(G.st,xS(5)),'留给后人');gdA(3);return xT('少年追着你喊“恩人”，你没有回头。','g')}],['走开',()=>null]]}});
+
+// 11. 道侣卖了本命法宝
+story({id:'x_au2_magi',once:1,w:.4,need:()=>dlOK()&&auN()>=1,
+ t:()=>`你在万宝楼的寄拍名录上，看见了一件熟悉的东西——${nmK(G.dl.k)}的本命法宝。起拍价，正好是你上回在拍卖会上看中、却没舍得拍的那件宝物的价钱。那天晚上，${TA(G.dl.k)}神神秘秘地把一只锦盒塞进了你手里。`,
+ o:()=>{const c=xS(25);return[[`偷偷把${TA(G.dl.k)}的法宝赎回来（${lsF(c)}）`,()=>{ST(-c,'赎回道侣的本命法宝');like(G.dl.k,12);bio(`偷偷赎回了${nmK(G.dl.k)}卖掉的本命法宝`);return xT(`第二天早上，${TA(G.dl.k)}在枕边看见了自己的法宝，哭得说不出话。锦盒里，是你上回没舍得拍的那件：`+gainT(lk(1))+'。','k')},G.st<c],
+  [`抱住${TA(G.dl.k)}`,()=>{like(G.dl.k,8);G.dx=(G.dx||0)+.05;return xT('你什么也没说，只是抱了很久。锦盒里是：'+gainT(lk(1))+'。（下一次突破成功率+5%）','g')}],['“你怎么能卖本命法宝！”',()=>{like(G.dl.k,-6);return xT(`${TA(G.dl.k)}愣住了，眼圈慢慢红了。锦盒被放在了桌上，一直没打开。`,'e')}]]}});
+
+// 12. 失信碑
+story({id:'x_au2_stele',cd:40,w:.25,need:()=>auN()>=2,i:()=>{const L=kAll();return{k:L.length&&pt(50)?pk(L):-1}},
+ t:d=>`万宝楼门口立着一块「失信碑」，刻满了在拍卖会上违约之人的名字。${(sxG('x_auction').bad||0)?`你在碑上找到了自己的名字。`:d.k>=0?`你在密密麻麻的名字里，看见了一个熟悉的——${nmK(d.k)}。`:'碑上最新的一个名字，墨迹还没干。'}`,
+ o:d=>{const c=xS(20);const o=[];if(d.k>=0)o.push([`替${nmK(d.k)}还清旧债（${lsF(c)}）`,()=>{ST(-c,`替${nmK(d.k)}还拍卖债`);like(d.k,10);return xT(`掌柜把${nmK(d.k)}的名字从碑上铲去了。你没有告诉${TA(d.k)}。后来${TA(d.k)}还是知道了。`,'k')},G.st<c]);
+  if(sxG('x_auction').bad)o.push([`还清自己的旧账（${lsF(c*2)}）`,()=>{ST(-c*2,'偿还拍卖会旧债');const s=sxS('x_auction');s.ban=Math.min(s.ban||0,G.age);s.bad=0;return xT('掌柜亲手铲去了你的名字：“道友，欢迎回来。”','g')},G.st<c*2]);
+  o.push(['看了一会儿，走了',()=>null]);return o}});
+
+// 13. 拍卖残魂
+story({id:'x_au2_soul',cd:50,w:.22,t:()=>`鬼市拍卖会的压轴，是一只贴满符纸的陶罐。罐子里关着一缕残魂，正用细细的声音哀求：“买下我……我教你我一生所学……”起拍价${lsF(xS(12))}。`,
+ o:()=>{const c=xS(12);return[[`拍下陶罐（${lsF(c)}）`,()=>{ST(-c,'拍下残魂陶罐');return'x_au2_soul.b'},G.st<c],['不碰这种东西',()=>null]]},
+ sub:{b:{t:'你把陶罐带回了洞府。夜深人静，罐子里的声音又响了起来：“揭开符纸，放我出来。”',
+  o:()=>[['揭开符纸',()=>{if(pt(50)){G.dx=(G.dx||0)+.1;return xT('一个白发老者的虚影从罐子里升起，向你长揖：“三百年了。”他把毕生所学化作一道光，送进了你的眉心，然后散了。'+gainT(pool(['S','T','M'],g=>g>=2))+'（下一次突破成功率+10%）','k')}S('符纸揭开的一刻，一张狰狞的脸扑了出来：“蠢货！”','e');sxF([cvX('恶魂',1,[8,4])],1,()=>S('恶魂被你打散了。罐底，压着一卷它生前的功法：'+gainT(pool(['S','T'],g=>g>=1))+'。','g'));return null}],
+   ['隔着符纸，让它先教',()=>{if(pt(60))return xT('它教了你三天三夜。你没有揭开符纸，它也没有再提。'+xG(2),'k');return xT('它一个字也不肯说，只是一遍遍地哀求。你把罐子埋进了后山。','p')}],['把罐子扔进河里',()=>{gdA(-1);return xT('罐子沉下去之前，你好像听见了一声叹息。','p')}]]}}});
+
+// 14. 拍卖妖族公主
+story({id:'x_au2_princess',cd:60,min:3,w:.22,t:()=>`黑市拍卖会的压轴，是一只铁笼。笼子里蜷着一个化形未久的${G.sex?'少年':'少女'}，头上一对白色的狐耳，脖子上锁着禁灵的铁环。拍卖师笑道：“青丘的血脉，买回去做炉鼎、做侍从，随君所愿。”起拍价${lsF(xS(40))}。`,
+ o:()=>{const c=xS(40);return[[`拍下，然后放了${G.sex?'他':'她'}（${lsF(c)}）`,()=>{ST(-c,'黑市·赎下狐族');gdA(6);bio('从黑市赎下一位青丘狐族，放其归山');later('x_au2_princess.ret',ri(8,20),{});return xT(`你解开铁环的时候，${G.sex?'他':'她'}一直在发抖。“走吧。”你说。${G.sex?'他':'她'}跑出去很远，回头看了你一眼。`,'k')},G.st<c],
+  ['掀了这黑市',()=>{gdA(5);sxF(genC(),1,()=>{bio('掀了黑市拍卖会');rumMe(`${G.n}一怒掀翻黑市拍卖会`);S('黑市的人四散奔逃。笼门打开，那个孩子扑进了夜色里。笼子里还关着十几个人，你一一放了。','k')});return null}],
+  ['不管',()=>{gdA(-3);return xT('你转身离开。身后传来一声落槌。','e')}]]},
+ sub:{ret:{t:'青丘狐族的使者登门，为首的是一位白衣女子，眉眼依稀是当年笼中的那个孩子：“族中长辈说，青丘欠你一份恩情。”',
+  o:()=>[['收下谢礼',()=>xT('她留下一只狐尾编成的锦囊：'+gainT(lk(2))+'，还有'+gm('W16',2)+'。','k')]]}}});
+
+// 15. 卖鸡蛋的老婆婆
+story({id:'x_au2_eggs',once:1,w:.3,t:'拍卖会门口，一个老婆婆蹲在台阶上卖鸡蛋，来来往往的修士没有一个正眼看她。“仙长，买几个鸡蛋吧，自家鸡下的。”',
+ o:()=>[['买十个（1 块下品灵石）',()=>{ST(-Math.min(G.st,1),'买鸡蛋');const s=sxS('x_auction');s.vipc=1;return xT('老婆婆收了灵石，笑眯眯地拍了拍你的手。进了拍卖会，掌柜见了你，竟亲自迎上来：“老东家吩咐过了——道友往后在本楼，雅间分文不取。”你回头，台阶上已经没人了。','k')}],
+  ['把她请进去避避风',()=>{gdA(2);const s=sxS('x_auction');s.vipc=1;return xT('老婆婆笑了：“小伙子心善。”第二天，拍卖行送来了一块贵宾玉牌，落款是这家拍卖行的东家——就是她。','k')}],['不理',()=>null]]});
+
+// 16. 拍卖你的东西
+story({id:'x_au2_myfame',cd:50,w:.25,need:()=>(G.bio||[]).length>=10,
+ t:()=>`坊市里最火的一场拍卖，压轴竟是「${G.n}用过的茶杯」，起拍价比一件法宝还高。你仔细一看——那根本不是你的茶杯。`,
+ o:()=>[['上台说清楚',()=>{if(pt(50))return xT('你一亮明身份，全场先是死寂，然后疯了一样涌上来要你签名。那只茶杯最后卖出了十倍的价钱——买家要你在杯底刻名字。'+(ST(xS(10),'签名分成'),''),'k');return xT('没人信你是本人。拍卖师冷冷地说：“冒充名人，叉出去。”','p')}],
+  ['回去翻出几件真正的旧物拿来拍',()=>{gdA(-1);ST(xS(25),'拍卖旧物');return xT('你那双破了洞的布鞋，卖出了一件灵宝的价钱。','g')}],['算了，随他们',()=>xT('那天晚上，你用自己真正的茶杯喝了一杯茶。茶有点凉。','p')]]});
+
+// 17. 拍卖行请你当托
+story({id:'x_au2_beatuo',cd:40,w:.25,need:()=>auN()>=1,
+ t:()=>`拍卖行的执事悄悄约你喝茶：“道友面生，台下没人认识。往后有拍品喊不上价，道友帮着举两次牌——成交了抽一成，喊砸了算本楼的。”`,
+ o:()=>[['答应',()=>{gdA(-3);ST(xS(15),'当托的抽成');if(pt(35))later('x_au2_beatuo.out',ri(1,4),{});return xT('那一夜，你举了七次牌，每一次都恰到好处地停在别人的最后一口价前面。','e')}],['拒绝',()=>xT('执事笑了笑：“道友清高。”')],['把这事告诉坊市的老散修们',()=>{gdA(2);return xT('老散修们从此进拍卖会都多留了一个心眼。有人请你喝了一壶酒。','g')}]],
+ sub:{out:{t:'一个被托坑得倾家荡产的散修认出了你，在坊市当街大喊：“就是他！他是万宝楼的托！”',
+  o:()=>[['把抽成还给他',()=>{ST(-Math.min(G.st,xS(15)),'退还当托所得');gdA(3);return xT('散修拿着灵石，愣了很久，最后只说了一句：“你还算个人。”','p')}],['一走了之',()=>{gdA(-2);rumMe(`${G.n}被人当街指认为拍卖行的托`);return xT('坊市里从此多了一个关于你的传闻。','e')}]]}}});
+
+// 18. 被托坑的散修
+story({id:'x_au2_victim',cd:30,w:.25,t:'坊市的墙根下，一个散修抱着头哭：他攒了三十年的灵石，全砸在昨晚一场拍卖里——跟他抢的那个人，事后一查，根本没付钱，东西又回了拍卖行的库房。',
+ o:()=>[['帮他去讨个说法',()=>{sxF([cvX('拍卖行打手',0,[0]),cvX('拍卖行打手',-1,[5])],.85,()=>{gdA(4);S('你掀了拍卖行的后堂，在账簿里找到了托的名单。掌柜把散修的灵石连本带利吐了出来，还央你别声张。','k')});return null}],
+  [`给他些灵石，让他重新开始（${lsF(xS(5))}）`,()=>{ST(-Math.min(G.st,xS(5)),'资助散修');gdA(2);return xT('他接过灵石，磕了个头，背着空空的行囊出城去了。','g')}],['摇摇头走开',()=>null]]});
+
+// 19. 仇人放话
+story({id:'x_au2_foe',cd:30,w:.4,need:()=>kEn().length>0&&sxG('x_auction').foe==null,i:()=>({k:pk(kEn())}),
+ t:d=>`一封信钉在你洞府的门上，字迹凌厉：「下一场拍卖会，你看上什么，我就抢什么。——${nmK(d.k)}」`,
+ o:d=>[['回信：“恭候。”',()=>{sxS('x_auction').foe=d.k;return xT('你把回信钉在了同一个地方。','p')}],['把信撕了',()=>{sxS('x_auction').foe=d.k;return xT('碎纸被风吹散了。下一场拍卖会，'+TA(d.k)+'会来的。','p')}]]});
+
+// 20. 知交合伙
+story({id:'x_au2_partner',cd:40,w:.3,need:()=>kFr().some(k=>isFr(k)),i:()=>({k:pk(kFr().filter(k=>isFr(k)))}),
+ t:d=>`${nmK(d.k)}兴冲冲地找上门：“下个月的拍卖会有一件好东西，一个人拍不起——咱俩合伙？拍下来轮着用！”`,
+ o:d=>{const c=xS(20);return[[`拿出${lsF(c)}入伙`,()=>{ST(-c,`与${nmK(d.k)}合伙竞拍`);like(d.k,5);later('x_au2_partner.b',ri(1,2),{k:d.k});return xT(`${nmK(d.k)}一拍大腿：“好兄弟！”`,'g')},G.st<c],['“我手头紧。”',()=>{like(d.k,-1);return null}]]},
+ sub:{b:{t:d=>`拍卖会散了。${nmK(d.k)}捧着锦盒来找你，脸上的神色有些古怪。`,
+  o:d=>[['打开锦盒',()=>{if(lv(d.k)>=30||pt(70)){like(d.k,3);return xT(`“拍下来了！你先用！”${TA(d.k)}把锦盒推到你面前：`+gainT(lk(2))+'。','k')}like(d.k,-10);return xT(`锦盒里是空的。${TA(d.k)}支支吾吾地说，东西被人抢了。你后来在坊市里看见${TA(d.k)}的新法宝，什么也没说。`,'e')}]]}}});
+
+// 21. 徒弟头一回拍卖
+story({id:'x_au2_tudi',cd:40,w:.35,need:()=>G.td>=0&&G.np[G.td]&&G.np[G.td].st==0,
+ t:()=>`徒弟${nmK(G.td)}眼巴巴地看着你：“师父，听说今晚城里有拍卖会……我能去看看吗？”`,
+ o:()=>{const k=G.td,c=xS(5);return[[`给${TA(k)}${lsF(c)}零花`,()=>{ST(-c,'徒弟的零花');like(k,6);if(pt(60))return xT(`${TA(k)}回来时抱着一只破破烂烂的木盒，兴奋得脸都红了：“师父！我淘到宝贝了！”你打开一看——${pt(50)?'是一块普通的石头，'+TA(k)+'被骗了。你没忍心说破。':'真是件好东西：'+gainT(lk(1))+'。'}`,'p');return xT(`${TA(k)}回来时两手空空，委屈地说：“每样都太贵了。”可${TA(k)}给你带了一包坊市的点心。`,'g')},G.st<c],
+  ['带着徒弟一起去',()=>{like(k,8);return xT(`你带着${TA(k)}在拍卖会上看了一夜，一件也没拍，只是一件件讲给${TA(k)}听。${TA(k)}说，这是${TA(k)}这辈子最开心的一晚。`+xG(.3),'g')}],['“修行要紧。”',()=>{like(k,-3);return null}]]}});
+
+// 22. 阴间拍卖会
+story({id:'x_au2_yin',cd:60,min:2,w:.2,t:'子时，你跟着一盏飘着的白灯笼，走进了一座没有门的楼。楼里坐满了看不清脸的客人，台上的拍卖师穿着寿衣：“今夜收的，不是灵石。”',
+ o:()=>[['留下来看看',()=>'x_au2_yin.b'],['退出去',()=>xT('你退出来时，身后的楼已经不见了，只有一片坟地。','p')]],
+ sub:{b:{t:'第一件拍品是一盏魂灯，「起拍价：十年寿元」。第二件是一枚玉简，「起拍价：一段最珍贵的记忆」。台下，一个看不清脸的客人回头看了你一眼——那张脸，你好像在哪里见过。',
+  o:()=>[['用十年寿元拍下魂灯',()=>{G.lb=(G.lb||0)-10;G.snb=Math.min(.6,(G.snb||0)+.1);return xT('你两鬓多了几根白发。魂灯在你掌心幽幽地亮着，识海里多了一盏不灭的灯。（寿元上限−10年，神识永久+10%）','e')}],
+   ['用一段记忆拍下玉简',()=>{gain(pool(['S','T','M'],g=>g>=2));return xT('你想不起来，第一次御剑时，身边站着的是谁了。','e')}],['走过去看那个回头的客人',()=>{G.dx=(G.dx||0)+.08;return xT('你走近了——那是年老的你自己。他冲你摇了摇头，说了两个字：“别拍。”然后整座楼都散了。（下一次突破成功率+8%）','k')}]]}}});
+
+// 23. 魔族黑市
+story({id:'x_au2_demon',cd:50,min:2,w:.22,t:()=>`魔族的黑市拍卖会，拍的是从人族边城掳来的孩子。一个瘦小的孩子站在台上，死死攥着一只破布娃娃。魔族拍卖师笑着报价：“${lsF(xS(30))}，买回去当血食、当奴仆都行。”`,
+ o:()=>{const c=xS(30);return[[`拍下那个孩子（${lsF(c)}）`,()=>{ST(-c,'魔族黑市·赎人');gdA(6);bio('从魔族黑市赎回一个人族孩子');return xT('你把孩子抱出了黑市。路上，孩子一直攥着你的衣角，到了边城，才松开手，扑向了一个哭着跑来的妇人。','k')},G.st<c],
+  ['掀了魔族黑市',()=>{gdA(6);sxF([cvX('魔族拍卖师',1,[4,6]),cvX('魔族卫士',0,[4]),cvX('魔族卫士',0,[6])],1,()=>{bio('掀了魔族黑市，救出被掳的孩子');rumMe(`${G.n}独闯魔族黑市，救出数十名人族孩童`);S('你砸开了所有的笼子。几十个孩子跟在你身后，走出了魔窟。','k')});return null}],['不管',()=>{gdA(-4);return xT('落槌声响起的时候，你已经走远了。','e')}]]}});
+
+// 24. 灵兽幼崽拍卖
+story({id:'x_au2_cubs',cd:40,w:.25,t:()=>`兽栏拍卖会上，一窝刚出生的${pk(['雪狐','小虎','灵鹿','火鸦'])}幼崽挤在笼子里瑟瑟发抖，买主大多是来取妖丹、剥皮毛的。一只最小的，一直隔着笼子看你。`,
+ o:()=>{const a=xS(8),b=xS(25);return[[`拍下最小的那只（${lsF(a)}）`,()=>{ST(-a,'兽栏·幼崽');if(G.se.includes(1)){const z=mkb(wp(MB.map((m,i)=>i),i=>RA['B'+i][1]),1,0);bzAdd(z);yin();return xT(`你给它打上了烙印——一只1级${MB[z.i][0]}成了你的灵兽。${yinT()}`,'g')}add('E'+wp(MB.map((m,i)=>i),i=>RA['B'+i][1]));return xT('你还不会驭兽烙印，只好托兽栏的人把它养成了卵……拿到手的，是一枚温热的妖兽卵。','p')},G.st<a],
+  [`拍下整窝，放归山林（${lsF(b)}）`,()=>{ST(-b,'兽栏·放生');gdA(5);return xT('你在山里打开笼门，小家伙们一只接一只地跑进了林子。最小的那只跑出去几步，又回头看了你一眼。','k')},G.st<b],['看着就走',()=>null]]}});
+
+// 25. 攒钱的孩子
+story({id:'x_au2_kid',cd:40,w:.25,t:'拍卖会上，一个七八岁的孩子举着号牌，手在发抖。他要拍的是一支旧簪子——起拍价他够，可旁边一个胖修士偏要跟他抢。孩子快哭了：“那是我娘的……被人当掉的……”',
+ o:()=>[[`替他把价抬过去（${lsF(xS(3))}）`,()=>{ST(-Math.min(G.st,xS(3)),'替孩子拍簪');gdA(3);later('x_au2_kid.grown',ri(20,35),{});return xT('胖修士瞪了你一眼，不跟了。孩子抱着簪子，一直鞠躬。','g')}],['瞪那个胖修士一眼',()=>{if(G.s>=6){gdA(2);return xT('胖修士被你一眼看得腿软，号牌掉在了地上。','g')}return xT('胖修士瞪了回来，最后还是把簪子抢走了。孩子蹲在地上哭。','e')}],['不管',()=>null]],
+ sub:{grown:{t:'一位气度沉稳的修士登门拜访，头上插着一支旧簪子：“前辈不记得了？那年拍卖会上，您替一个孩子抢回了他娘的簪子。”',
+  o:()=>[['请他进来',()=>{gdA(1);return xT('他留下一份厚礼：'+gainT(lk(2))+'。临走前他说，他如今开了一家拍卖行，规矩只有一条：不许欺负孩子。','k')}]]}}});
+
+// 26. 猜成交价（手动输入）
+story({id:'x_au2_guess',cd:25,w:.3,need:()=>auN()>=1,i:()=>{const k=pool(['P','S','A','T','M','Z'],g=>g>=1),v=V(k);return{k,v,x:Math.round(v*rnd(.8,1.9))}},
+ t:d=>`拍卖会散场前，赌坊在门口开了一桌「猜成交价」：最后一件【${inf(d.k)[0]}】${tag(d.k)}能卖多少，猜得越准赢得越多。押注${lsF(xS(3))}。`,
+ x:d=>aucIn(d),
+ o:d=>{const c=xS(3);return[['押注，写下你猜的数',()=>{const raw=String(($('aucx')||{}).value||'').trim(),g=lsP(raw);d.ix=raw;if(!(g>0)){S('庄家：“写个数啊，道友。”','p');return aucStay(d,'x_au2_guess')}ST(-c,'猜成交价押注');const e=Math.abs(g-d.x)/d.x;
+   if(e<=.05){ST(c*10,'猜成交价');return xT(`落槌：${lsF(d.x)}。你写的是${lsF(g)}——几乎分毫不差！庄家脸都白了，赔了你十倍。`,'k')}if(e<=.15){ST(c*3,'猜成交价');return xT(`落槌：${lsF(d.x)}。你写的是${lsF(g)}，很接近了。赔三倍。`,'g')}if(e<=.3){ST(c,'猜成交价');return xT(`落槌：${lsF(d.x)}。你写的是${lsF(g)}，差了一些，退回本钱。`,'p')}return xT(`落槌：${lsF(d.x)}。你写的是${lsF(g)}，差得远了。`,'e')},G.st<c],['不赌',()=>null]]}});
+
+// 27. 三度相争
+story({id:'x_au2_rival3',once:1,w:.35,need:()=>auN()>=3,t:'散场时，一个陌生修士拦住了你：“三场拍卖会，三次跟你抢同一件东西——我输了两次，赢了一次。道友，交个朋友？”他提着一坛酒。',
+ o:()=>[['喝他的酒',()=>{G.dx=(G.dx||0)+.05;return xT('你们从拍卖会聊到修行，从修行聊到天亮。他说自己叫什么，你喝多了没记住。只记得他说：“下次还抢。”（下一次突破成功率+5%）','g')}],['“打一场，赢了就交。”',()=>{xSpar('陌生修士',[0,2],.95,()=>S('他大笑着认输，把酒塞给你：“痛快！”'+xG(.5),'g'),()=>S('你输了，他却还是把酒塞给了你：“朋友，不看输赢。”','p'));return null}],['不理',()=>null]]});
+
+// 28. 质库借贷
+story({id:'x_au2_pawn',cd:30,w:.3,need:()=>auBag().length>0,i:()=>({k:auBag()[0]}),
+ t:d=>`万宝楼的质库也做借贷生意：押一件东西，当场按估价六成借灵石，三到六年内连本带息（三成）赎回，过期不赎，东西归楼里。你的【${inf(d.k)[0]}】${tag(d.k)}估价${lsF(V(d.k))}。`,
+ o:d=>{const l=Math.round(V(d.k)*.6);return[[`押下，借${lsF(l)}`,()=>{tk(d.k);ST(l,`质库借贷·押${inf(d.k)[0]}`);later('x_au2_pawn.due',ri(3,6),{k:d.k,l});return xT('质库的朝奉给你开了一张当票。','p')}],['不借',()=>null]]},
+ sub:{due:{t:d=>`当票到期了。朝奉托人带话：「道友的【${inf(d.k)[0]}】还在库里，赎金${lsF(Math.round(d.l*1.3))}。」`,
+  o:d=>{const c=Math.round(d.l*1.3);return[[`赎回（${lsF(c)}）`,()=>{ST(-c,'质库赎当');add(d.k);return xT(`【${inf(d.k)[0]}】回到了你手里。`,'g')},G.st<c],['不赎了',()=>xT(`【${inf(d.k)[0]}】成了质库的东西，下个月，它出现在了拍卖目录上。`,'p')]]}}}});
+
+// 29. 鉴宝大会
+const JBQ=[['一只青瓷瓶，包浆均匀得过分，像是一层一层刷上去的。',1],['一柄古剑，剑脊的裂纹里嵌着灰，用指甲抠不出来。',0],['一枚玉简，灵光很亮，亮得像刚刻好的。',1],['一面铜镜，镜背的锈是从里往外长的。',0],['一颗丹药，丹纹清晰，却闻不到一丝药香。',1],['一只锦囊，针脚歪歪扭扭，里面的符纸却画得一笔不错。',0]];
+story({id:'x_au2_jianbao',cd:40,w:.3,i:()=>{const L=JBQ.map((x,i)=>i).sort(()=>Math.random()-.5).slice(0,3);return{q:L,j:0,s:0}},
+ t:'天音阁办「鉴宝大会」，三件东西，各辨真假，全对者得头彩。台下坐满了各家的鉴宝师。',
+ o:()=>[['报名',()=>'x_au2_jianbao.q'],['看热闹',()=>null]],
+ sub:{q:{t:d=>`第${d.j+1}件：${JBQ[d.q[d.j]][0]}`,
+   o:d=>[['真品',()=>{if(!JBQ[d.q[d.j]][1])d.s++;d.j++;return d.j>=3?'x_au2_jianbao.e':'x_au2_jianbao.q'}],['赝品',()=>{if(JBQ[d.q[d.j]][1])d.s++;d.j++;return d.j>=3?'x_au2_jianbao.e':'x_au2_jianbao.q'}]]},
+  e:{t:d=>`揭晓——你答对了${d.s}件。`,o:d=>[['领奖',()=>{if(d.s==3){const s=sxS('x_au_appraise');s.lv=Math.min(3,(s.lv||0)+1);rumMe(`${G.n}在天音阁鉴宝大会上夺得头彩`);return xT('头彩！天音阁的老朝奉亲手把一枚鉴宝玉牌挂在你腰间。（拍卖会鉴宝成功率永久+8%）'+gainT(lk(1)),'k')}if(d.s==2)return xT('二彩：'+gainT(lk(0))+'。','g');return xT('你的眼力还得再练练。','p')}]]}}});
+
+// 30. 拍卖会上的重逢（有缘人 / 道侣）
+story({id:'x_au2_meet',cd:30,w:.35,need:()=>auN()>=1&&kFr().some(k=>KND(k)==0),i:()=>({k:pk(kFr().filter(k=>KND(k)==0))}),
+ t:d=>`拍卖会上，你和${nmK(d.k)}同时举起了号牌——为的是同一件东西：一对并蒂莲形状的玉佩。两人隔着半个大厅对视了一眼，${TA(d.k)}的手停在了半空。`,
+ o:d=>{const c=xS(12);return[[`继续加价，拍下来（${lsF(c)}）`,()=>{ST(-c,'拍下并蒂玉佩');return'x_au2_meet.b'},G.st<c],['放下号牌，让给'+TA(d.k),()=>{like(d.k,6);return xT(`${nmK(d.k)}拍下了玉佩。散场后，${TA(d.k)}在门口等你，把其中一半放在了你手心里，什么都没说就走了。`,'k')}],['看看'+TA(d.k)+'会怎么做',()=>{if(lv(d.k)>=40){like(d.k,4);return xT(`${nmK(d.k)}也放下了号牌，冲你笑了笑。玉佩被一个不认识的人拍走了。你们俩一起笑出了声。`,'g')}return xT(`${nmK(d.k)}继续加价，拍走了玉佩，看都没看你一眼。`,'p')}]]},
+ sub:{b:{t:d=>`玉佩到手了。散场时，${nmK(d.k)}站在门口等你，脸色有些不自然：“你……要送人？”`,
+  o:d=>[[`把一半递给${TA(d.k)}`,()=>{like(d.k,10);return xT(`${TA(d.k)}愣了很久才伸手接过，指尖碰到你的手，又飞快地缩了回去。`,'k')}],['“送一个朋友。”',()=>{like(d.k,-4);return xT(`${TA(d.k)}“哦”了一声，转身走了。`,'p')}]]}}});
+
+const AU2W=.7;EV.forEach(e=>{if(e&&!Array.isArray(e)&&/^x_au2_/.test(e.n)){const w0=e.w;e.w=()=>w0()*AU2W}});
+
+
+// ===================== 故事包 · 拍卖会 · 扩写四（v2.3.3，13 则 + 2 种席间风波）=====================
+pack('auction');
+AUCEV.push(
+ {id:'kid',t:'前排一个七八岁的孩子偷拿了他爹的号牌，高高举起，奶声奶气地喊出了一个天价。全场一静，他爹的脸一下子绿了。拍卖师的木槌举在半空，看向那一家人。',
+  o:d=>{const c=xS(5);return[[`起身打圆场：“这一手，算我的。”（${lsF(c)}）`,()=>{ST(-c,'拍卖会·替孩子圆场');gdA(2);S('满堂笑了起来。拍卖师顺势收了槌。那位父亲隔着几排座位，冲你深深一揖。','g');return aucGo(d)},G.st<c],
+   ['替那位父亲向拍卖师求个情',()=>{if(pt(55)){gdA(1);S('拍卖师笑了笑：“童言无忌，不作数。”','g')}else S('拍卖师板着脸：“本楼规矩，举了牌就作数。”那位父亲咬着牙认了。','p');return aucGo(d)}],['笑出了声',()=>aucGo(d)]]}},
+ {id:'parrot',ok:d=>!!aucNx(d),t:'房梁上落着一只五彩鹦鹉，忽然学着你的嗓音尖叫了一声：“我出十倍！”满堂目光齐刷刷地转向了你。',
+  o:d=>[['赶紧起身澄清',()=>{S('你连声解释，大厅里笑成一片。拍卖师擦了擦汗：“诸位，接着来。”','p');return aucGo(d)}],
+   ['将错就错，冲四周拱拱手',()=>{const L=aucNx(d);aucRs(L).forEach(r=>{if(r.st!='proud'&&!kFoe(r.k))r.c=Math.round(r.c*.85)});S('四周的人看你的眼神都变了——敢喊十倍的，不是疯子就是大能。好几个人默默放下了号牌。','p');return aucGo(d)}],
+   ['一把抓住那只鹦鹉',()=>{if(pt(55)){S('鹦鹉在你手里扑腾。一个小姑娘哭着跑过来：“那是我的！”你把鹦鹉还给她，她塞给你一样东西当谢礼：'+gainT(lk(0))+'。','g')}else{const f=xS(2);ST(-Math.min(G.st,f),'拍卖会·惊扰赔偿');S(`鹦鹉是拍卖行养的。执事皮笑肉不笑地让你赔了${lsF(f)}的“惊扰费”。`,'e')}return aucGo(d)}]]}
+);
+
+// 1. 人情券
+story({id:'x_au3_iou',cd:40,w:.28,t:()=>`今夜的第三件拍品，只是一张盖着朱印的薄纸：「玄天观观主欠持此券者一个人情」。拍卖师说，这是观主当年输给万宝楼东家的赌注。起拍价${lsF(xS(15))}。`,
+ o:()=>{const c=xS(15);return[[`举牌（${lsF(c)}）`,()=>{ST(-c,'拍卖·人情券');later('x_au3_iou.use',ri(2,6),{});return xT('台下有人举了两手就放弃了——没人知道一个人情值多少钱。你把人情券夹进了玉简里。','p')},G.st<c],['一个人情，值不了这么多',()=>null]]},
+ sub:{use:{t:'你翻出了那张人情券，上了玄天观。观主是个瘦小的老道，看见券，苦笑了一声：“该来的总要来。道友要什么？”',
+  o:()=>[['讨一卷功法',()=>xT('老道从袖子里摸出一枚玉简：'+gainT(pool(['S','T','M'],g=>g>=2))+'。“两清了。”','g')],['请观主替我推演一次突破',()=>{G.dx=(G.dx||0)+.12;return xT('老道掐指推了三天三夜，最后在你掌心写了一个字。（下一次突破成功率+12%）','k')}],
+   ['“这个人情，替山下的百姓讨吧。”',()=>{gdA(5);return xT('老道愣了很久，下山在城外开了一间义诊堂。听说他后来每年都去。','k')}]]}}});
+
+// 2. 剑客自拍
+story({id:'x_au3_sword',cd:40,w:.28,t:()=>`一个满身补丁的剑客走上拍卖台，把剑横放在台上：“拍卖的是我——三年，做护卫、做打手都行。所得灵石，给我娘治病。”台下一阵哄笑。起拍价${lsF(xS(15))}。`,
+ o:()=>{const c=xS(15);return[[`举牌（${lsF(c)}）`,()=>{ST(-c,'拍下剑客三年');later('x_au3_sword.b',3,{});return xT('没人跟你争。剑客冲你抱拳，把剑背在了身后，一言不发地跟在了你后面。','p')},G.st<c],
+  [`不拍，直接塞给他${lsF(c)}`,()=>{ST(-c,'资助落魄剑客');gdA(3);later('x_au3_sword.c',ri(15,30),{});return xT('剑客攥着灵石，看了你很久：“你叫什么名字？”','g')},G.st<c],['跟着笑',()=>null]]},
+ sub:{b:{t:'三年期满。这三年里，那个剑客替你挡过两回暗箭，每天天不亮就在洞府外练剑。今天早上，他把剑擦得锃亮，站在门口向你辞行。',
+   o:()=>[['送他一程',()=>{gdA(1);return xT('走到山口，他停下来，当着你的面把整套剑法练了一遍，一招比一招慢：“看清了吗？”'+gainT(pool(['S'],g=>g>=1))+'。','k')}],['“留下来吧。”',()=>xT('他摇摇头：“我娘还在等我。”走出很远，他回过头，冲你举了举剑。'+xG(1),'p')]]},
+  c:{t:'一位白发剑宗长老登门，腰间挂着一把旧剑——剑柄上的补丁布条，你记得。“当年那袋灵石，我娘多活了十二年。”',
+   o:()=>[['请他坐下',()=>xT('他坐了一个下午，临走时留下了一样东西：'+gainT(lk(2))+'。','k')]]}}});
+
+// 3. 婚约
+story({id:'x_au3_betroth',cd:50,w:.25,t:()=>`没落的沈家欠了一屁股债，今夜拍卖的压轴，竟是自家${G.sex?'公子':'小姐'}的婚约。那个${G.sex?'少年':'姑娘'}站在台边，脸色苍白，一直盯着自己的鞋尖。台下几个老色鬼已经举起了号牌。起拍价${lsF(xS(30))}。`,
+ o:()=>{const c=xS(30);return[[`拍下婚约，当场撕了（${lsF(c)}）`,()=>{ST(-c,'拍下沈家婚约');gdA(4);later('x_au3_betroth.b',ri(5,15),{});return xT(`纸屑落了一地。${G.sex?'他':'她'}抬起头，第一次正眼看人。`,'k')},G.st<c],
+  ['当众质问沈家家主',()=>{gdA(2);xSpar('沈家家主',[0,2],.9,()=>S('你把沈家家主打翻在拍卖台上：“卖儿卖女，也配称世家？”婚约被撤下了。','g'),()=>S('你输了。沈家家主冷笑着整了整衣襟。可这一闹，婚约终究没敢再拍。','p'));return null}],
+  ['把价抬高，让沈家多得点钱',()=>{gdA(-1);return xT('最后拍下婚约的，是个七十多岁的老修士。你听见那个孩子在台边哭了。','e')}],['不管',()=>null]]},
+ sub:{b:{t:()=>`一个${G.sex?'青年':'女子'}在你洞府外等了一整天。是沈家的那个孩子——如今已经是筑基修士了，自己开了一间小小的药铺。`,
+  o:()=>[['请进来',()=>xT(`${G.sex?'他':'她'}放下一只亲手缝的锦囊：${gainT(lk(1))}。“我欠你的，不是灵石。”`,'k')]]}}});
+
+// 4. 无人认领的寄存
+story({id:'x_au3_lost',once:1,w:.3,need:()=>G.age-16>=30,t:'万宝楼在清理三百年来无人认领的寄存物，一件件折价拍卖。其中一只褪色的储物袋上，绣着两个字——和你的名字一模一样。',
+ o:()=>{const c=xS(8);return[[`拍下它（${lsF(c)}）`,()=>{ST(-c,'拍下旧储物袋');return'x_au3_lost.b'},G.st<c],['同名而已',()=>null]]},
+ sub:{b:{t:'储物袋的禁制早已失效。里面只有一枚玉简，和一封没写完的信：「若有来世，别再走这条路——算了，你一定还会走的。那就走远一点。」字迹，和你的一模一样。',
+  o:()=>[['读那枚玉简',()=>{G.dx=(G.dx||0)+.1;bio('在拍卖会上拍回了前世的储物袋');return xT('玉简里是一个人一辈子走过的弯路。你一条一条看下去，直到天亮。（下一次突破成功率+10%）'+gainT(lk(2)),'k')}],['把信收好，玉简不看',()=>xT('你把信折好，放进了贴身的衣袋。有些路，想自己走一遍。'+xG(1),'p')]]}}});
+
+// 5. 仙界来信
+story({id:'x_au3_letter',cd:60,w:.22,min:3,t:()=>`天音阁拍卖一封「仙界来信」——据说是三百年前飞升的前辈，从仙界寄回下界的，封口的火漆至今未破，信封上只写着：「致下界有缘人」。起拍价${lsF(xS(25))}。`,
+ o:()=>{const c=xS(25);return[[`举牌（${lsF(c)}）`,()=>{ST(-c,'拍下仙界来信');return'x_au3_letter.b'},G.st<c],['不信这种东西',()=>null]]},
+ sub:{b:{t:'你回到洞府，就着灯火，挑开了那道三百年的火漆。',
+  o:()=>[['展信',()=>{const r=Math.random();if(r<.35){G.dx=(G.dx||0)+.1;return xT('「飞升那一刻，别回头。」信上只有这一句。你读了很多遍。（下一次突破成功率+10%）','k')}if(r<.7)return xT('是一封情书。写给下界一个叫阿芷的女子，说仙界很冷，说他每天都在想她。你去查了，阿芷三百年前就已经死了。你把信烧在了她的坟前。'+xG(1),'p');return xT('「仙界物价很贵。」信上写道，「多带灵石。」后面列了一长串清单。你笑了很久。'+gainT(lk(1)),'g')}]]}}});
+
+// 6. 一枚铜钱
+story({id:'x_au3_coin',cd:40,w:.28,t:'拍卖会的最后一件，是一枚磨得发亮的铜钱，起拍价一块下品灵石。拍卖师是个从没见过的老头，笑眯眯地说：“买它的人，要回答老朽一个问题——你修仙，是为了什么？”',
+ o:()=>[['举牌',()=>{ST(-Math.min(G.st,1),'拍下铜钱');return'x_au3_coin.q'}],['不凑这个热闹',()=>null]],
+ sub:{q:{t:'老头把铜钱放在你掌心，看着你：“你修仙，是为了什么？”',
+  o:()=>[['“长生。”',()=>{G.lb=(G.lb||0)+2;return xT('老头点点头：“实在。”铜钱化作一缕青烟，钻进了你的眉心。（寿元上限+2年）','p')}],['“变强。”',()=>xT('老头笑了：“然后呢？”你答不上来。铜钱在你掌心化成了一道剑痕。'+gainT(pool(['S'],g=>g>=2)),'p')],
+   [dlOK()?`“为了${nmK(G.dl.k)}。”`:'“为了护住一些人。”',()=>{G.dx=(G.dx||0)+.06;return xT('老头没说话，只是把铜钱轻轻按进了你的掌心。铜钱是热的。（下一次突破成功率+6%）','k')}],
+   ['“……我不知道。”',()=>xT('老头大笑起来：“好！不知道，才走得远。”他转身走了，铜钱留在你手里。'+xG(2),'k')]]}}});
+
+// 7. 招财猫
+story({id:'x_au3_cat',cd:30,w:.28,need:()=>auN()>=1,t:'万宝楼里养着一只胖橘猫。老主顾都知道，它每场拍卖会只跳上一个人的膝盖——那个人当晚必能拍到好东西。今夜，它慢悠悠地走过整排座位，跳上了你的腿。',
+ o:()=>[['掏出一条小鱼干喂它',()=>xT('胖猫吃完了，跳下你的腿，回头看了你一眼。你跟着它绕到后堂，它用爪子拍了拍一只落灰的木箱：'+gainT(lk(1))+'。','g')],
+  ['把它抱回家',()=>{gdA(-1);if(pt(50)){hurt(.03,'胖猫一爪子挠在你手背上，');return G.over?null:xT('它跳回了掌柜的怀里，冲你哈了一口气。','e')}return xT('你把胖猫揣进了怀里。走到门口，它自己挣出来，跑回去了。','p')}],['随它趴着',()=>xT('它在你腿上睡了一整场拍卖会，打着呼噜。你没敢动，也没举牌。散场时，掌柜笑着说：“它喜欢你。”'+xG(.3),'p')]]});
+
+// 8. 会说话的拍品
+story({id:'x_au3_speak',cd:50,w:.24,min:2,t:()=>`一柄古剑刚被捧上台，忽然自己开了口，声音又急又哑：“别把我卖给血煞宗！他们要拿我喂魔！”前排一个血煞宗执事已经举起了号牌，笑得很难看。起拍价${lsF(xS(30))}。`,
+ o:()=>{const c=xS(30);return[[`跟血煞宗抢（${lsF(c*2)}）`,()=>{ST(-c*2,'拍下会说话的古剑');gdA(2);return xT('血煞宗执事跟了三手，咬着牙放下了号牌。古剑在你手里嗡嗡作响，像在发抖。'+gainT(pool(['A'],g=>g>=2))+'。','k')},G.st<c*2],
+  ['当众揭穿血煞宗',()=>{gdA(3);sxF([cvX('血煞宗执事',1,[4,6]),cvX('血煞宗弟子',0,[4])],1,()=>S('血煞宗的人被你打跑了。拍卖行撤下古剑，悄悄送到了你的洞府：'+gainT(pool(['A'],g=>g>=2))+'。','k'));return null}],['不管',()=>{gdA(-2);return xT('落槌声里，古剑不再说话了。','e')}]]}});
+
+// 9. 梦貘拍梦
+story({id:'x_au3_dream',cd:40,w:.25,t:'鬼市的「拍梦会」由一只梦貘主持。它从嘴里吐出一个个光泡：一位飞升前辈的梦、一个凡人孩子的梦——还有一个光泡，里面的人影你很眼熟。梦貘说，那是你昨夜的梦，被它偷来了。',
+ o:()=>{const a=xS(40),b=xS(2),c=xS(5);return[[`拍下前辈的梦（${lsF(a)}）`,()=>{ST(-a,'拍梦·前辈');G.dx=(G.dx||0)+.05;return xT('你在梦里过了一辈子：练剑、渡劫、飞升。醒来时，手上还有握剑的感觉。（下一次突破成功率+5%）'+xG(2.5),'k')},G.st<a],
+  [`拍下孩子的梦（${lsF(b)}）`,()=>{ST(-b,'拍梦·孩子');G.hp=mh();gdA(1);return xT('梦里是一个夏天。河边，蜻蜓，一碗凉粉。你醒来时，浑身的伤都不疼了。（气血全满）','g')},G.st<b],
+  [`赎回自己的梦（${lsF(c)}）`,()=>{ST(-c,'拍梦·赎回');return xT(pk(['梦里，你站在一座很高的山上，身边有一个人，你看不清'+(dlOK()?'——可你知道是谁。':'那个人的脸。'),'梦里你回到了凡间的小村，娘在门口喊你吃饭。','梦里你在一片火海里，有个声音说：“还不是时候。”']),'p')},G.st<c],['揪住梦貘的耳朵',()=>xT('梦貘吓得一口把光泡全吞了回去，打了个嗝，溜了。','p')]]}});
+
+// 10. 假拍卖会
+story({id:'x_au3_fake',cd:50,w:.22,t:'城外竹林里，突然多出一座灯火通明的拍卖楼。楼里宾客满座，拍品件件都是神物，价钱却便宜得离谱。你坐下时注意到：台上的拍卖师说话时，嘴唇没有动；满堂宾客，没有一个人在喝茶。',
+ o:()=>[['举牌拍一件',()=>{if(pt(70)){const l=Math.min(G.st,xS(20));if(l)ST(-l,'幻阵骗局');return xT('你一举牌，满楼灯火一齐熄灭。回过神来，你站在一片空竹林里，储物袋里少了'+(l?lsF(l):'一些东西')+'。','e')}return xT('你举牌拍下一件，交了灵石——楼散了，你手里攥着一片竹叶。','e')}],
+  G.s>=3&&['以神识扫过整座楼',()=>'x_au3_fake.b'],['起身离开',()=>xT('你走出竹林回头看，那座楼还亮着灯，又有几个修士走了进去。','p')]],
+ sub:{b:{t:'神识一扫，满堂宾客都是纸扎的人。楼顶的横梁上，一个枯瘦的阵师盘腿坐着，正盯着你。',
+  o:()=>[['破阵擒人',()=>{sxF([cvX('幻阵师',1,[3,8])],1,()=>{gdA(2);S('阵破了，纸人烧成一片灰。阵师的储物袋里，装满了被骗修士的东西：'+gainT(lk(1))+'，还有一叠写着名字的当票。你把当票交给了坊市的执法堂。','k')});return null}],['装作没看见，悄悄退出',()=>xT('你退出竹林时，听见楼里有人喊：“下一位贵客——”','p')]]}}});
+
+// 11. 老字号清仓
+story({id:'x_au3_close',once:1,w:.3,need:()=>auN()>=1,t:'开了四百年的老字号「聚宝阁」撑不下去了。老掌柜红着眼眶办了最后一场拍卖：清仓，一律三折。他站在台上，每落一槌，都要摸一摸那张传了七代的拍卖台。',
+ o:()=>{const a=xS(10),b=xS(80),c=xS(30);return[[`趁机抄底（${lsF(a)}）`,()=>{ST(-a,'聚宝阁清仓');return xT('你淘到了两样好东西：'+gainT(lk(1))+'、'+gainT(lk(0))+'。','g')},G.st<a],
+  [`盘下聚宝阁（${lsF(b)}）`,()=>{ST(-b,'盘下聚宝阁');sxS('x_auction').vipc=1;bio('盘下了老字号「聚宝阁」');later('x_au3_close.own',ri(2,5),{});return xT('老掌柜把一串铜钥匙交到你手里，手一直在抖：“拍卖台……别扔。”','k')},G.st<b],
+  [`资助老掌柜东山再起（${lsF(c)}）`,()=>{ST(-c,'资助聚宝阁');gdA(3);later('x_au3_close.back',ri(5,12),{});return xT('老掌柜没说谢，只是把那张拍卖台擦了一遍又一遍。','g')},G.st<c],['看看就走',()=>null]]},
+ sub:{own:{t:'你的聚宝阁办了重新开张后的第一场拍卖。老掌柜被你请回来主槌，站在那张传了七代的拍卖台后面，腰板挺得笔直。',
+   o:()=>[['坐在台下看',()=>{const g=pt(70)?xS(40):-Math.min(G.st,xS(10));ST(g,'聚宝阁拍卖分成');return xT(g>0?`满堂喝彩。这一场的分成，是${lsF(g)}。`:'来的人不多，这一场亏了些。老掌柜说：“慢慢来。”','p')}]]},
+  back:{t:'聚宝阁重新开张了，就开在原来的街角。开张那天，老掌柜亲自来请你，在门口挂了一块匾：「恩人座」——一张永远给你留着的椅子。',
+   o:()=>[['坐下',()=>{sxS('x_auction').vipc=1;return xT('老掌柜敲响了第一槌。散场时，他塞给你一只锦盒：'+gainT(lk(2))+'。','k')}]]}}});
+
+// 12. 天机签
+story({id:'x_au3_sign',cd:50,w:.24,t:()=>`天机阁拍卖三支签，每支只写一句话，写的都是买签之人自己的命数。签只能看一眼，看完即焚。一支起拍${lsF(xS(15))}。`,
+ o:()=>{const c=xS(15);return[[`买一支（${lsF(c)}）`,()=>{ST(-c,'天机签');const L=[['「你等的那一天，会来。」',.06],['「回头看看。」',.03],['「莫入北山。」',.05],['「你比你以为的更接近。」',.08],[dlOK()?`「${nmK(G.dl.k)}会陪你到最后。」`:'「有人在等你。」',.05],['「此签无字。」',0]],s=pk(L);G.dx=(G.dx||0)+s[1];return xT(`签上写着：${s[0]}字迹一闪，签便烧成了灰。${s[1]?'':'你愣了很久，不知道这算好还是坏。'}`,'k')},G.st<c],
+  [`三支都买（${lsF(c*3)}）`,()=>{ST(-c*3,'天机签×3');return xT('三支签上写的是同一句话：「贪。」你还没看清，三支签已经一起烧成了灰。','e')},G.st<c*3],['命数这种东西，不看也罢',()=>xT('天机阁的阁主看了你一眼：“难得。”'+xG(.5),'p')]]}});
+
+// 13. 有人替你付过了
+story({id:'x_au3_paid',cd:40,w:.3,need:()=>auN()>=1&&kFr().some(k=>lv(k)>=50),i:()=>({k:pk(kFr().filter(k=>lv(k)>=50))}),
+ t:d=>`你在万宝楼的柜台前看中一件东西，正要掏灵石，账房先生翻了翻账簿：“道友，这件早有人替您付过了。”账簿上，留着一个熟悉的名字——${nmK(d.k)}。`,
+ o:d=>[['收下，去找'+TA(d.k),()=>{const g=gainT(lk(1));like(d.k,5);return xT(`你得到了${g}。你找到${nmK(d.k)}的时候，${TA(d.k)}正在坊市的茶铺里喝茶，看见你来，假装没看见。你在${TA(d.k)}对面坐下，什么都没说，替${TA(d.k)}续了一杯茶。`,'k')}],
+  ['收下，什么也不说',()=>{const g=gainT(lk(1));like(d.k,2);return xT(`你把${g}收好了。账房先生说，那个人每回来，都会问一句你最近有没有来过。`,'p')}],
+  ['不收，把灵石如数还给'+TA(d.k),()=>{like(d.k,-2);return xT(`${nmK(d.k)}收到灵石，愣了一下，把灵石袋子放在桌上，很久都没有动。`,'p')}]]});
+
+const AU3W=.7;EV.forEach(e=>{if(e&&!Array.isArray(e)&&/^x_au3_/.test(e.n)){const w0=e.w;e.w=()=>w0()*AU3W}});
+
 // ======================================================================
 // ===================== v2.3 情缘·道侣 大扩写（上）=====================
 // ======================================================================
@@ -3646,7 +4154,7 @@ arc('x_lv_bw','白绾绾',{chs:[
  {t:'月圆夜，你打坐时放在石桌上的烤鸡腿不翼而飞。循着地上梅花似的小脚印，你在后山的山洞里看见一只雪白的九尾狐，正抱着鸡腿啃得满嘴是油。它一抬头，“噗”地化作一个白衣少女，嘴角还挂着一点油星：“我、我叫白绾绾……你长得，好像一个人。”',
   o:k=>[['把剩下的那只也给她',()=>{yMeet(k,10);like(k,6);yNx('x_lv_bw');return xT('她吃完，舔了舔手指，眯着眼笑：“一千年了，你还是这么好骗。”你没听懂。她却笑得更开心了。','g')}],
    ['“你说我像谁？”',()=>{yMeet(k,6);like(k,3);yNx('x_lv_bw');return xT('她托着腮看了你很久：“一个说好了要回来、却再也没回来的人。”月光照在她脸上，你忽然觉得这张脸有点眼熟。','p')}],
-   ['妖孽，看剑！（切磋）',()=>{yMeet(k,0);yNx('x_lv_bw');xSpar('白绾绾',[1,7],.85,()=>{like(k,4);S('她被你按在地上，一点也不怕：“你从前也是这样，下手从来舍不得重。”','p')},()=>{like(k,6);S('九条尾巴把你裹成了一个粽子。她蹲在你面前，戳了戳你的脸：“笨。”','p')});return null}]]},
+   ['妖孽，看剑！',()=>{yMeet(k,0);yNx('x_lv_bw');xSpar('白绾绾',[1,7],.85,()=>{like(k,4);S('她被你按在地上，一点也不怕：“你从前也是这样，下手从来舍不得重。”','p')},()=>{like(k,6);S('九条尾巴把你裹成了一个粽子。她蹲在你面前，戳了戳你的脸：“笨。”','p')});return null}]]},
  {t:k=>`${nm(k)}又来了，抱着一坛青丘的桃花酿蹲在你洞府门口。几杯下肚，她讲起千年前的事：一个穷书生从猎户手里救下一只小狐狸，替它包扎伤口，还在它颈后点了一颗朱砂痣，说“以后我凭这个认你”。说完，她撩起长发——颈后果然有一颗小小的红痣。`,
   o:k=>[['陪她喝完这坛酒',()=>{like(k,8);yNx('x_lv_bw');return xT('醉意朦胧里，她靠在你肩上，发间是桃花的香气……之后的事，你记得不太清了。醒来时，枕边只剩几片桃花瓣，和一根雪白的狐毛。','g')}],
    ['“我不是他。”',()=>{like(k,2);yNx('x_lv_bw');return xT('她笑了笑：“我知道。可你们看月亮的样子，一模一样。”','p')}],
@@ -3657,7 +4165,7 @@ arc('x_lv_bw','白绾绾',{chs:[
    ['给她一颗破境丹',()=>{tk('P3');like(k,9);yNx('x_lv_bw');return xT('她吞下丹药，咬着牙硬扛了第九道雷，九条尾巴焦了一半，却笑着冲你比了个「好」。','g')},!hv('P3')],
    ['“天劫是你自己的事。”',()=>{like(k,-12);yNx('x_lv_bw');return xT('她没再说话，一个人走进了雷云。等雷声停了，她拖着焦黑的尾巴回来，从你身边走过，没看你一眼。','e')}]]},
  {t:k=>`青丘来人了。一位白发苍苍的狐族长老落在你洞府前，拄着拐杖：“绾绾，人妖殊途，你等了他一千年，还不够吗？跟我回去。”${nm(k)}攥着你的袖子，指节发白，却一句话也不说，只是看着你。`,
-  o:k=>[['“她想留，就留。”（与长老切磋）',()=>{yNx('x_lv_bw');xSpar('青丘长老',[10,1,7],.95,()=>{like(k,12);S('长老收起拐杖，看了你很久：“千年前那个书生，也是这么挡在她前面的。”他转身化作一道白光，走了。','k')},()=>{like(k,8);S('你输了，却没有让开。长老叹了口气：“罢了，罢了。”','p')});return null}],
+  o:k=>[['“她想留，就留。”',()=>{yNx('x_lv_bw');xSpar('青丘长老',[10,1,7],.95,()=>{like(k,12);S('长老收起拐杖，看了你很久：“千年前那个书生，也是这么挡在她前面的。”他转身化作一道白光，走了。','k')},()=>{like(k,8);S('你输了，却没有让开。长老叹了口气：“罢了，罢了。”','p')});return null}],
    ['跪下，请长老成全',()=>{like(k,10);gdA(1);yNx('x_lv_bw');return xT('长老沉默良久，拄着拐杖转身：“千年前，也有人这么跪过。”她扶你起来时，手在发抖。','g')}],
    ['劝她回青丘',()=>yBye(k,'x_lv_bw',`${nm(k)}松开了你的袖子，笑了一下，跟着长老走了。走出很远，你听见一声狐鸣，像是在哭。从此，你再也没见过白绾绾。`)]]},
  {t:k=>`又是一个月圆夜。${nm(k)}把一枚用狐尾毛编成的同心结放在你掌心：“千年前，我没等到你。这一次……你还走吗？”${sxG('x_lv_bw').mark?'你后颈那颗痣，忽然烫得厉害。':''}`,
@@ -3717,7 +4225,7 @@ arc('x_lv_yl','夜璃',{min:1,chs:[
 ARCS.push('x_lv_xm');
 arc('x_lv_xm','玄冥',{min:2,chs:[
  {t:'一个黑金长袍、背生骨翼的年轻男子拦住你：“你就是人族这一代最强的那个？——看着也不怎么样。打一场！”',
-  o:k=>[['奉陪（切磋）',()=>{yMeet(k,6);yNx('x_lv_xm');xSpar('玄冥',[4,8,2],.95,()=>{like(k,8);S('他捂着脸坐在地上，愣了半天，然后笑了：“有意思。我叫玄冥，明天我还来。”','g')},()=>{like(k,5);S('他赢了，却皱着眉看你：“你刚才那一剑，为什么收了三分力？”','p')});return null}],
+  o:k=>[['奉陪',()=>{yMeet(k,6);yNx('x_lv_xm');xSpar('玄冥',[4,8,2],.95,()=>{like(k,8);S('他捂着脸坐在地上，愣了半天，然后笑了：“有意思。我叫玄冥，明天我还来。”','g')},()=>{like(k,5);S('他赢了，却皱着眉看你：“你刚才那一剑，为什么收了三分力？”','p')});return null}],
    ['“不打，我还有事。”',()=>{yMeet(k,3);yNx('x_lv_xm');return xT('他跟了你三十里地，一路上碎碎念“你是不是怕了”。','p')}]]},
  {t:k=>`${nm(k)}每隔几天就来「路过」一次。打完架，他就赖着不走，蹲在你洞府门口嫌弃你的茶：“人族的茶，淡得跟水一样。”可每次，他都会喝完。`,
   o:k=>[['给他泡一壶最浓的',()=>{like(k,8);yNx('x_lv_xm');return xT('他被苦得龇牙咧嘴，却硬撑着喝完了，还说：“……也就那样。”第二天，他带来了一包魔界的茶叶。','g')}],
@@ -3829,7 +4337,7 @@ story({id:'x_lv_taohua',cd:30,w:.3,
  sub:{a:{t:()=>`绣楼上探出三张脸：一个娇憨的绣娘、一个英气的女镖头、一个戴着面纱的富家${G.sex?'公子':'小姐'}——三人同时开口：“那是我的帕子！”`,
   o:()=>[['还给绣娘',()=>{G.hp=mh();return xT('绣娘红着脸请你吃了一碗酒酿圆子，甜到心里。（气血全满）','g')}],['还给女镖头',()=>xT('女镖头一把揽住你的肩：“爽快！走，喝酒！”喝到半夜，她把一枚走镖时得来的宝物塞给你：'+gainT(lk(0))+'。','g')],
    ['还给面纱下的那位',()=>{if(pt(35)){ST(xS(12),'富家千金的谢礼');return xT('面纱掀开，是个温婉的美人。她家的管家第二天送来一箱谢礼。','g')}ST(-Math.min(G.st,xS(5)),'被骗走的灵石');return xT('面纱掀开——是个胡子拉碴的大汉，冲你抛了个媚眼。你转身就跑，跑回家才发现，钱袋没了。','e')}],
-   ['三方帕子一起收下（艳福不浅）',()=>{hurt(.08,'三人为了你在绣楼上大打出手，你上去拉架，被一绣绷砸中了额头，');return G.over?null:xT('最后三个人和好了，结伴把你骂了一顿。','p')}]]}}});
+   ['三方帕子一起收下',()=>{hurt(.08,'三人为了你在绣楼上大打出手，你上去拉架，被一绣绷砸中了额头，');return G.over?null:xT('最后三个人和好了，结伴把你骂了一顿。','p')}]]}}});
 
 // 10. 仙人跳（多段，欺骗）
 story({id:'x_lv_xrt',cd:20,w:.3,
@@ -4000,7 +4508,7 @@ story({id:'x_lv_dlbai',once:1,w:.4,need:()=>dlOK()&&G.age-(G.dl.y||G.age)>=100,
 // 31. 道侣的师门要人
 story({id:'x_lv_dlshimen',cd:50,min:2,w:.25,need:()=>dlOK(),
  t:()=>`${nm(G.dl.k)}的师门来人了，为首的长老脸色铁青：“我宗弟子，岂能随一个散修厮混？${nm(G.dl.k)}，随我回山，闭关百年，斩断尘缘！”`,
- o:()=>[['“要带走'+TAx()+'，先问过我。”（切磋）',()=>{xSpar('师门长老',[0,2,5],1,()=>{like(G.dl.k,10);S('长老收剑，长叹一声：“罢了，女大不中留。”他临走时，悄悄对你说：“好好待她……他。”','k')},()=>{like(G.dl.k,6);S('你输了。'+nm(G.dl.k)+'跪在长老面前，磕了三个头：“师尊，弟子心意已决。”长老拂袖而去，没有再提这件事。','p')});return null}],
+ o:()=>[['“要带走'+TAx()+'，先问过我。”',()=>{xSpar('师门长老',[0,2,5],1,()=>{like(G.dl.k,10);S('长老收剑，长叹一声：“罢了，女大不中留。”他临走时，悄悄对你说：“好好待她……他。”','k')},()=>{like(G.dl.k,6);S('你输了。'+nm(G.dl.k)+'跪在长老面前，磕了三个头：“师尊，弟子心意已决。”长老拂袖而去，没有再提这件事。','p')});return null}],
   ['登门拜访，以礼相求',()=>{const c=xS(20);ST(-Math.min(G.st,c),'拜见道侣师门');like(G.dl.k,8);gdA(1);return xT('你在师门山下跪了三天。第四天，长老开了山门：“进来喝杯茶吧。”','g')}]]});
 
 // 32. 月老庙求签
@@ -4058,7 +4566,7 @@ story({id:'x_lv_mengzhong',cd:30,w:.3,need:()=>DLC.some((c,i)=>c[6]&&c[1]!=G.sex
 // 40. 情敌上门（阴差阳错 · 道侣）
 story({id:'x_lv_qingdi',cd:30,w:.3,need:()=>dlOK(),
  t:()=>`一个俊美得过分的${G.sex?'女子':'男子'}找上门来，冲你下战书：“${nm(G.dl.k)}本该是我的人！今日你我比一场，输的人退出！”${nm(G.dl.k)}在一旁，一脸茫然：“……你谁啊？”`,
- o:()=>[['接下战书（切磋）',()=>{xSpar('情敌',[0,2],.95,()=>{like(G.dl.k,6);S('对方灰溜溜地走了。'+nm(G.dl.k)+'抱着胳膊斜睨你：“打得挺卖力嘛。”','g')},()=>{like(G.dl.k,4);S('你输了。'+nm(G.dl.k)+'走过去，一巴掌把那人扇飞了：“谁说输的人退出？我说了算。”','k')});return null}],
+ o:()=>[['接下战书',()=>{xSpar('情敌',[0,2],.95,()=>{like(G.dl.k,6);S('对方灰溜溜地走了。'+nm(G.dl.k)+'抱着胳膊斜睨你：“打得挺卖力嘛。”','g')},()=>{like(G.dl.k,4);S('你输了。'+nm(G.dl.k)+'走过去，一巴掌把那人扇飞了：“谁说输的人退出？我说了算。”','k')});return null}],
   [`让${nm(G.dl.k)}自己选`,()=>{like(G.dl.k,8);return xT(`${nm(G.dl.k)}想都没想，挽住了你的胳膊。对方脸色煞白地走了。${TA(G.dl.k)}在你耳边小声说：“我是不是很给你面子？”`,'g')}]]});
 
 // 41. 暗恋你的小师妹/师弟（暗恋）
@@ -4112,13 +4620,13 @@ story({id:'x_qy_wenrou',cd:50,min:2,w:.3,i:()=>({r:0,n:0}),
  o:()=>[['入宫赴宴',()=>'x_qy_wenrou.a'],['那些花瓣……转身离开',()=>xT('你走出桃林回头时，琼楼玉宇已经不见了，只有一座爬满藤蔓的古墓。'+xG(.3),'p')]],
  sub:{
   a:{t:()=>`第一重：宴席上美酒如泉，${G.sex?'俊美的乐师':'绝色的舞姬'}们围在你身边，一个依偎进你怀里，指尖沿着你的衣襟往下滑：“仙长修行这么苦，留下来吧，这里什么都有。”酒杯里，你的倒影在冲你笑——那笑容不像你。`,
-   o:d=>[['推开怀中人，起身',()=>{d.r++;return'x_qy_wenrou.b'}],['一饮而尽，搂住那人（沉沦一重）',()=>{d.n++;G.hp=mh();return'x_qy_wenrou.b'}],G.s>=3&&['以神识看穿酒杯里的倒影',()=>{d.r+=2;return xT('倒影的脸碎了——是一具骷髅。整座宫殿轰然坍塌，你站在古墓里，手里攥着墓主的陪葬：'+gainT(lk(1))+'。','k')}]]},
+   o:d=>[['推开怀中人，起身',()=>{d.r++;return'x_qy_wenrou.b'}],['一饮而尽，搂住那人',()=>{d.n++;G.hp=mh();return'x_qy_wenrou.b'}],G.s>=3&&['以神识看穿酒杯里的倒影',()=>{d.r+=2;return xT('倒影的脸碎了——是一具骷髅。整座宫殿轰然坍塌，你站在古墓里，手里攥着墓主的陪葬：'+gainT(lk(1))+'。','k')}]]},
   b:{t:'第二重：宫主亲自出来了，一袭红衣，美得让人忘了呼吸。她牵着你走上高台，台下跪满了万千修士：“留下来，你就是这里的主人。权势、美人、长生——都是你的。”',
-   o:d=>[['“我不要。”',()=>{d.r++;return'x_qy_wenrou.c'}],['坐上那张椅子（沉沦二重）',()=>{d.n++;return'x_qy_wenrou.c'}]]},
-  c:{t:d=>d.n>=2?'第三重：你已经忘了自己是谁，忘了来这里做什么。宫主吻着你的额头，轻声说：“只要再喝最后一杯，你就永远不会再痛苦了。”你心底深处，有一个很小很小的声音在喊你的名字。（警告：喝下这杯，你将永远留在这里，此世终结。）':'第三重：宫主看着你，忽然笑了，笑着笑着，红衣褪成了白骨：“三千年了，终于有人走到这里。”她伸出枯骨的手，指了指身后的一扇门。',
+   o:d=>[['“我不要。”',()=>{d.r++;return'x_qy_wenrou.c'}],['坐上那张椅子',()=>{d.n++;return'x_qy_wenrou.c'}]]},
+  c:{t:d=>d.n>=2?'第三重：你已经忘了自己是谁，忘了来这里做什么。宫主吻着你的额头，轻声说：“只要再喝最后一杯，你就永远不会再痛苦了。”你心底深处，有一个很小很小的声音在喊你的名字。':'第三重：宫主看着你，忽然笑了，笑着笑着，红衣褪成了白骨：“三千年了，终于有人走到这里。”她伸出枯骨的手，指了指身后的一扇门。',
    o:d=>d.n>=2?[['听那个声音，咬破舌尖',()=>{G.x=Math.round(G.x*.8);hurt(.15,'你挣脱幻境的那一刻，神魂像被撕成了两半，');return G.over?null:xT('你醒来时躺在桃林里，浑身冷汗。你在温柔乡里耗去了两成修为。','e')}],['喝下最后一杯，留下来',()=>'x_qy_wenrou.die']]
     :[['推开那扇门',()=>{G.dx=(G.dx||0)+.12;bio('闯过温柔乡三重诱惑');return xT('门后是宫主生前的洞府。她留下了一枚玉简和一句话：「能拒绝我的人，配得上这个。」'+gainT(pool(['S','T','M'],g=>g>=3))+'。（下一次突破成功率+12%）','k')}]]},
-  die:{t:'你接过酒杯。酒是甜的，甜得像所有你得不到的东西。（这是最后的机会——喝下去，就再也醒不过来了。）',
+  die:{t:'你接过酒杯。酒是甜的，甜得像所有你得不到的东西。宫主的笑容，在烛光里一点一点地凝固。',
    o:()=>[['喝',()=>qDie(`${G.n}沉醉于温柔乡中，再也没有醒来。很多年后，有人在桃林古墓里发现一具含笑的白骨，`)],['……不，放下酒杯',()=>{G.x=Math.round(G.x*.7);return xT('酒杯摔碎了。你在桃林里醒来，丢了三成修为，却捡回了一条命。','e')}]]}}});
 
 // 2. 欲望之塔（七欲 · 拿得越多，代价越大）
@@ -4143,7 +4651,7 @@ story({id:'x_qy_shenlou',cd:40,w:.25,
 story({id:'x_qy_zoumadeng',cd:60,min:2,w:.22,
  t:()=>`你在一座古庙里点燃了一盏走马灯。灯影转动，墙上浮现出你这一生的画面——离家那天${G.fam?'娘塞给你的烙饼':'村口的老槐树'}，第一次突破，第一次受伤……灯影越转越快，你听见有人在灯影里喊你：“回来吧，回到那一天。”`,
  o:()=>[['伸手去碰灯影里的那一天',()=>'x_qy_zoumadeng.in'],['吹灭灯',()=>{G.dx=(G.dx||0)+.05;return xT('灯灭了。庙里很黑，你却觉得心里亮了一点。（下一次突破成功率+5%）','p')}]],
- sub:{in:{t:()=>`你回到了离家那天。${G.fam?'娘就站在村口，比记忆里年轻得多，':'村口站着一个你记不清脸的人，'}朝你招手：“别走了，留下来吧。这一次，你不用去修仙，不用受苦，我们一家人好好过日子。”（警告：留下来，你将永远困在这一天里。）`,
+ sub:{in:{t:()=>`你回到了离家那天。${G.fam?'娘就站在村口，比记忆里年轻得多，':'村口站着一个你记不清脸的人，'}朝你招手：“别走了，留下来吧。这一次，你不用去修仙，不用受苦，我们一家人好好过日子。”`,
   o:()=>[['“我还要往前走。”',()=>{gdA(2);G.dx=(G.dx||0)+.1;bio('在走马灯里，与过去告别');return xT('你转过身。身后的声音没有再喊你，只是说：“那你要好好的。”你醒来时，满脸是泪。（下一次突破成功率+10%）','k')}],['留下来',()=>qDie(`${G.n}走进了走马灯里的那一天，再也没有出来。古庙里那盏灯，从此长明不灭，`)]]}}});
 
 // 5. 魅惑幻阵（魅惑）
@@ -4159,14 +4667,14 @@ story({id:'x_qy_wanmei',cd:60,min:3,w:.22,
  o:()=>[['“这是假的。”',()=>'x_qy_wanmei.b'],['管它真假，好好享受',()=>'x_qy_wanmei.c']],
  sub:{b:{t:'你说出这句话的那一刻，仙宫开始崩塌。殿上的人一个接一个地抬起头，脸变成了你自己的脸，齐声问：“回去有什么好？那里只有修行、受伤、离别。”',
    o:()=>[['“那是我的路。”',()=>{G.dx=(G.dx||0)+.12;bio('破除心魔幻境「完美人生」');return xT('仙宫碎成了光。你在洞府里睁开眼，窗外，太阳正好升起来。（下一次突破成功率+12%）'+xG(1),'k')}]]},
-  c:{t:'你在幻境里过了很久很久，久到快要忘了外面的世界。有一天，一个小童端茶进来，小声说：“仙尊，您的身体在外面……快撑不住了。”（警告：继续留下，你的肉身将在洞府中坐化。）',
+  c:{t:'你在幻境里过了很久很久，久到快要忘了外面的世界。有一天，一个小童端茶进来，小声说：“仙尊，您的身体在外面……快撑不住了。”',
    o:()=>[['醒过来',()=>{adv(3);if(G.over)return null;G.x=Math.round(G.x*.75);return xT('你在洞府里醒来，已经过去了三年，修为散了四分之一。','e')}],['不醒',()=>qDie(`${G.n}在洞府中闭关，再也没有醒来。弟子们发现时，你的脸上带着满足的笑，`)]]}}});
 
 // 7. 桃花源（时间静止 · 被困终身）
 story({id:'x_qy_taoyuan',cd:60,w:.2,
  t:'你划船顺着溪水漂进一个山洞，洞的那头是一片桃花源：良田美池，鸡犬相闻，村里的人穿着几百年前的衣服，热情地请你喝酒。一个老人说：“这里没有春秋，没有生老病死。外面的人进来，就不想出去了。”',
  o:()=>[['住几天就走',()=>{adv(1);if(G.over)return null;G.hp=mh();G.mp=mm();return xT('你住了「几天」，出来时外面已过了一年。你回头去找那个洞口，却再也找不到了。（气血、灵力全满）'+xG(1),'g')}],['留下来，不走了',()=>'x_qy_taoyuan.stay'],['问老人：为什么要留我？',()=>xT('老人笑了笑，没回答。你出村时，他在你背后说：“你是第一个问这个问题的人。”他送了你一包桃花种子。'+gm('W8'),'p')]],
- sub:{stay:{t:'老人点点头，带你去看你的屋子，屋前种着一棵你最喜欢的树。（警告：选择留下，你将在桃花源中度过余生，此世的修行就此终结。）',
+ sub:{stay:{t:'老人点点头，带你去看你的屋子，屋前种着一棵你最喜欢的树。',
   o:()=>[['留下',()=>{end(0,`${G.n}留在了桃花源里，种田、饮酒、看花，再也没有回到人间。外面的人都以为你死了。也许，你只是终于不想再修行了。享年……不知多少岁。`);return null}],['还是走吧',()=>xT('老人叹了口气，送你到洞口：“走吧，外面的人还在等你。”','p')]]}}});
 
 // 8. 欲念池（情欲 · 欲望 · 奖励）
@@ -4199,8 +4707,8 @@ story({id:'x_qy_wenxin',cd:60,min:2,w:.25,i:()=>({s:0}),
 story({id:'x_qy_jianzhong',cd:60,min:3,w:.22,i:()=>({p:0}),
  t:'剑冢深处，三柄古剑插在三块巨石上，剑上各有一缕残存的剑意。最深处的石壁上刻着：「过三剑者，承吾剑道。」',
  o:()=>[['试第一剑「快」',()=>'x_qy_jianzhong.a'],['不试',()=>null]],
- sub:{a:{t:'第一剑的剑意化作一道残影，快得你看不清。',o:d=>[['以快制快（切磋）',()=>{xSpar('剑意·快',[0,7],.85,()=>{d.p++;goN('x_qy_jianzhong.b',d)},()=>S('残影收剑，石壁上的字暗了下去。','p'));return null}]]},
-  b:{t:'第二剑的剑意化作一座山，重得你喘不过气。',o:d=>[['以力破之（切磋）',()=>{xSpar('剑意·重',[5,2],.9,()=>{d.p++;goN('x_qy_jianzhong.c',d)},()=>S('山压了下来，你被弹出了剑冢。','p'));return null}]]},
+ sub:{a:{t:'第一剑的剑意化作一道残影，快得你看不清。',o:d=>[['以快制快',()=>{xSpar('剑意·快',[0,7],.85,()=>{d.p++;goN('x_qy_jianzhong.b',d)},()=>S('残影收剑，石壁上的字暗了下去。','p'));return null}]]},
+  b:{t:'第二剑的剑意化作一座山，重得你喘不过气。',o:d=>[['以力破之',()=>{xSpar('剑意·重',[5,2],.9,()=>{d.p++;goN('x_qy_jianzhong.c',d)},()=>S('山压了下来，你被弹出了剑冢。','p'));return null}]]},
   c:{t:'第三剑没有剑意。剑柄上刻着一行字：「最后一剑，在你心里。」',
    o:d=>[['拔出这柄剑',()=>{hurt(.1,'剑一出鞘，你的手就被割开了，');if(G.over)return null;return xT('剑在你手里嗡嗡作响，像是很不满意。'+gainT(pool(['A'],g=>g>=2&&g<=3))+'。','g')}],['不拔，向三柄剑行礼',()=>{G.dx=(G.dx||0)+.12;bio('剑冢三试，得剑仙传承');return xT('三柄剑同时出鞘，在你头顶转了三圈，化作三道剑意没入你的眉心。你忽然明白了——剑道，从来不在剑上。'+gainT(pool(['S'],g=>g>=3))+'。（下一次突破成功率+12%）','k')}]]}}});
 
@@ -4234,7 +4742,7 @@ story({id:'x_qy_qiju',cd:60,min:2,w:.22,
  o:()=>[['坐下来，下棋',()=>'x_qy_qiju.b'],['看看那些石人',()=>xT('你凑近一看——每一尊石人的脸上，都带着思考的表情。有一尊的手里，还攥着一枚没落下的棋子。你后背发凉，下了山。','p')]],
  sub:{b:{t:'棋下到中盘，你发现自己的手指开始变得僵硬、冰冷——你在一点一点变成石头。石人缓缓开口：“输了，就留下吧。”',
   o:()=>[['弃子认输，起身离开',()=>{hurt(.12,'你硬生生把已经石化的指节掰断，',);return G.over?null:xT('你逃下了山。断掉的手指，过了一年才长好。','e')}],['拼了，下完这一局',()=>{if(pt(30+G.s*3)){G.dx=(G.dx||0)+.12;bio('与石人对弈，赢了');return xT('最后一子落下，石人笑了，碎成了一地石屑。那些陪他下棋的石人也一个个裂开，走出来一群揉着眼睛的修士。他们说，这是三千年来第一次有人赢他。'+gainT(pool(['S','T','M'],g=>g>=3))+'。（下一次突破成功率+12%）','k')}return'x_qy_qiju.lose'}]]},
-  lose:{t:'你输了。石化已经蔓延到了胸口。石人说：“现在走，还来得及。再坐一会儿，你就走不了了。”（警告：留下，此世终结。）',
+  lose:{t:'你输了。石化已经蔓延到了胸口。石人说：“现在走，还来得及。再坐一会儿，你就走不了了。”',
    o:()=>[['走',()=>{G.x=Math.round(G.x*.7);hurt(.15,'你拖着半边石化的身子滚下了山，');return G.over?null:xT('你在山脚躺了半年，修为散了三成。','e')}],['“再来一局。”',()=>qDie(`${G.n}在山顶的石桌边坐了下来，再也没有起身。后来上山的人，看见石桌旁又多了一尊正在思考的石人，`)]]}}});
 
 // ---------- 陷阱 · 欺骗 ----------
@@ -4281,7 +4789,7 @@ story({id:'x_qy_dumin',cd:60,min:2,w:.22,
 story({id:'x_qy_yuguan',cd:80,min:3,w:.18,
  t:'古墓深处有一口晶莹剔透的玉棺。棺盖上写着：「入此棺者，长生不死。」棺里铺着软缎，温暖得像一个怀抱。你有些累了。',
  o:()=>[['躺进去试试',()=>'x_qy_yuguan.in'],['推开棺盖看看底下',()=>xT('棺底刻着一行小字：「长生不死，亦长眠不醒。」你倒吸一口凉气，从棺边拿走了陪葬的'+gainT(lk(1))+'。','k')],['离开',()=>null]],
- sub:{in:{t:'你一躺下，棺盖就开始缓缓合拢。困意像潮水一样涌来，你从来没有这样舒服过。（警告：棺盖合上，你将永远长眠于此。）',
+ sub:{in:{t:'你一躺下，棺盖就开始缓缓合拢。困意像潮水一样涌来，你从来没有这样舒服过。',
   o:()=>[['挣扎着推开棺盖',()=>{hurt(.12,'你拼尽全力推开了棺盖，',);return G.over?null:xT('你滚出玉棺，大口喘着气。棺盖在你身后轰然合上。','e')}],['闭上眼睛',()=>qDie(`${G.n}躺进了长生玉棺，从此长眠不醒。有人说，你至今还活着，只是再也不会醒来了，`)]]}}});
 
 // 25. 时间囚笼（被困 · 可逃）
@@ -4291,14 +4799,14 @@ story({id:'x_qy_qiulong',cd:60,min:2,w:.2,i:()=>({n:0}),
  sub:{b:{t:d=>`你已经在这一刻里轮回了${d.n+1}次。你发现，墙角的香炉里那缕烟，每一次都比上一次短一点。`,
   o:d=>[['熄灭香炉',()=>{G.dx=(G.dx||0)+.1;adv(1);if(G.over)return null;return xT('香灭的瞬间，时间流动起来。你走出古殿，外面过去了一年——可你在里面，好像过了一辈子。你对时间的感悟，深了一层。（下一次突破成功率+10%）'+xG(2),'k')}],
    ['再试一次推门',()=>{d.n++;if(d.n>=3)return'x_qy_qiulong.trap';return'x_qy_qiulong.b'}]]},
-  trap:{t:'你已经轮回了太多次，开始记不清自己是谁、为什么要推门了。香炉里的那缕烟，只剩最后一点点。（警告：再推一次门，你将永远困在这一刻里。）',
+  trap:{t:'你已经轮回了太多次，开始记不清自己是谁、为什么要推门了。香炉里的那缕烟，只剩最后一点点。',
    o:()=>[['熄灭香炉',()=>{adv(3);if(G.over)return null;G.x=Math.round(G.x*.8);return xT('你终于出来了。外面过去了三年，你的修为也在轮回里磨掉了两成。','e')}],['推门',()=>qDie(`${G.n}永远困在了古殿的那一刻里，一遍又一遍地推开同一扇门，`)]]}}});
 
 // 26. 化石之约（痴心 · 被困）
 story({id:'x_qy_huashi',cd:80,min:2,w:.15,
  t:'山巅有一块人形的石头，石头上刻着：「吾在此等一人，等到化石。若汝愿代吾等，吾便可去寻她。」石头里传来一个苍老的声音：“只要一百年。一百年后，你就能出来。”',
  o:()=>[['“好，我替你等。”',()=>'x_qy_huashi.b'],['“我也有要等的人。”',()=>{G.dx=(G.dx||0)+.05;return xT('石头沉默了很久：“那你去吧。别让那个人，像我一样等。”（下一次突破成功率+5%）','p')}]],
- sub:{b:{t:()=>`你的双脚开始变成石头。石头里的老人走了出来，向你深深一拜。（警告：一百年后你的寿元${LF()-G.age>110?'还够':'已尽'}——${LF()-G.age>110?'你会出来，但会失去一百年':'你会永远化作这块石头'}。）`,
+ sub:{b:{t:()=>`你的双脚开始变成石头。石头里的老人走了出来，向你深深一拜：“一百年。只要一百年。”`,
   o:()=>[['替他等',()=>{if(LF()-G.age>110){adv(100);if(G.over)return null;G.dx=(G.dx||0)+.2;bio('替一位痴心人化石等候百年');return xT('一百年后，你从石头里走出来。山下多了一座双人坟，墓碑上刻着两个名字，旁边还有一行小字：「谢谢那个替我等的人。」你在石头里悟了一百年，心境前所未有地澄明。（下一次突破成功率+20%）','k')}return qDie(`${G.n}化作了山巅的一块石头，替一个素不相识的人等了一辈子。后来有一对老夫妻每年都上山，在石头前放一束花，`)}],['反悔，退出来',()=>xT('石化停住了。老人回过头，叹了口气，又走回了石头里。','p')]]}}});
 
 // ---------- 传承 ----------
@@ -4343,7 +4851,7 @@ story({id:'x_qy_jianxian',once:1,min:6,w:.2,
  t:'一柄断剑插在万丈悬崖上，剑身上缠着一缕残魂。残魂睁开眼看你：“我等了八百年，就为了找一个能接住我最后一剑的人。你接不接？”',
  o:()=>[['接！',()=>'x_qy_jianxian.b'],['“我接不住。”',()=>xT('残魂笑了：“老实。去吧，等你接得住了再来。”','p')]],
  sub:{b:{t:'残魂化作一道剑光，从九天之上斩落。整片天空都被这一剑劈成了两半。',
-  o:()=>[['以剑接剑（切磋）',()=>{xSpar('剑仙残魂',[2,0,7],1.05,()=>{bio('接下剑仙残魂的最后一剑');bang('剑仙传承','一剑开天','gold');G.dx=(G.dx||0)+.15;S('你接住了。残魂大笑三声，化作漫天光点，涌进你的身体：“好！我这一剑，有人传下去了！”'+gainT(pool(['S'],g=>g>=4))+'。（下一次突破成功率+15%）','k')},()=>S('剑光停在你眉心三寸。残魂叹了口气：“还差一点。”他收了剑，消失在崖下。'+xG(1),'p'));return null}]]}}});
+  o:()=>[['以剑接剑',()=>{xSpar('剑仙残魂',[2,0,7],1.05,()=>{bio('接下剑仙残魂的最后一剑');bang('剑仙传承','一剑开天','gold');G.dx=(G.dx||0)+.15;S('你接住了。残魂大笑三声，化作漫天光点，涌进你的身体：“好！我这一剑，有人传下去了！”'+gainT(pool(['S'],g=>g>=4))+'。（下一次突破成功率+15%）','k')},()=>S('剑光停在你眉心三寸。残魂叹了口气：“还差一点。”他收了剑，消失在崖下。'+xG(1),'p'));return null}]]}}});
 
 // ---------- 奇遇 ----------
 // 34. 仙人洞府机关（多段）
@@ -4423,7 +4931,9 @@ story({id:'x_qy_shanshen',cd:50,w:.22,
  t:'山神庙里的泥塑山神开口了：“这座山上有一株千年灵芝，一只守护它的白鹿，还有一个快病死的樵夫。灵芝只有一株，你打算怎么办？”',
  o:()=>[['把灵芝给樵夫',()=>{gdA(4);G.dx=(G.dx||0)+.06;return xT('樵夫活了下来。白鹿看着你，低下头蹭了蹭你的手。山神笑了：“善。”（下一次突破成功率+6%）','k')}],['自己留着',()=>{add('W8');gdA(-3);return xT('你采下了灵芝。白鹿哀鸣一声，跑进了深山。那天晚上，樵夫的家里传来了哭声。','e')}],['问山神，有没有第三条路',()=>{gdA(2);return xT('山神沉默了很久：“你是第一个这么问的。”它告诉你，山后还有一株——只是很难采。你采到了，救了樵夫，也留下了白鹿的灵芝。'+gm('W8'),'k')}]]});
 // v2.3 新增剧情整体出现频率系数（觉得太多 / 太少，改这个数即可）
-const Y23W=.6;EV.forEach(e=>{if(e&&!Array.isArray(e)&&/^x_(lv|qy)_/.test(e.n)){const w0=e.w;e.w=()=>w0()*Y23W}});
+const Y23W=.6;EV.forEach(e=>{if(e&&!Array.isArray(e)&&/^x_qy_/.test(e.n)){const w0=e.w;e.w=()=>w0()*Y23W}});
+// v2.3.1 情缘·道侣整包出现频率系数（觉得情缘事件太多 / 太少，改这个数即可）
+const LOVEW=1.7;PACKS.love.wm=LOVEW;
 
 
 const evC=e=>typeof e[1]=='function'?e[1]():e[1],evW=e=>pkOff(e)?0:pkW(e)*(!Array.isArray(e)?(OFF.has(e.n)||G.age-(G.evc[e.n]??-99)<(e.cd||0)?0:e.w()):e[3]?e[3]():1);
@@ -4521,7 +5031,7 @@ const NK=Object.keys(G.iv).filter(kk=>kk[0]=='F'&&+kk.slice(1)>=2&&CRL[+kk.slice
 else if(k=='help'){tt='玩法说明';h=`<div class="hp"><h3>🎯 目标</h3><p>从炼气期一路修到化神后期，渡劫飞升。寿元有限，天赋、选择与机缘决定你能走多远——老死在半路也是常事。</p>
 <h3>⏳ 时间怎么流逝</h3><p>· <b>打坐修炼</b>：过一年，修为稳定增长，回复气血灵力。<br>· <b>外出历练</b>：每次三个月（4次为一年），触发剧情、战斗与奇遇，修为少量增长。<br>· <b>尝试突破</b>：修为圆满后才能突破，耗时一年；失败会损失修为并受伤。<br>· <b>炼丹炼器</b>：每开一炉三个月起，修为只有少许增长。</p>
 <h3>📜 剧情与抉择</h3><p>紫色框是剧情岔路口，你的选择会立刻改变下一幕，也可能在几十年后以另一个故事回来。你认识的人也在过自己的人生——他们会相识、结拜、相爱、反目，消息见「人物志 · 江湖传闻」。</p>
-<h3>⚔ 战斗</h3><p>回合制，按速度依次出手。默认攻击血量最低的敌人，点击敌人可锁定目标。法术耗灵力，法宝有冷却，秘术多为每场限次——它们和普攻一样各占一次出手；丹药服用不占出手，但同一场里服得越多药力越弱。不同来源的同类效果会叠加。开启「手下留情」后，致命一击会改为封禁敌人，战后决定其生死（学会搜魂术还能读取其功法）；可在 ⚙ 设置中设为默认开启。学会天眼通后，遇敌时能看出对方修为比你高还是低（只能看穿神识比你弱的人）。战斗中可以点「🏃 逃跑」尝试脱身（1/4 几率，失败则浪费本次出手）；血影遁、燃魂疾影则必定脱身。</p>
+<h3>⚔ 战斗</h3><p>回合制，按速度依次出手。默认攻击血量最低的敌人，点击敌人可锁定目标。法术耗灵力，法宝有冷却，秘术多为每场限次——它们和普攻一样各占一次出手；丹药服用不占出手，但同一场里服得越多药力越弱。不同来源的同类效果会叠加。开启「手下留情」后，致命一击会改为封禁敌人，战后决定其生死（学会搜魂术还能读取其功法）；可在 ⚙ 设置中设为默认开启。学会天眼通后，遇敌时能看出对方修为比你高还是低（只能看穿神识比你弱的人）。战斗中可以点「🏃 逃跑」尝试脱身（1/4几率脱身）；血影遁、燃魂疾影则必定脱身。</p>
 <h3>🐾 灵兽与同伴</h3><p>学会驭兽烙印后，可把气血低于10%的妖兽收为灵兽，不限数量。灵兽8级化为人形，会自己修炼、收集宝物。可在灵兽袋中给灵兽起名字。道侣、金兰、徒弟都会与你并肩作战；你可以把主修、法术、秘术玉简与丹药、法宝赠给他们，他们参悟后会在战斗中使用。</p>
 <h3>💞 情缘与道心</h3><p>情缘达到70且相处5次以上，对方会向你表白。道心记录你的善恶：魔性深重会招来心魔劫与正道追杀，侠义之名则会让人记住你。</p>
 <h3>🔥 炼丹炼器</h3><p>可选的技艺之路：入门后一炉炉积累熟练度，品级上限受境界限制。顶级丹药法宝需要上古丹方、天地灵物，成功率极低。也可以请精通此道的道侣好友代炼。</p>
@@ -4542,7 +5052,7 @@ ${EXPMSG?`<p class="pie">${EXPMSG}</p>`:''}
 <div class="ch">${B('导入存档','doImport()')}</div>
 ${IMPMSG?`<p class="pie">${IMPMSG}</p>`:''}`}
 else if(k=='mcH'){tt='手下留情与封禁';h=`<div class="hp"><p><b>没开启</b>：你和同伴的攻击照常致命，敌人气血归零即阵亡。</p><p><b>开启后</b>：只有在「这一击会打死敌人」时才生效——敌人不会死，而是被<b>⛓封禁</b>：经脉被封、四肢被缚，<b>无法行动，也不能被任何人治疗</b>。</p><p>敌人全部倒下或被封禁后，战斗进入<b>战后处置</b>，你逐个决定：斩杀、收缴储物袋后放走、直接放走、驭兽烙印（妖兽）、搜魂（需学会搜魂术，魔道）。</p><p>持续伤害（燃烧、中毒）与斩仙飞刀同样遵守手下留情。切磋比试中不能使用。</p><p>「默认开启」勾选后，以后每场战斗开始时自动开启；也可以在右上角 ⚙ 设置中修改。</p></div>`}
-else if(k=='o'){tt='战斗规则';h=R('① 出手顺序','每回合开始时，按全场单位的<b>当前速度</b>从快到慢排好出手队列（顶部那一行），速度相同者同时出手。疾速、迟缓等变化从<b>下一回合</b>起生效。')+R('② 一次出手','施展一门法术、祭出一件法宝（包括灵兽、同伴佩戴的法宝）、施展一门秘术、布下一座阵法、普攻，各占<b>一次出手</b>；<b>服用丹药不占出手</b>，可在出手前随时服用，但同一场战斗里每多服一颗药力就打一次折扣（100%→75%→56%→42%……最低10%）。敌我双方完全相同。')+R('③ 多次出手','速度达到对方阵营最快者的<b>2倍</b>，本回合可出手2次；达到<b>3倍</b>可出手3次。')+R('④ 锁定目标','我方默认攻击敌方<b>剩余血量比例最低</b>的一员；点击敌人可手动锁定，再点一次取消。敌方同样优先攻击我方血量比例最低的单位。')+R('⑤ 回合结束','所有人出手后，结算燃烧、中毒等持续伤害与状态回合数，每人回复5点灵力（同伴、敌人的灵力上限为100），然后进入下一回合。')+R('⑥ 效果叠加','不同法术、法宝、秘术、丹药带来的同类效果（强化、虚弱、疾速、迟缓、燃烧、中毒、护盾、治疗）<b>叠加生效</b>；同一来源重复施加只刷新回合。')+R('⑦ 手下留情与封禁','没开启时，致命一击照常击杀敌人。开启后，你和同伴（含持续伤害、斩仙飞刀）的<b>致命一击</b>不会杀死敌人，而是将其<b>封禁</b>（无法行动、不能被治疗）；可勾选「默认开启」。来敌全部倒下或被封禁后，战斗结束，你逐个决定封禁者的生死。')+R('⑧ 胜负','击败全部敌人即胜利；你的气血归零即死亡（涅槃、九转还魂丹、金兰舍命可能救你一命）。战斗中可以点「🏃 逃跑」尝试脱身（1/4 几率，失败则浪费本次出手；切磋中不能逃）；血影遁、燃魂疾影则必定脱身。')+(C?R('当前速度',allU().map(u=>`${nmU(u)}：${SPD(u)}（本回合出手${nAct(u)}次）`).join('<br>')):'')}
+else if(k=='o'){tt='战斗规则';h=R('① 出手顺序','每回合开始时，按全场单位的<b>当前速度</b>从快到慢排好出手队列（顶部那一行），速度相同者同时出手。疾速、迟缓等变化从<b>下一回合</b>起生效。')+R('② 一次出手','施展一门法术、祭出一件法宝（包括灵兽、同伴佩戴的法宝）、施展一门秘术、布下一座阵法、普攻，各占<b>一次出手</b>；<b>服用丹药不占出手</b>，可在出手前随时服用，但同一场战斗里每多服一颗药力就打一次折扣（100%→75%→56%→42%……最低10%）。敌我双方完全相同。')+R('③ 多次出手','速度达到对方阵营最快者的<b>2倍</b>，本回合可出手2次；达到<b>3倍</b>可出手3次。')+R('④ 锁定目标','我方默认攻击敌方<b>剩余血量比例最低</b>的一员；点击敌人可手动锁定，再点一次取消。敌方同样优先攻击我方血量比例最低的单位。')+R('⑤ 回合结束','所有人出手后，结算燃烧、中毒等持续伤害与状态回合数，每人回复5点灵力（同伴、敌人的灵力上限为100），然后进入下一回合。')+R('⑥ 效果叠加','不同法术、法宝、秘术、丹药带来的同类效果（强化、虚弱、疾速、迟缓、燃烧、中毒、护盾、治疗）<b>叠加生效</b>；同一来源重复施加只刷新回合。')+R('⑦ 手下留情与封禁','没开启时，致命一击照常击杀敌人。开启后，你和同伴（含持续伤害、斩仙飞刀）的<b>致命一击</b>不会杀死敌人，而是将其<b>封禁</b>（无法行动、不能被治疗）；可勾选「默认开启」。来敌全部倒下或被封禁后，战斗结束，你逐个决定封禁者的生死。')+R('⑧ 胜负','击败全部敌人即胜利；你的气血归零即死亡（涅槃、九转还魂丹、金兰舍命可能救你一命）。战斗中可以点「🏃 逃跑」尝试脱身（1/4几率脱身；切磋中不能逃）；血影遁、燃魂疾影则必定脱身。')+(C?R('当前速度',allU().map(u=>`${nmU(u)}：${SPD(u)}（本回合出手${nAct(u)}次）`).join('<br>')):'')}
 else if(k=='p'){if(G.sa!==G.age)shopGen();tt='坊市';const sh=G.slk?[G.slk,...G.shop.filter(q=>q!=G.slk)]:G.shop;
 h=`<p>灵石 <b>${lsT(G.st)}</b>（价格均以下品灵石计；出售物品请在储物袋中操作）</p><div class="shn">🔄 货品<b>每年刷新一次</b>（下次：${G.age+1}岁）。🔒 可<b>锁定一件</b>心仪商品，刷新时保留；购买后或取消锁定即解除，锁定新商品会替换旧的。</div>`+sh.map(q=>{const f=inf(q),p=P$(q),L=G.slk==q;return RS(f[0]+tag(q)+(L?'<span class="lkt">🔒已锁定</span>':''),f[1],BB(`💰 ${p}灵石`,`act(()=>buyK('${q}',1))`,G.st<p)+BB(L?'🔓 取消锁定':'🔒 锁定',`act(()=>lockS('${q}'))`,0,'s lkb'),L?' lkd':'')}).join('')+'<h3>常备材料</h3>'+['W0','W1','W2','W5','W3','W4','W7'].map(q=>{const f=inf(q),p=P$(q);return RS(f[0]+tag(q),f[1],BB(`💰 ${p}灵石`,`act(()=>buyK('${q}',1))`,G.st<p)+(q!='W3'?BB(`×5 · ${p*5}`,`act(()=>buyK('${q}',5))`,G.st<p*5):''))}).join('')}
 if(k=='e'){const[c,p,rm,rs,src]=String(x).split('|');tt='状态说明';h=R(`${TX[c]}${PCT[c]&&+p?`（${p}%）`:''}`,`${rm?`剩余：${rm}<br>`:''}${src?`来源：${src}<br>`:''}${ED[c]}`)}
@@ -4647,7 +5157,7 @@ $('al').textContent=G.over?'尘埃落定':F&&F.post?'战后处置':F?`第${F.t}�
 const rate=btRate(),full=G.x>=n;
 $('ac').innerHTML=G.over?b(G.over==2?'再入轮回，重修一世':'转世重生','reset()','p one')
 :F?cm(b)
-:G.nd?`<p class="ndh">📜 剧情岔路口 · 你的选择会改变故事走向</p>`+nOp().map((c,i)=>b(c[0],`pickN(${i})`,'one',c[2])).join('')
+:G.nd?`<p class="ndh">📜 剧情岔路口 · 你的选择会改变故事走向</p>`+(ND[G.nd.id]&&ND[G.nd.id][3]?ND[G.nd.id][3](G.nd.d):'')+nOp().map((c,i)=>b(c[0],`pickN(${i})`,'one',c[2])).join('')
 :G.ev>=0?evC(EV[G.ev]).map((c,i)=>b(c[0],`pick(${i})`,'one')).join('')
 :!G.lr?`<p class="no">仙途未启：先定下名字、性别，并测出满意的灵根（可无限重测）。踏上仙途后三者都不能再改。</p>`+b('🔮 入门：定名测灵',"po('lr')",'p one')
 :b(`🧘 打坐修炼<small>耗时一年 · 修为+${sitG()}</small>`,'act(sit)')+b(`🗺 外出历练<small>三个月 · 本年第${(G.ec||0)+1}/4次</small>`,'act(go)')+b(`⚡ 尝试突破<small>${!full?`修为${Math.floor(G.x/n*100)}%，未圆满`:rate<0?'已撞上天命瓶颈':`成功率约${rate}% · 耗时一年`}</small>`,'act(bt)',full&&rate>=0?'p':'',!full)+b('🔥 丹房器房<small>炼丹 · 炼器 · 请人代炼</small>',"po('cr')");
