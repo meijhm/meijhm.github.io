@@ -1,0 +1,1782 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="酒馆角色卡 PNG 本地解析、编辑与导出工具，仅供学习交流" />
+    <link rel="icon" href="data:," />
+    <title>酒馆角色卡解析</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.5rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #e9edf2;
+        --panel: #ffffff;
+        --panel2: #f4f6f9;
+        --ink: #1b1e27;
+        --muted: #5b6272;
+        --line: #d5dbe5;
+        --accent: #96550d;
+        --accent-strong: #7c450a;
+        --accent-bg: #fbf0dc;
+        --accent-ink: #ffffff;
+        --teal: #0f766e;
+        --teal-bg: #e0f2f0;
+        --danger: #b42318;
+        --danger-bg: #fdecea;
+        --code-bg: #15171f;
+        --code-ink: #e9ebf4;
+        --shadow: 0 10px 30px rgba(27, 30, 39, .08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1015;
+          --panel: #1a1c24;
+          --panel2: #22242f;
+          --ink: #eceef4;
+          --muted: #a4aab9;
+          --line: #303342;
+          --accent: #e8a33d;
+          --accent-strong: #f2b45c;
+          --accent-bg: #2c2112;
+          --accent-ink: #241a08;
+          --teal: #2dd4bf;
+          --teal-bg: #12302c;
+          --danger: #ff8a7a;
+          --danger-bg: #3a1d19;
+          --code-bg: #0b0c11;
+          --code-ink: #e9ebf4;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "PingFang SC","Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+        line-height: 1.6;
+      }
+      .wrap { max-width: 1180px; margin: 0 auto; padding: 22px 18px 56px; }
+      h1, h2, h3 { font-family: "Songti SC","STSong", "SimSun", serif; line-height: 1.25; }
+      button { font: inherit; cursor: pointer; }
+      button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+        outline: 2px solid var(--accent); outline-offset: 2px;
+      }
+
+      /* ---------- intro ---------- */
+      .intro { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 28px; margin: 6px 0 18px; }
+      .intro-text { flex: 1 1 420px; min-width: 0; }
+      .intro h1 { margin: 0 0 8px; font-size: clamp(26px, 4.5vw, 38px); font-weight: 900; letter-spacing: .01em; }
+      .intro p { margin: 0; color: var(--muted); max-width: 62ch; }
+      .privacy-note {
+        display: flex; align-items: center; gap: 10px;
+        background: var(--teal-bg); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 14px;
+        padding: 12px 16px; font-size: 14px; max-width: 360px;
+      }
+      .privacy-note svg { flex: none; color: var(--teal); }
+      .privacy-note strong { color: var(--teal); }
+
+      /* ---------- dropzone ---------- */
+      .dropzone {
+        background: var(--panel);
+        border: 2px dashed var(--line);
+        border-radius: 20px;
+        padding: clamp(26px, 5vw, 48px) 22px;
+        text-align: center;
+        box-shadow: var(--shadow);
+        transition: border-color .15s, background .15s;
+      }
+      .dropzone.dragging { border-color: var(--accent); background: var(--accent-bg); }
+      .dz-icon {
+        width: 76px; height: 76px; margin: 0 auto 16px;
+        border-radius: 18px; background: var(--accent-bg); color: var(--accent);
+        display: grid; place-items: center;
+      }
+      .dropzone h2 { margin: 0 0 6px; font-size: 21px; }
+      .dropzone p { margin: 0 auto 20px; color: var(--muted); max-width: 56ch; font-size: 14.5px; }
+      .dz-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+        border-radius: 12px; padding: 9px 18px; font-weight: 500; font-size: 15px;
+        text-decoration: none;
+      }
+      .btn:hover { border-color: var(--accent); }
+      .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+      .btn-primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
+      .btn-danger { color: var(--danger); }
+      .btn-danger:hover { border-color: var(--danger); background: var(--danger-bg); }
+      .btn-small { padding: 5px 12px; font-size: 13.5px; border-radius: 9px; min-height: 36px; }
+      .dz-hint { margin-top: 16px; font-size: 13px; color: var(--muted); }
+      .dz-hint code, .mono { font-family: ui-monospace,"SF Mono", monospace; font-size: .92em; }
+
+      .notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+      .note { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+      .note h3 { margin: 0 0 4px; font-size: 15px; }
+      .note p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+      .error-box {
+        display: none; margin-top: 14px;
+        background: var(--danger-bg); border: 1px solid var(--danger);
+        border-radius: 14px; padding: 14px 18px; font-size: 14.5px;
+      }
+      .error-box.show { display: block; }
+      .error-box strong { color: var(--danger); }
+
+      /* ---------- result ---------- */
+      .result { display: none; }
+      .result.show { display: block; }
+      .toolbar {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+        margin-bottom: 16px;
+      }
+      .toolbar .spacer { flex: 1; }
+      .source-switch { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; color: var(--muted); }
+      .source-switch button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+
+      .warn-box {
+        background: var(--accent-bg); border: 1px solid var(--accent);
+        border-radius: 14px; padding: 14px 18px; margin-bottom: 16px; font-size: 14.5px;
+      }
+
+      .result-grid { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 18px; align-items: start; }
+      .card-side {
+        background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
+        padding: 16px; box-shadow: var(--shadow); position: sticky; top: 16px;
+      }
+      .card-frame {
+        border: 1px solid var(--line); outline: 1px solid var(--line); outline-offset: 4px;
+        border-radius: 10px; overflow: hidden; background: var(--panel2);
+        display: grid; place-items: center; min-height: 180px;
+      }
+      .card-frame img { display: block; width: 100%; height: auto; max-height: 480px; object-fit: contain; }
+      .card-frame .no-img { padding: 40px 16px; color: var(--muted); text-align: center; font-size: 14px; }
+      .card-name { margin: 16px 0 2px; font-size: 24px; font-weight: 900; word-break: break-word; }
+      .card-sub { color: var(--muted); font-size: 13.5px; margin: 0 0 10px; word-break: break-word; }
+      .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+      .tag {
+        background: var(--accent-bg); color: var(--accent-strong);
+        border-radius: 999px; padding: 2px 11px; font-size: 13px; font-weight: 500;
+        word-break: break-all;
+      }
+      @media (prefers-color-scheme: dark) { .tag { color: var(--accent); } }
+      .meta-list { margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); font-size: 13.5px; }
+      .meta-list div { display: flex; justify-content: space-between; gap: 14px; padding: 3px 0; }
+      .meta-list dt { color: var(--muted); flex: none; }
+      .meta-list dd { margin: 0; text-align: right; word-break: break-all; }
+      .side-actions { display: grid; gap: 8px; margin-top: 16px; }
+      .side-actions .btn { justify-content: center; }
+
+      .main-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); min-width: 0; }
+      .tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 12px 14px 0; border-bottom: 1px solid var(--line); }
+      .tab {
+        border: 1px solid transparent; border-bottom: none; background: transparent; color: var(--muted);
+        padding: 8px 16px; border-radius: 11px 11px 0 0; font-size: 15px; font-weight: 500;
+        position: relative; top: 1px;
+      }
+      .tab:hover { color: var(--ink); }
+      .tab[aria-selected="true"] {
+        color: var(--ink); font-weight: 700; background: var(--panel2);
+        border-color: var(--line); box-shadow: inset 0 -2px 0 var(--panel2);
+      }
+      .tab .count { color: var(--accent); font-weight: 700; font-size: 13px; margin-left: 4px; }
+      .tab-body { padding: 18px clamp(14px, 3vw, 24px) 24px; }
+
+      .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px; margin-bottom: 18px; }
+      .stat { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+      .stat .v { font-size: 20px; font-weight: 700; font-family: ui-monospace,"SF Mono", monospace; }
+      .stat .k { font-size: 12.5px; color: var(--muted); }
+
+      .field { padding: 14px 0; border-top: 1px solid var(--line); }
+      .field:first-child { border-top: none; padding-top: 2px; }
+      .field-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 6px; }
+      .field-head h3 { margin: 0; font-size: 16.5px; white-space: nowrap; }
+      .field-head .btn, .field-head .chars { white-space: nowrap; }
+      .field-head .key { color: var(--muted); font-size: 12.5px; font-family: ui-monospace,"SF Mono", monospace; }
+      .field-head .spacer { flex: 1; }
+      .field-head .chars { color: var(--muted); font-size: 12.5px; }
+      .field-body { white-space: pre-wrap; word-break: break-word; font-size: 15px; }
+      .field-body.empty { color: var(--muted); font-style: italic; }
+      .alt-item { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 8px 0; }
+      .alt-item .alt-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 13px; color: var(--muted); }
+      .alt-item .alt-head .spacer { flex: 1; }
+
+      pre.json {
+        background: var(--code-bg); color: var(--code-ink);
+        border-radius: 14px; padding: 16px; margin: 0;
+        font-family: ui-monospace,"SF Mono", monospace; font-size: 13px; line-height: 1.65;
+        white-space: pre-wrap; word-break: break-all; max-height: 72vh; overflow-y: auto;
+      }
+      .json-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+      .json-tools input[type="search"] {
+        flex: 1 1 200px; min-width: 0; font: inherit; font-size: 14.5px;
+        background: var(--panel2); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px;
+      }
+      .json-tools .hit { font-size: 13px; color: var(--muted); }
+
+      .chunk-row { padding: 12px 0; border-top: 1px solid var(--line); }
+      .chunk-row:first-child { border-top: none; padding-top: 2px; }
+      .chunk-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+      .chunk-head .kw { font-family: ui-monospace,"SF Mono", monospace; font-weight: 600; font-size: 15px; word-break: break-all; }
+      .badge { font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; color: var(--muted); }
+      .badge.used { background: var(--teal-bg); color: var(--teal); border-color: var(--teal); font-weight: 700; }
+      .chunk-preview {
+        margin-top: 6px; font-family: ui-monospace,"SF Mono", monospace; font-size: 12.5px;
+        color: var(--muted); word-break: break-all; white-space: pre-wrap;
+      }
+
+      .book-entry { border: 1px solid var(--line); border-radius: 14px; margin: 10px 0; overflow: hidden; }
+      .book-entry summary {
+        cursor: pointer; padding: 12px 16px; background: var(--panel2);
+        display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; list-style: none;
+      }
+      .book-entry summary::-webkit-details-marker { display: none; }
+      .book-entry summary .t { font-weight: 700; }
+      .book-entry summary .keys { color: var(--muted); font-size: 13px; word-break: break-all; }
+      .book-entry .book-body { padding: 12px 16px; white-space: pre-wrap; word-break: break-word; font-size: 14.5px; }
+      .book-entry .book-meta { padding: 0 16px 12px; color: var(--muted); font-size: 12.5px; font-family: ui-monospace,"SF Mono", monospace; word-break: break-all; }
+
+      details.py { margin-top: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+      details.py summary { cursor: pointer; padding: 13px 18px; font-weight: 500; }
+      details.py .py-body { padding: 0 18px 16px; color: var(--muted); font-size: 14px; }
+      details.py pre { margin-top: 10px; }
+
+      .drag-overlay {
+        position: fixed; inset: 0; z-index: 40; display: none;
+        background: rgba(20, 16, 8, .55); color: #fff;
+        place-items: center; font-size: 22px; font-weight: 700; text-align: center; padding: 24px;
+        pointer-events: none;
+      }
+      .drag-overlay.show { display: grid; }
+
+      .toast {
+        position: fixed; left: 50%; transform: translateX(-50%) translateY(20px);
+        bottom: calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        background: var(--ink); color: var(--bg);
+        padding: 10px 20px; border-radius: 999px; font-size: 14.5px; font-weight: 500;
+        opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 50;
+        max-width: calc(100vw - 32px); text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+      /* ---------- editing / token / disclaimer ---------- */
+      textarea.edit, input.edit, select.edit {
+        width: 100%; font: inherit; font-size: 15px; color: var(--ink);
+        background: var(--panel2); border: 1px solid var(--line); border-radius: 11px;
+        padding: 10px 12px; line-height: 1.65;
+      }
+      textarea.edit { resize: vertical; min-height: 52px; }
+      textarea.edit.json-edit { font-family: ui-monospace, "SF Mono", monospace; font-size: 13px; }
+      textarea.edit:focus, input.edit:focus, select.edit:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+      textarea.edit.invalid { border-color: var(--danger); }
+      .edit-error { color: var(--danger); font-size: 13px; margin-top: 5px; }
+      .edit-hint { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+      .dirty-badge {
+        display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 500;
+        border: 1px solid var(--line); border-radius: 999px; padding: 4px 13px; color: var(--muted);
+      }
+      .dirty-badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
+      .dirty-badge.dirty { color: var(--accent-strong); background: var(--accent-bg); border-color: var(--accent); }
+      .dirty-badge.dirty::before { background: var(--accent); }
+      @media (prefers-color-scheme: dark) { .dirty-badge.dirty { color: var(--accent); } }
+      .btn:disabled { opacity: .45; cursor: not-allowed; }
+      .token-mini { margin-top: 14px; background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; font-size: 13.5px; }
+      .token-mini .tm-row { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
+      .token-mini .tm-row span:first-child { color: var(--muted); }
+      .token-mini .tm-row b { font-family: ui-monospace, monospace; }
+      .token-rows { display: grid; gap: 10px; margin-bottom: 16px; }
+      .token-row { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 15px; }
+      .token-row .tr-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+      .token-row .tr-label { font-weight: 700; }
+      .token-row .tr-detail { color: var(--muted); font-size: 13px; flex: 1 1 220px; }
+      .token-row .tr-val { font-family: ui-monospace, monospace; font-weight: 700; font-size: 17px; white-space: nowrap; }
+      .token-row .tr-val small { color: var(--muted); font-weight: 400; font-size: 12.5px; }
+      .token-bar { height: 7px; border-radius: 99px; background: var(--line); margin-top: 9px; overflow: hidden; }
+      .token-bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; min-width: 0; }
+      .token-total { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+      .token-total .stat .v { font-size: 24px; }
+      .book-edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; padding: 0 16px 6px; }
+      .book-edit-grid label, .book-content-label { font-size: 13px; color: var(--muted); display: grid; gap: 5px; }
+      .book-content-wrap { padding: 6px 16px 14px; display: grid; gap: 5px; }
+      .disclaimer {
+        margin-top: 26px; background: var(--panel); border: 1px solid var(--line);
+        border-radius: 14px; padding: 18px 20px; color: var(--muted); font-size: 13.5px;
+      }
+      .disclaimer h2 { margin: 0 0 8px; font-size: 17px; color: var(--ink); }
+      .disclaimer p { margin: 0 0 7px; }
+      .disclaimer p:last-child { margin-bottom: 0; }
+      @media (max-width: 560px) {
+        .token-total, .book-edit-grid { grid-template-columns: 1fr; }
+      }
+
+      @media (max-width: 820px) {
+        .result-grid { grid-template-columns: 1fr; }
+        .card-side { position: static; }
+        .card-frame img { max-height: 380px; }
+        .notes { grid-template-columns: 1fr; }
+        .privacy-note { max-width: none; flex: 1 1 100%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="intro">
+        <div class="intro-text">
+          <h1>把角色卡里的 JSON 拆出来</h1>
+          <p>酒馆（SillyTavern）角色卡 PNG 的文本块里藏着一份 Base64 编码的 JSON。把图片放进来，就能查看并编辑角色设定、开场白与世界书，估算它占用的上下文 token，再导出修改后的 JSON 或写回图片的新角色卡。</p>
+        </div>
+        <div class="privacy-note">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <span><strong>只在你的浏览器里解析</strong>：图片不上传、不保存，关掉或刷新页面即消失。</span>
+        </div>
+      </section>
+
+      <section id="empty-state">
+        <div class="dropzone" id="dropzone">
+          <div class="dz-icon" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
+          </div>
+          <h2>拖入角色卡 PNG，或点下面选择</h2>
+          <p>支持 V1 / V2（<code>chara</code>）/ V3（<code>ccv3</code>）角色卡，也能直接打开导出的角色 JSON。解析在本地完成，文件不会离开这台设备。</p>
+          <div class="dz-actions">
+            <button type="button" class="btn btn-primary" id="pick-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+              选择角色卡 PNG
+            </button>
+            <button type="button" class="btn" id="sample-btn">没有卡？生成一张示例卡试试</button>
+          </div>
+          <p class="dz-hint">也可以直接把图片粘贴进来（Ctrl / ⌘ + V）</p>
+        </div>
+
+        <div class="error-box" id="error-box" role="alert"></div>
+
+        <div class="notes">
+          <div class="note">
+            <h3>读哪些文本块</h3>
+            <p>逐个扫描 PNG 的 <span class="mono">tEXt / iTXt / zTXt</span> 块，认 <span class="mono">chara</span> 与 <span class="mono">ccv3</span> 关键字；卡里其他文本块也会一并列出。</p>
+          </div>
+          <div class="note">
+            <h3>能做什么</h3>
+            <p>逐字段查看与编辑（备用开场白、标签、世界书条目、扩展 JSON 都可改），看 token 开销分项，导出修改后的 JSON，或把新数据写回原图导出新 PNG。没改过的未知字段与扩展数据原样保留。</p>
+          </div>
+          <div class="note">
+            <h3>用完即删</h3>
+            <p>解析结果只存在当前页面内存里。点「清除图片与数据」立即释放；不点的话，刷新或关闭页面也会全部消失。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="result" id="result" aria-live="polite">
+        <div class="toolbar">
+          <div class="source-switch" id="source-switch"></div>
+          <span class="dirty-badge" id="dirty-badge" hidden>未修改</span>
+          <div class="spacer"></div>
+          <button type="button" class="btn btn-small" id="again-btn">换一张卡</button>
+          <button type="button" class="btn btn-small btn-danger" id="clear-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>
+            清除图片与数据
+          </button>
+        </div>
+
+        <div class="warn-box" id="warn-box" hidden></div>
+
+        <div class="result-grid">
+          <aside class="card-side">
+            <div class="card-frame" id="card-frame"></div>
+            <h2 class="card-name" id="card-name"></h2>
+            <p class="card-sub" id="card-sub"></p>
+            <div class="tags" id="card-tags"></div>
+            <dl class="meta-list" id="meta-list"></dl>
+            <div class="token-mini" id="token-mini" hidden></div>
+            <div class="side-actions">
+              <button type="button" class="btn btn-primary" id="export-png-btn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
+                导出新 PNG 角色卡
+              </button>
+              <button type="button" class="btn" id="download-btn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/></svg>
+                下载 JSON
+              </button>
+              <button type="button" class="btn" id="copy-json-btn">复制完整 JSON</button>
+              <button type="button" class="btn" id="restore-btn">恢复原值（撤销全部修改）</button>
+            </div>
+          </aside>
+
+          <div class="main-panel">
+            <div class="tabs" role="tablist" id="tabs"></div>
+            <div class="tab-body" id="tab-body"></div>
+          </div>
+        </div>
+      </section>
+
+      <details class="py">
+        <summary>和 Python 版是同一套逻辑</summary>
+        <div class="py-body">
+          <p>你给的 Python 写法是让 PIL 读文本块、取 <span class="mono">chara</span>、Base64 解码再 <span class="mono">json.loads</span>。这个页面在浏览器里做完全相同的事，只是文件不经过任何服务器，天然满足「不保存、不查看」：</p>
+          <pre class="json">from PIL import Image
+import json, base64
+
+img = Image.open("character.png")
+raw = img.text.get("chara")          # V3 卡则取 "ccv3"
+data = json.loads(base64.b64decode(raw))
+print(data)</pre>
+        </div>
+      </details>
+
+      <footer class="disclaimer" aria-label="免责声明">
+        <h2>免责声明 · 仅供学习交流</h2>
+        <p>本工具仅供学习、研究与交流使用，帮助你理解酒馆（SillyTavern）角色卡 PNG 的数据结构。解析、编辑与导出全程在你自己的浏览器本地完成：不上传、不保存、不查看你导入的图片与数据，关闭或刷新页面即消失；导出的文件只会保存到你主动选择的位置。</p>
+        <p>你导入、编辑和导出的内容及其一切用途由你自行负责。请尊重原作者的著作权与授权条款，不要把本工具用于侵犯他人权益或违反法律法规的用途；修改他人角色卡前请先取得许可，并自行备份原始文件。</p>
+        <p>Token 数字为本地粗略估算，不是任何模型官方 tokenizer 的结果，实际占用以你所用模型与酒馆的统计为准。导出新 PNG 时工具只替换卡数据文本块、保留原图与其余文本块，但仍建议导出后先导入酒馆验证再替换原卡。因使用本工具造成的任何数据丢失或争议，工具作者不承担责任。</p>
+      </footer>
+    </main>
+
+    <input type="file" id="file-input" accept=".png,image/png,.json,application/json" hidden />
+    <div class="drag-overlay" id="drag-overlay">松开鼠标，解析这张角色卡</div>
+    <div class="toast" id="toast" role="status"></div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var $ = function (id) { return document.getElementById(id); };
+        var fileInput = $('file-input');
+        var dropzone = $('dropzone');
+        var emptyState = $('empty-state');
+        var resultEl = $('result');
+        var errorBox = $('error-box');
+        var warnBox = $('warn-box');
+        var toastEl = $('toast');
+        var dragOverlay = $('drag-overlay');
+
+        var state = null; // { fileName, fileSize, width, height, objectUrl, chunks, sources, activeSource, tab }
+        var toastTimer = null;
+
+        function toast(msg) {
+          toastEl.textContent = msg;
+          toastEl.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+        }
+
+        function el(tag, cls, text) {
+          var n = document.createElement(tag);
+          if (cls) n.className = cls;
+          if (text != null) n.textContent = text;
+          return n;
+        }
+
+        function fmtBytes(n) {
+          if (n < 1024) return n + ' B';
+          if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+          return (n / 1024 / 1024).toFixed(2) + ' MB';
+        }
+
+        /* ================= PNG parsing ================= */
+
+        function latin1(bytes) {
+          var s = '';
+          for (var i = 0; i < bytes.length; i += 8192) {
+            s += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+          }
+          return s;
+        }
+
+        function decodeTextBytes(bytes) {
+          try {
+            return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+          } catch (e) {
+            return latin1(bytes);
+          }
+        }
+
+        function inflate(bytes) {
+          if (typeof DecompressionStream === 'undefined') {
+            return Promise.reject(new Error('此浏览器不支持解压文本块'));
+          }
+          function tryFormat(fmt) {
+            var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream(fmt));
+            return new Response(stream).arrayBuffer().then(function (buf) {
+              return new Uint8Array(buf);
+            });
+          }
+          // zTXt / iTXt use zlib framing ('deflate'); fall back to raw.
+          return tryFormat('deflate').catch(function () { return tryFormat('deflate-raw'); });
+        }
+
+        function splitAtNull(bytes, start) {
+          for (var i = start; i < bytes.length; i++) {
+            if (bytes[i] === 0) return i;
+          }
+          return -1;
+        }
+
+        // Returns { width, height, chunks: [{type, keyword, value, byteLength}] }
+        function parsePng(buffer) {
+          var bytes = new Uint8Array(buffer);
+          var sig = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+          if (bytes.length < 8 || sig.some(function (b, i) { return bytes[i] !== b; })) {
+            throw new Error('这不是 PNG 文件。角色卡需要是 PNG 图片（JPG / WebP 里没有文本块）。');
+          }
+          var view = new DataView(buffer);
+          var width = 0, height = 0;
+          var rawChunks = [];
+          var offset = 8;
+          while (offset + 12 <= bytes.length) {
+            var length = view.getUint32(offset);
+            var type = latin1(bytes.subarray(offset + 4, offset + 8));
+            var dataStart = offset + 8;
+            var dataEnd = Math.min(dataStart + length, bytes.length);
+            var data = bytes.subarray(dataStart, dataEnd);
+            if (type === 'IHDR' && data.length >= 8) {
+              width = view.getUint32(dataStart);
+              height = view.getUint32(dataStart + 4);
+            } else if (type === 'tEXt' || type === 'zTXt' || type === 'iTXt') {
+              rawChunks.push({ type: type, data: data });
+            }
+            if (type === 'IEND') break;
+            offset = dataEnd + 4; // skip CRC
+          }
+          return Promise.all(rawChunks.map(decodeChunk)).then(function (chunks) {
+            return { width: width, height: height, chunks: chunks.filter(Boolean) };
+          });
+        }
+
+        function decodeChunk(chunk) {
+          var data = chunk.data;
+          var nul = splitAtNull(data, 0);
+          if (nul < 0) return Promise.resolve(null);
+          var keyword = latin1(data.subarray(0, nul));
+          var rest = data.subarray(nul + 1);
+
+          function done(value) {
+            return { type: chunk.type, keyword: keyword, value: value, byteLength: data.length };
+          }
+
+          if (chunk.type === 'tEXt') {
+            return Promise.resolve(done(decodeTextBytes(rest)));
+          }
+          if (chunk.type === 'zTXt') {
+            // rest[0] = compression method (0 = zlib)
+            return inflate(rest.subarray(1)).then(function (out) {
+              return done(decodeTextBytes(out));
+            }).catch(function () {
+              return done(null);
+            });
+          }
+          // iTXt: compressionFlag, compressionMethod, language\0, translated\0, text
+          var compFlag = rest[0];
+          var p = 2;
+          var langEnd = splitAtNull(rest, p);
+          if (langEnd < 0) return Promise.resolve(null);
+          var transEnd = splitAtNull(rest, langEnd + 1);
+          if (transEnd < 0) return Promise.resolve(null);
+          var textBytes = rest.subarray(transEnd + 1);
+          if (compFlag === 1) {
+            return inflate(textBytes).then(function (out) {
+              return done(new TextDecoder('utf-8').decode(out));
+            }).catch(function () { return done(null); });
+          }
+          return Promise.resolve(done(new TextDecoder('utf-8').decode(textBytes)));
+        }
+
+        /* ================= card JSON extraction ================= */
+
+        function base64ToUtf8(b64) {
+          var clean = b64.replace(/\s+/g, '');
+          while (clean.length % 4) clean += '=';
+          var bin = atob(clean);
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          return new TextDecoder('utf-8').decode(bytes);
+        }
+
+        function tryParseCardValue(value) {
+          if (!value) return null;
+          var text = value.trim();
+          var parsed = null;
+          if (text.charAt(0) === '{') {
+            try { parsed = JSON.parse(text); } catch (e) { return null; }
+          } else {
+            try { parsed = JSON.parse(base64ToUtf8(text)); } catch (e) { return null; }
+          }
+          // Some tools double-encode: JSON string containing JSON.
+          if (typeof parsed === 'string') {
+            try { parsed = JSON.parse(parsed); } catch (e) { return null; }
+          }
+          if (!parsed || typeof parsed !== 'object') return null;
+          return parsed;
+        }
+
+        function looksLikeCard(obj) {
+          if (!obj || typeof obj !== 'object') return false;
+          if (obj.data && typeof obj.data === 'object' && (obj.data.name || obj.spec)) return true;
+          return typeof obj.name === 'string' && ('description' in obj || 'first_mes' in obj || 'personality' in obj);
+        }
+
+        function collectSources(chunks) {
+          var sources = [];
+          chunks.forEach(function (c) {
+            var kw = (c.keyword || '').toLowerCase();
+            var isKnown = kw === 'chara' || kw === 'ccv3';
+            if (!c.value) return;
+            var parsed = tryParseCardValue(c.value);
+            if (!parsed) return;
+            if (isKnown || looksLikeCard(parsed)) {
+              sources.push({ keyword: c.keyword, chunkType: c.type, data: parsed });
+            }
+          });
+          // Prefer ccv3 (V3) over chara (V2 fallback copy).
+          sources.sort(function (a, b) {
+            var rank = function (s) { return s.keyword.toLowerCase() === 'ccv3' ? 0 : 1; };
+            return rank(a) - rank(b);
+          });
+          return sources;
+        }
+
+        function cardFields(source) {
+          if (!source) return {};
+          var d = source.data;
+          if (d && d.data && typeof d.data === 'object') return d.data;
+          return d || {};
+        }
+
+        /* ================= token estimate ================= */
+        // Local rough estimate only (no model tokenizer ships in this file):
+        // CJK/kana/hangul char ≈ 0.8 token, other non-space chars ≈ 1/4 token,
+        // whitespace ≈ 0.1. Real counts vary by model, often ±30%.
+        function estimateTokens(text) {
+          if (!text) return 0;
+          var s = String(text), n = 0;
+          for (var i = 0; i < s.length; i++) {
+            var c = s.charCodeAt(i);
+            if (c === 10 || c === 13 || c === 32 || c === 9) n += 0.1;
+            else if ((c >= 0x4e00 && c <= 0x9fff) || (c >= 0x3400 && c <= 0x4dbf) ||
+                     (c >= 0x3040 && c <= 0x30ff) || (c >= 0xac00 && c <= 0xd7af) ||
+                     (c >= 0xf900 && c <= 0xfaff)) n += 0.8;
+            else n += 0.25;
+          }
+          return Math.ceil(n);
+        }
+
+        function tokenBreakdown(fields) {
+          function sum(keys) {
+            var chars = 0, tokens = 0;
+            keys.forEach(function (k) {
+              var v = typeof fields[k] === 'string' ? fields[k] : '';
+              chars += v.length; tokens += estimateTokens(v);
+            });
+            return { chars: chars, tokens: tokens };
+          }
+          var resident = sum(['name', 'description', 'personality', 'scenario', 'system_prompt', 'post_history_instructions']);
+          var greeting = sum(['first_mes']);
+          var alts = Array.isArray(fields.alternate_greetings) ? fields.alternate_greetings : [];
+          var altMax = { chars: 0, tokens: 0 };
+          alts.forEach(function (g) {
+            var t = estimateTokens(g);
+            if (t > altMax.tokens) altMax = { chars: String(g).length, tokens: t };
+          });
+          var example = sum(['mes_example']);
+          var entries = fields.character_book && Array.isArray(fields.character_book.entries)
+            ? fields.character_book.entries : [];
+          var bookConst = { chars: 0, tokens: 0, count: 0 };
+          var bookTrig = { chars: 0, tokens: 0, count: 0 };
+          entries.forEach(function (e) {
+            if (!e || e.enabled === false) return;
+            var bucket = e.constant ? bookConst : bookTrig;
+            var content = typeof e.content === 'string' ? e.content : '';
+            bucket.chars += content.length;
+            bucket.tokens += estimateTokens(content);
+            bucket.count++;
+          });
+          var rows = [
+            { label: '常驻设定', detail: '名称 + 描述 / 性格 / 场景 / 系统提示 / 历史后指令，每轮都进上下文', chars: resident.chars, tokens: resident.tokens },
+            { label: '开场白', detail: 'first_mes，只在对话开头出现一次，之后留在历史里', chars: greeting.chars, tokens: greeting.tokens },
+            { label: '备用开场白（最长一条）', detail: alts.length ? '共 ' + alts.length + ' 条，实际只会选用其中一条，不与开场白叠加' : '没有备用开场白', chars: altMax.chars, tokens: altMax.tokens },
+            { label: '示例对话', detail: 'mes_example，通常每轮都进上下文', chars: example.chars, tokens: example.tokens },
+            { label: '世界书常驻条目', detail: bookConst.count + ' 条已启用的常驻（constant）条目内容，每轮都进', chars: bookConst.chars, tokens: bookConst.tokens },
+            { label: '世界书触发条目上限', detail: bookTrig.count + ' 条已启用的触发条目全部命中时的内容总和，平时只进命中的几条', chars: bookTrig.chars, tokens: bookTrig.tokens }
+          ];
+          var base = resident.tokens + greeting.tokens + example.tokens + bookConst.tokens;
+          return { rows: rows, base: base, ceiling: base + bookTrig.tokens };
+        }
+
+        function fmtNum(n) { return n.toLocaleString('zh-CN'); }
+
+        function updateDirtyUI() {
+          var source = activeSource();
+          var badge = $('dirty-badge');
+          if (!source) { badge.hidden = true; }
+          else {
+            badge.hidden = false;
+            var dirty = isDirty(source);
+            badge.classList.toggle('dirty', dirty);
+            badge.textContent = dirty ? '已修改，尚未导出' : '未修改';
+            $('restore-btn').disabled = !dirty;
+          }
+          renderTokenMini();
+        }
+
+        function renderTokenMini() {
+          var box = $('token-mini');
+          var source = activeSource();
+          if (!source) { box.hidden = true; box.textContent = ''; return; }
+          var tb = tokenBreakdown(cardFields(source));
+          box.hidden = false;
+          box.textContent = '';
+          [['常驻估算', tb.base], ['含世界书触发上限', tb.ceiling]].forEach(function (pair) {
+            var row = el('div', 'tm-row');
+            row.appendChild(el('span', null, pair[0]));
+            row.appendChild(el('b', null, '≈ ' + fmtNum(pair[1]) + ' tokens'));
+            box.appendChild(row);
+          });
+          var statEl = document.getElementById('overview-token-stat');
+          if (statEl) statEl.textContent = fmtNum(tb.base);
+        }
+
+        // Called after every edit: refresh live bits without re-rendering
+        // (re-rendering would steal focus from the textarea being typed in).
+        function notifyEdit() {
+          var source = activeSource();
+          if (!source) return;
+          var fields = cardFields(source);
+          $('card-name').textContent = fields.name || '（未命名角色）';
+          var subParts = [];
+          if (fields.creator) subParts.push('作者 ' + fields.creator);
+          if (fields.character_version) subParts.push('版本 ' + fields.character_version);
+          $('card-sub').textContent = subParts.join(' · ');
+          var tagsEl = $('card-tags');
+          tagsEl.textContent = '';
+          if (Array.isArray(fields.tags)) {
+            fields.tags.forEach(function (t) { tagsEl.appendChild(el('span', 'tag', String(t))); });
+          }
+          updateDirtyUI();
+        }
+
+        /* ================= file handling ================= */
+
+        function showError(html) {
+          errorBox.textContent = '';
+          var strong = el('strong', null, '解析失败：');
+          errorBox.appendChild(strong);
+          errorBox.appendChild(document.createTextNode(html));
+          errorBox.classList.add('show');
+        }
+        function hideError() { errorBox.classList.remove('show'); }
+
+        function processFile(file) {
+          if (!file) return;
+          hideError();
+          if (file.size > 100 * 1024 * 1024) {
+            showError('文件超过 100 MB，太大了，先确认选的是角色卡图片。');
+            return;
+          }
+          file.arrayBuffer().then(function (buffer) {
+            var head = new Uint8Array(buffer.slice(0, 64));
+            var headText = decodeTextBytes(head).trim();
+            var isJson = /\.json$/i.test(file.name) || headText.charAt(0) === '{';
+
+            if (isJson) {
+              var text = new TextDecoder('utf-8').decode(new Uint8Array(buffer));
+              var parsed = tryParseCardValue(text);
+              if (!parsed) { showError('这个 JSON 文件读不出来，或里面不是角色数据。'); return; }
+              setState({
+                fileName: file.name, fileSize: file.size, width: 0, height: 0,
+                objectUrl: null, chunks: [],
+                sources: [{ keyword: 'JSON 文件', chunkType: '—', data: parsed }],
+                isJsonFile: true
+              });
+              return;
+            }
+
+            return parsePng(buffer).then(function (png) {
+              var sources = collectSources(png.chunks);
+              setState({
+                fileName: file.name, fileSize: file.size,
+                width: png.width, height: png.height,
+                objectUrl: URL.createObjectURL(file),
+                pngBytes: new Uint8Array(buffer),
+                chunks: png.chunks, sources: sources, isJsonFile: false
+              });
+            });
+          }).catch(function (err) {
+            showError(err && err.message ? err.message : '文件读取失败，换一张卡再试。');
+          });
+        }
+
+        function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+        function activeSource() { return state && state.sources[state.activeSource] || null; }
+
+        function isDirty(source) {
+          source = source || activeSource();
+          return !!source && JSON.stringify(source.data) !== JSON.stringify(source.original);
+        }
+
+        function setState(next) {
+          if (state && state.objectUrl) URL.revokeObjectURL(state.objectUrl);
+          state = next;
+          state.sources.forEach(function (s) { s.original = deepClone(s.data); });
+          state.activeSource = 0;
+          state.tab = state.sources.length ? 'overview' : 'chunks';
+          render();
+          resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function clearAll() {
+          if (state && state.objectUrl) URL.revokeObjectURL(state.objectUrl);
+          state = null;
+          fileInput.value = '';
+          // Wipe every trace of the card from the DOM, not just hide it.
+          ['card-frame', 'card-tags', 'meta-list', 'tabs', 'tab-body', 'source-switch', 'token-mini'].forEach(function (id) {
+            $(id).textContent = '';
+          });
+          $('token-mini').hidden = true;
+          $('dirty-badge').hidden = true;
+          $('card-name').textContent = '';
+          $('card-sub').textContent = '';
+          warnBox.hidden = true;
+          warnBox.textContent = '';
+          hideError();
+          emptyState.hidden = false;
+          resultEl.classList.remove('show');
+          toast('已清除：图片和解析数据都从页面内存里移除了');
+        }
+
+        /* ================= rendering ================= */
+
+        var FIELD_DEFS = [
+          ['name', '名称'],
+          ['description', '描述'],
+          ['personality', '性格'],
+          ['scenario', '场景'],
+          ['first_mes', '开场白'],
+          ['mes_example', '示例对话'],
+          ['creator_notes', '创作者备注'],
+          ['system_prompt', '系统提示'],
+          ['post_history_instructions', '历史后指令'],
+          ['alternate_greetings', '备用开场白'],
+          ['tags', '标签'],
+          ['creator', '作者'],
+          ['character_version', '角色版本'],
+          ['extensions', '扩展字段']
+        ];
+
+        function render() {
+          emptyState.hidden = true;
+          resultEl.classList.add('show');
+          var source = state.sources[state.activeSource] || null;
+          var fields = cardFields(source);
+
+          // source switcher (only when both chara & ccv3 etc. exist)
+          var sw = $('source-switch');
+          sw.textContent = '';
+          if (state.sources.length > 1) {
+            sw.appendChild(el('span', null, '数据来源：'));
+            state.sources.forEach(function (s, i) {
+              var b = el('button', 'btn btn-small mono', s.keyword);
+              b.type = 'button';
+              b.setAttribute('aria-pressed', i === state.activeSource ? 'true' : 'false');
+              b.addEventListener('click', function () {
+                state.activeSource = i;
+                if (state.tab === 'chunks') state.tab = 'overview';
+                render();
+              });
+              sw.appendChild(b);
+            });
+          }
+
+          // warning when PNG has no card data
+          if (!source) {
+            warnBox.hidden = false;
+            warnBox.textContent = '';
+            var kws = state.chunks.map(function (c) { return c.keyword; });
+            warnBox.appendChild(el('strong', null, '这张 PNG 里没有找到角色卡数据。'));
+            warnBox.appendChild(document.createTextNode(
+              kws.length
+                ? '它带了这些文本块：' + kws.join('、') + '，但没有 chara / ccv3。可能图片被压缩或转发过，文本块被剥掉了——请用原始角色卡文件再试。下方「文本块」页可以看每个块的内容。'
+                : '它不带任何文本块。可能图片被压缩或转发过，藏数据的文本块被剥掉了——请用原始角色卡文件再试。'
+            ));
+          } else {
+            warnBox.hidden = true;
+          }
+
+          // left card
+          var frame = $('card-frame');
+          frame.textContent = '';
+          if (state.objectUrl) {
+            var img = document.createElement('img');
+            img.src = state.objectUrl;
+            img.alt = (fields.name ? fields.name + ' 的' : '') + '角色卡图片';
+            frame.appendChild(img);
+          } else {
+            frame.appendChild(el('div', 'no-img', 'JSON 文件，没有卡图'));
+          }
+          $('card-name').textContent = fields.name || (source ? '（未命名角色）' : '未找到角色数据');
+          var subParts = [];
+          if (fields.creator) subParts.push('作者 ' + fields.creator);
+          if (fields.character_version) subParts.push('版本 ' + fields.character_version);
+          $('card-sub').textContent = subParts.join(' · ');
+
+          var tagsEl = $('card-tags');
+          tagsEl.textContent = '';
+          if (Array.isArray(fields.tags)) {
+            fields.tags.forEach(function (t) { tagsEl.appendChild(el('span', 'tag', String(t))); });
+          }
+
+          var meta = $('meta-list');
+          meta.textContent = '';
+          function metaRow(k, v) {
+            if (v == null || v === '') return;
+            var row = el('div');
+            row.appendChild(el('dt', null, k));
+            row.appendChild(el('dd', null, String(v)));
+            meta.appendChild(row);
+          }
+          metaRow('文件名', state.fileName);
+          metaRow('文件大小', fmtBytes(state.fileSize));
+          if (state.width) metaRow('图片尺寸', state.width + ' × ' + state.height);
+          if (source) {
+            metaRow('数据块', source.keyword + '（' + source.chunkType + '）');
+            var spec = source.data && source.data.spec;
+            var specVer = source.data && source.data.spec_version;
+            metaRow('卡规格', spec ? spec + (specVer ? ' ' + specVer : '') : 'V1（扁平格式）');
+          }
+          metaRow('文本块总数', state.isJsonFile ? '—' : state.chunks.length);
+
+          $('download-btn').disabled = !source;
+          $('copy-json-btn').disabled = !source;
+          var pngBtn = $('export-png-btn');
+          pngBtn.disabled = !source || !state.pngBytes;
+          pngBtn.title = state.pngBytes ? '把当前数据写回原图，导出新角色卡 PNG' : '当前打开的是 JSON 文件，没有原图可写回，请下载 JSON';
+          updateDirtyUI();
+
+          renderTabs(source, fields);
+        }
+
+        function tabDefs(source, fields) {
+          var defs = [];
+          if (source) {
+            defs.push({ id: 'overview', label: '概览' });
+            defs.push({ id: 'fields', label: '全部字段' });
+            var book = fields.character_book;
+            var entries = book && Array.isArray(book.entries) ? book.entries : null;
+            if (entries) defs.push({ id: 'book', label: '世界书', count: entries.length });
+            defs.push({ id: 'token', label: 'Token 开销' });
+            defs.push({ id: 'json', label: '原始 JSON' });
+          }
+          if (!state.isJsonFile) defs.push({ id: 'chunks', label: '文本块', count: state.chunks.length });
+          return defs;
+        }
+
+        function renderTabs(source, fields) {
+          var defs = tabDefs(source, fields);
+          if (!defs.some(function (d) { return d.id === state.tab; })) {
+            state.tab = defs.length ? defs[0].id : 'chunks';
+          }
+          var tabsEl = $('tabs');
+          tabsEl.textContent = '';
+          defs.forEach(function (d) {
+            var b = el('button', 'tab');
+            b.type = 'button';
+            b.setAttribute('role', 'tab');
+            b.setAttribute('aria-selected', state.tab === d.id ? 'true' : 'false');
+            b.appendChild(document.createTextNode(d.label));
+            if (d.count != null) b.appendChild(el('span', 'count', String(d.count)));
+            b.addEventListener('click', function () { state.tab = d.id; renderTabs(source, fields); });
+            tabsEl.appendChild(b);
+          });
+
+          var body = $('tab-body');
+          body.textContent = '';
+          if (state.tab === 'overview') renderOverview(body, source, fields);
+          else if (state.tab === 'fields') renderFields(body, source, fields);
+          else if (state.tab === 'book') renderBook(body, fields);
+          else if (state.tab === 'token') renderToken(body, fields);
+          else if (state.tab === 'json') renderJson(body, source);
+          else if (state.tab === 'chunks') renderChunks(body);
+        }
+
+        function copyText(text, label) {
+          function fallback() {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); toast('已复制' + (label || '')); }
+            catch (e) { toast('复制失败，请手动选中文本复制'); }
+            document.body.removeChild(ta);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              toast('已复制' + (label || ''));
+            }).catch(fallback);
+          } else fallback();
+        }
+
+        function autoRows(text) {
+          var lines = String(text || '').split('\n').length;
+          var byLen = Math.ceil(String(text || '').length / 55);
+          return Math.min(14, Math.max(2, Math.max(lines, byLen)));
+        }
+
+        // Editable field. opts: { readonly, onChange(newValue), hint }
+        // Default onChange writes into the active card's fields object.
+        function fieldBlock(key, label, value, opts) {
+          opts = opts || {};
+          var fields = cardFields(activeSource());
+          var onChange = opts.onChange || function (v) { fields[key] = v; };
+          var wrap = el('div', 'field');
+          var head = el('div', 'field-head');
+          head.appendChild(el('h3', null, label));
+          head.appendChild(el('span', 'key', key));
+          head.appendChild(el('span', 'spacer'));
+          var charsEl = el('span', 'chars', '');
+          function refreshChars(v) {
+            if (typeof v === 'string') charsEl.textContent = v.length + ' 字 · ≈' + fmtNum(estimateTokens(v)) + ' tokens';
+            else if (Array.isArray(v)) charsEl.textContent = v.length + ' 项';
+            else charsEl.textContent = '';
+          }
+          refreshChars(value);
+          head.appendChild(charsEl);
+          var copyBtn = el('button', 'btn btn-small', '复制');
+          copyBtn.type = 'button';
+          copyBtn.addEventListener('click', function () {
+            var cur = opts.getValue ? opts.getValue() : fields[key];
+            copyText(typeof cur === 'string' ? cur : JSON.stringify(cur, null, 2), '「' + label + '」');
+          });
+          head.appendChild(copyBtn);
+          wrap.appendChild(head);
+          wrap.appendChild(editableValue(value, {
+            readonly: opts.readonly,
+            label: label,
+            onChange: function (v) { onChange(v); refreshChars(v); notifyEdit(); }
+          }));
+          return wrap;
+        }
+
+        function editableValue(value, opts) {
+          if (opts.readonly) {
+            if (value == null || value === '') return el('div', 'field-body empty', '（空）');
+            if (typeof value === 'string') return el('div', 'field-body', value);
+            return el('pre', 'json', JSON.stringify(value, null, 2));
+          }
+          // plain text
+          if (typeof value === 'string' || value == null) {
+            var ta = document.createElement('textarea');
+            ta.className = 'edit';
+            ta.value = value || '';
+            ta.rows = autoRows(ta.value);
+            ta.setAttribute('aria-label', opts.label);
+            ta.placeholder = '（空，可在此填写）';
+            ta.addEventListener('input', function () { opts.onChange(ta.value); });
+            return ta;
+          }
+          // array of strings (alternate_greetings / tags / ...)
+          if (Array.isArray(value) && value.every(function (v) { return typeof v === 'string'; })) {
+            var list = el('div');
+            function renderItems() {
+              list.textContent = '';
+              if (!value.length) list.appendChild(el('p', 'field-body empty', '（空，点下面添加）'));
+              value.forEach(function (v, i) {
+                var item = el('div', 'alt-item');
+                var h = el('div', 'alt-head');
+                h.appendChild(el('span', null, '#' + (i + 1)));
+                h.appendChild(el('span', 'spacer'));
+                var del = el('button', 'btn btn-small btn-danger', '删除');
+                del.type = 'button';
+                del.addEventListener('click', function () {
+                  value.splice(i, 1);
+                  opts.onChange(value);
+                  renderItems();
+                });
+                h.appendChild(del);
+                item.appendChild(h);
+                var ta2 = document.createElement('textarea');
+                ta2.className = 'edit';
+                ta2.value = v;
+                ta2.rows = autoRows(v);
+                ta2.setAttribute('aria-label', opts.label + ' #' + (i + 1));
+                ta2.addEventListener('input', function () {
+                  value[i] = ta2.value;
+                  opts.onChange(value);
+                });
+                item.appendChild(ta2);
+                list.appendChild(item);
+              });
+              var add = el('button', 'btn btn-small', '＋ 添加一项');
+              add.type = 'button';
+              add.addEventListener('click', function () {
+                value.push('');
+                opts.onChange(value);
+                renderItems();
+                var tas = list.querySelectorAll('textarea');
+                if (tas.length) tas[tas.length - 1].focus();
+              });
+              list.appendChild(add);
+            }
+            renderItems();
+            return list;
+          }
+          // number / boolean scalar
+          if (typeof value === 'number' || typeof value === 'boolean') {
+            var inp = document.createElement('input');
+            inp.className = 'edit';
+            inp.value = String(value);
+            inp.setAttribute('aria-label', opts.label);
+            var err0 = el('div', 'edit-error');
+            err0.hidden = true;
+            inp.addEventListener('input', function () {
+              var raw = inp.value.trim();
+              if (typeof value === 'boolean') {
+                if (raw === 'true' || raw === 'false') {
+                  err0.hidden = true; inp.classList.remove('invalid');
+                  opts.onChange(raw === 'true');
+                } else {
+                  err0.textContent = '布尔值只能填 true 或 false，未保存此修改。';
+                  err0.hidden = false; inp.classList.add('invalid');
+                }
+              } else {
+                var num = Number(raw);
+                if (raw !== '' && !isNaN(num)) {
+                  err0.hidden = true; inp.classList.remove('invalid');
+                  opts.onChange(num);
+                } else {
+                  err0.textContent = '这里需要填数字，未保存此修改。';
+                  err0.hidden = false; inp.classList.add('invalid');
+                }
+              }
+            });
+            var holder0 = el('div');
+            holder0.appendChild(inp);
+            holder0.appendChild(err0);
+            return holder0;
+          }
+          // object / mixed array: JSON editing with validation
+          var holder = el('div');
+          var jta = document.createElement('textarea');
+          jta.className = 'edit json-edit';
+          jta.value = JSON.stringify(value, null, 2);
+          jta.rows = Math.min(16, Math.max(4, jta.value.split('\n').length));
+          jta.setAttribute('aria-label', opts.label + '（JSON）');
+          jta.spellcheck = false;
+          var err = el('div', 'edit-error');
+          err.hidden = true;
+          jta.addEventListener('input', function () {
+            try {
+              var parsed = JSON.parse(jta.value);
+              err.hidden = true;
+              jta.classList.remove('invalid');
+              opts.onChange(parsed);
+            } catch (e) {
+              err.textContent = 'JSON 格式有误，此修改尚未保存：' + e.message;
+              err.hidden = false;
+              jta.classList.add('invalid');
+            }
+          });
+          holder.appendChild(jta);
+          holder.appendChild(err);
+          holder.appendChild(el('div', 'edit-hint', '结构化字段以 JSON 编辑，格式正确时自动保存到卡数据；改错了不会覆盖原值。'));
+          return holder;
+        }
+        function renderOverview(body, source, fields) {
+          var book = fields.character_book;
+          var entries = book && Array.isArray(book.entries) ? book.entries : [];
+          var stats = el('div', 'stats');
+          function stat(v, k) {
+            var s = el('div', 'stat');
+            s.appendChild(el('div', 'v', String(v)));
+            s.appendChild(el('div', 'k', k));
+            stats.appendChild(s);
+          }
+          stat((fields.description || '').length, '描述字数');
+          stat((fields.first_mes || '').length, '开场白字数');
+          stat(Array.isArray(fields.alternate_greetings) ? fields.alternate_greetings.length : 0, '备用开场白');
+          stat(entries.length, '世界书条目');
+          stat(Array.isArray(fields.tags) ? fields.tags.length : 0, '标签');
+          var tb = tokenBreakdown(fields);
+          var ts = el('div', 'stat');
+          var tv = el('div', 'v', fmtNum(tb.base));
+          tv.id = 'overview-token-stat';
+          ts.appendChild(tv);
+          ts.appendChild(el('div', 'k', '常驻 token 估算'));
+          stats.appendChild(ts);
+          body.appendChild(stats);
+          body.appendChild(el('p', 'edit-hint', '下面的字段可以直接改，修改会实时反映到 token 估算与导出文件；不想改了点左侧「恢复原值」。')); 
+
+          ['name', 'description', 'personality', 'scenario', 'first_mes'].forEach(function (key) {
+            var def = FIELD_DEFS.filter(function (d) { return d[0] === key; })[0];
+            body.appendChild(fieldBlock(key, def[1], fields[key]));
+          });
+          if (fields.creator_notes) {
+            body.appendChild(fieldBlock('creator_notes', '创作者备注', fields.creator_notes));
+          }
+        }
+
+        function renderFields(body, source, fields) {
+          body.appendChild(el('p', 'edit-hint', '所有字段都可直接编辑：文本用输入框，备用开场白 / 标签逐项增删，扩展等结构化字段用 JSON 编辑并校验。卡里原本没有的标准字段也可以在此补填；未知字段不改动时导出原样保留。'));
+          var seen = {};
+          FIELD_DEFS.forEach(function (def) {
+            seen[def[0]] = true;
+            var key = def[0];
+            var value = fields[key];
+            if (value == null) {
+              value = (key === 'alternate_greetings' || key === 'tags') ? [] : (key === 'extensions' ? {} : '');
+            }
+            body.appendChild(fieldBlock(key, def[1], value));
+          });
+          Object.keys(fields).forEach(function (key) {
+            if (seen[key] || key === 'character_book') return;
+            body.appendChild(fieldBlock(key, key, fields[key]));
+          });
+          // top-level keys outside data (spec etc.) — read-only, they define the card format
+          var top = source.data || {};
+          var extra = {};
+          Object.keys(top).forEach(function (key) {
+            if (key !== 'data') extra[key] = top[key];
+          });
+          if (Object.keys(extra).length && top.data) {
+            body.appendChild(fieldBlock('(top-level)', '顶层字段（spec 等，只读）', extra, { readonly: true, getValue: function () { return extra; } }));
+          }
+        }
+
+        function renderBook(body, fields) {
+          if (!fields.character_book || typeof fields.character_book !== 'object') {
+            fields.character_book = { name: '', entries: [] };
+          }
+          var book = fields.character_book;
+          if (!Array.isArray(book.entries)) book.entries = [];
+          body.appendChild(el('p', 'edit-hint', '条目可直接编辑：触发词用逗号分隔；常驻条目每轮都进上下文，触发条目只在命中时进。未显示的条目字段（如 position、depth）导出时原样保留。'));
+          body.appendChild(fieldBlock('character_book.name', '世界书名称', book.name || '', {
+            onChange: function (v) { book.name = v; },
+            getValue: function () { return book.name || ''; }
+          }));
+
+          var addBtn = el('button', 'btn btn-small', '＋ 新增条目');
+          addBtn.type = 'button';
+          addBtn.addEventListener('click', function () {
+            book.entries.push({
+              name: '新条目', keys: [], secondary_keys: [], content: '',
+              enabled: true, constant: false,
+              insertion_order: book.entries.length + 1
+            });
+            notifyEdit();
+            render();
+          });
+          body.appendChild(addBtn);
+
+          if (!book.entries.length) {
+            body.appendChild(el('p', 'field-body empty', '世界书里没有条目，点上面新增。'));
+            return;
+          }
+          book.entries.forEach(function (entry, i) {
+            if (!entry || typeof entry !== 'object') return;
+            var details = el('details', 'book-entry');
+            if (i < 3) details.open = true;
+            var summary = el('summary');
+            var titleEl = el('span', 't', entry.name || entry.comment || ('条目 ' + (i + 1)));
+            var keysEl = el('span', 'keys', '');
+            var stateEl = el('span', 'badge', '');
+            function refreshSummary() {
+              titleEl.textContent = entry.name || entry.comment || ('条目 ' + (i + 1));
+              var ks = [].concat(entry.keys || [], entry.secondary_keys || []).filter(Boolean);
+              keysEl.textContent = ks.length ? '触发词：' + ks.join(' / ') : '';
+              stateEl.textContent = entry.enabled === false ? '已禁用' : (entry.constant ? '常驻' : '触发');
+            }
+            refreshSummary();
+            summary.appendChild(titleEl);
+            summary.appendChild(keysEl);
+            summary.appendChild(stateEl);
+            details.appendChild(summary);
+
+            var grid = el('div', 'book-edit-grid');
+            function textField(labelText, initial, apply) {
+              var lab = el('label', null, labelText);
+              var inp = document.createElement('input');
+              inp.className = 'edit';
+              inp.value = initial;
+              inp.setAttribute('aria-label', labelText);
+              inp.addEventListener('input', function () { apply(inp.value); refreshSummary(); notifyEdit(); });
+              lab.appendChild(inp);
+              return lab;
+            }
+            function selectField(labelText, initial, apply) {
+              var lab = el('label', null, labelText);
+              var sel = document.createElement('select');
+              sel.className = 'edit';
+              sel.setAttribute('aria-label', labelText);
+              [['true', '是'], ['false', '否']].forEach(function (pair) {
+                var o = document.createElement('option');
+                o.value = pair[0]; o.textContent = pair[1];
+                sel.appendChild(o);
+              });
+              sel.value = initial ? 'true' : 'false';
+              sel.addEventListener('change', function () { apply(sel.value === 'true'); refreshSummary(); notifyEdit(); });
+              lab.appendChild(sel);
+              return lab;
+            }
+            grid.appendChild(textField('条目名称', entry.name || '', function (v) { entry.name = v; }));
+            grid.appendChild(textField('触发词（逗号分隔）', (entry.keys || []).join(', '), function (v) {
+              entry.keys = v.split(/[,，]/).map(function (s) { return s.trim(); }).filter(Boolean);
+            }));
+            grid.appendChild(textField('次级触发词（逗号分隔）', (entry.secondary_keys || []).join(', '), function (v) {
+              entry.secondary_keys = v.split(/[,，]/).map(function (s) { return s.trim(); }).filter(Boolean);
+            }));
+            grid.appendChild(textField('插入顺序 insertion_order', entry.insertion_order == null ? '' : String(entry.insertion_order), function (v) {
+              var n = Number(v);
+              if (v.trim() !== '' && !isNaN(n)) entry.insertion_order = n;
+            }));
+            grid.appendChild(selectField('启用', entry.enabled !== false, function (v) { entry.enabled = v; }));
+            grid.appendChild(selectField('常驻（constant）', !!entry.constant, function (v) { entry.constant = v; }));
+            details.appendChild(grid);
+
+            var contentWrap = el('div', 'book-content-wrap');
+            var contentLabel = el('label', 'book-content-label', '内容 content');
+            var cta = document.createElement('textarea');
+            cta.className = 'edit';
+            cta.value = entry.content || '';
+            cta.rows = autoRows(cta.value);
+            cta.setAttribute('aria-label', '条目内容');
+            cta.addEventListener('input', function () { entry.content = cta.value; notifyEdit(); });
+            contentLabel.appendChild(cta);
+            contentWrap.appendChild(contentLabel);
+            var delBtn = el('button', 'btn btn-small btn-danger', '删除此条目');
+            delBtn.type = 'button';
+            delBtn.addEventListener('click', function () {
+              book.entries.splice(i, 1);
+              notifyEdit();
+              render();
+            });
+            contentWrap.appendChild(delBtn);
+            details.appendChild(contentWrap);
+            body.appendChild(details);
+          });
+        }
+
+        function renderToken(body, fields) {
+          var tb = tokenBreakdown(fields);
+          body.appendChild(el('p', 'edit-hint', '本地粗略估算口径：中文 / 日文 / 韩文约 0.8 token 每字，英文与符号约 4 字符 1 token，空白少量计入。不是任何模型的官方 tokenizer，实际值随模型不同可能差 ±30%，请以酒馆内统计为准。创作者备注、标签、作者、版本与扩展等不进上下文的字段不计入。编辑字段后回到本页即按新内容计算，左侧摘要实时更新。'));
+          var totals = el('div', 'token-total');
+          [['常驻合计（每轮大致占用）', tb.base], ['上限合计（含世界书全部触发）', tb.ceiling]].forEach(function (pair) {
+            var s = el('div', 'stat');
+            s.appendChild(el('div', 'v', '≈ ' + fmtNum(pair[1])));
+            s.appendChild(el('div', 'k', pair[0] + ' · tokens'));
+            totals.appendChild(s);
+          });
+          body.appendChild(totals);
+          var maxTokens = Math.max.apply(null, tb.rows.map(function (r) { return r.tokens; }).concat([1]));
+          var rowsEl = el('div', 'token-rows');
+          tb.rows.forEach(function (r) {
+            var row = el('div', 'token-row');
+            var head = el('div', 'tr-head');
+            head.appendChild(el('span', 'tr-label', r.label));
+            head.appendChild(el('span', 'tr-detail', r.detail));
+            var val = el('span', 'tr-val');
+            val.appendChild(document.createTextNode('≈ ' + fmtNum(r.tokens) + ' '));
+            val.appendChild(el('small', null, 'tokens · ' + fmtNum(r.chars) + ' 字'));
+            head.appendChild(val);
+            row.appendChild(head);
+            var bar = el('div', 'token-bar');
+            var fill = document.createElement('i');
+            fill.style.width = Math.round(r.tokens / maxTokens * 100) + '%';
+            bar.appendChild(fill);
+            row.appendChild(bar);
+            rowsEl.appendChild(row);
+          });
+          body.appendChild(rowsEl);
+          body.appendChild(el('p', 'edit-hint', '怎么读：常驻合计是每轮对话大致都要付出的固定开销；备用开场白只会选用一条，所以不叠加进合计；世界书触发条目平时只进命中的几条，上限合计是全部命中时的最坏情况。'));
+        }
+
+
+        function renderJson(body, source) {
+          var pretty = JSON.stringify(source.data, null, 2);
+          var tools = el('div', 'json-tools');
+          var search = document.createElement('input');
+          search.type = 'search';
+          search.placeholder = '在 JSON 里搜索…';
+          search.setAttribute('aria-label', '在 JSON 里搜索');
+          var hit = el('span', 'hit', pretty.split('\n').length + ' 行 · ' + fmtBytes(new Blob([pretty]).size));
+          var copyBtn = el('button', 'btn btn-small', '复制');
+          copyBtn.type = 'button';
+          copyBtn.addEventListener('click', function () { copyText(pretty, '完整 JSON'); });
+          tools.appendChild(search);
+          tools.appendChild(copyBtn);
+          tools.appendChild(hit);
+          body.appendChild(tools);
+
+          var pre = el('pre', 'json', pretty);
+          body.appendChild(pre);
+
+          search.addEventListener('input', function () {
+            var q = search.value.trim();
+            if (!q) {
+              pre.textContent = pretty;
+              hit.textContent = pretty.split('\n').length + ' 行';
+              return;
+            }
+            var lines = pretty.split('\n').filter(function (line) {
+              return line.toLowerCase().indexOf(q.toLowerCase()) >= 0;
+            });
+            pre.textContent = lines.length ? lines.join('\n') : '（没有匹配的行）';
+            hit.textContent = '匹配 ' + lines.length + ' 行';
+          });
+        }
+
+        function renderChunks(body) {
+          if (!state.chunks.length) {
+            body.appendChild(el('p', 'field-body empty', '这张 PNG 不带任何 tEXt / iTXt / zTXt 文本块。'));
+            return;
+          }
+          var usedKeywords = {};
+          state.sources.forEach(function (s) { usedKeywords[s.keyword] = true; });
+          state.chunks.forEach(function (c) {
+            var row = el('div', 'chunk-row');
+            var head = el('div', 'chunk-head');
+            head.appendChild(el('span', 'kw', c.keyword || '（无关键字）'));
+            head.appendChild(el('span', 'badge', c.type));
+            head.appendChild(el('span', 'badge', fmtBytes(c.byteLength)));
+            if (usedKeywords[c.keyword]) head.appendChild(el('span', 'badge used', '角色数据'));
+            if (c.value) {
+              head.appendChild(el('span', 'spacer'));
+              var btn = el('button', 'btn btn-small', '复制内容');
+              btn.type = 'button';
+              btn.addEventListener('click', function () { copyText(c.value, '文本块「' + c.keyword + '」'); });
+              head.appendChild(btn);
+            }
+            row.appendChild(head);
+            var preview = c.value == null
+              ? '（压缩内容，此浏览器无法解压）'
+              : (c.value.length > 300 ? c.value.slice(0, 300) + ' …（共 ' + c.value.length + ' 字符）' : c.value);
+            row.appendChild(el('div', 'chunk-preview', preview));
+            body.appendChild(row);
+          });
+        }
+
+        /* ================= download / export / copy ================= */
+
+        function currentJson() {
+          var source = activeSource();
+          return source ? JSON.stringify(source.data, null, 2) : null;
+        }
+
+        function exportBaseName() {
+          var source = activeSource();
+          var fields = cardFields(source);
+          var base = (fields.name || 'character').replace(/[\\/:*?"<>|]/g, '_').trim() || 'character';
+          return base + (isDirty(source) ? '-修改版' : '');
+        }
+
+        function downloadBlob(blob, filename) {
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        }
+
+        $('download-btn').addEventListener('click', function () {
+          var json = currentJson();
+          if (!json) return;
+          var name = exportBaseName() + '.json';
+          downloadBlob(new Blob([json], { type: 'application/json' }), name);
+          toast('已下载 ' + name + (isDirty() ? '（含你的修改）' : ''));
+        });
+
+        $('copy-json-btn').addEventListener('click', function () {
+          var json = currentJson();
+          if (json) copyText(json, '完整 JSON');
+        });
+
+        $('restore-btn').addEventListener('click', function () {
+          var source = activeSource();
+          if (!source || !isDirty(source)) return;
+          source.data = deepClone(source.original);
+          render();
+          toast('已恢复原值，全部修改已撤销');
+        });
+
+        // Build the text chunks to write. V3 cards dual-write ccv3 (full V3)
+        // plus a chara V2-compat copy, like SillyTavern itself exports;
+        // V1/V2 write chara only. Unknown fields ride along untouched
+        // because we serialize the whole (edited) data object.
+        function exportChunks(source) {
+          var data = source.data || {};
+          var hadCcv3 = state.chunks.some(function (c) { return (c.keyword || '').toLowerCase() === 'ccv3'; });
+          var isV3 = hadCcv3 || source.keyword.toLowerCase() === 'ccv3' ||
+            (typeof data.spec === 'string' && data.spec.indexOf('v3') >= 0);
+          function chunk(keyword, obj) {
+            return { keyword: keyword, base64: utf8ToBase64(JSON.stringify(obj)) };
+          }
+          if (!isV3) return [chunk('chara', data)];
+          var inner = (data.data && typeof data.data === 'object') ? data.data : data;
+          var v3 = deepClone(data);
+          if (!v3.data || typeof v3.data !== 'object') v3 = { data: deepClone(inner) };
+          v3.spec = 'chara_card_v3';
+          if (!v3.spec_version) v3.spec_version = '3.0';
+          var v2 = deepClone(v3);
+          v2.spec = 'chara_card_v2';
+          v2.spec_version = '2.0';
+          return [chunk('ccv3', v3), chunk('chara', v2)];
+        }
+
+        function makeTextChunk(keyword, base64) {
+          var payload = new TextEncoder().encode(keyword + '\0' + base64);
+          var chunk = new Uint8Array(12 + payload.length);
+          var view = new DataView(chunk.buffer);
+          view.setUint32(0, payload.length);
+          chunk.set(new TextEncoder().encode('tEXt'), 4);
+          chunk.set(payload, 8);
+          view.setUint32(8 + payload.length, crc32(chunk.subarray(4, 8 + payload.length)));
+          return chunk;
+        }
+
+        // Rebuild the PNG: keep every original chunk byte-for-byte except the
+        // old chara/ccv3 text chunks, then insert the new card chunks
+        // before IEND. Image data and other text chunks are untouched.
+        function buildPngWithCard(pngBytes, newChunks) {
+          var view = new DataView(pngBytes.buffer, pngBytes.byteOffset, pngBytes.byteLength);
+          var parts = [pngBytes.subarray(0, 8)];
+          var offset = 8;
+          var inserted = false;
+          while (offset + 12 <= pngBytes.length) {
+            var length = view.getUint32(offset);
+            var type = latin1(pngBytes.subarray(offset + 4, offset + 8));
+            var chunkEnd = Math.min(offset + 12 + length, pngBytes.length);
+            var isCardText = false;
+            if (type === 'tEXt' || type === 'zTXt' || type === 'iTXt') {
+              var nul = splitAtNull(pngBytes.subarray(offset + 8, chunkEnd - 4), 0);
+              if (nul > 0) {
+                var kw = latin1(pngBytes.subarray(offset + 8, offset + 8 + nul)).toLowerCase();
+                isCardText = kw === 'chara' || kw === 'ccv3';
+              }
+            }
+            if (type === 'IEND' && !inserted) {
+              newChunks.forEach(function (c) { parts.push(makeTextChunk(c.keyword, c.base64)); });
+              inserted = true;
+            }
+            if (!isCardText) parts.push(pngBytes.subarray(offset, chunkEnd));
+            if (type === 'IEND') break;
+            offset = chunkEnd;
+          }
+          if (!inserted) {
+            newChunks.forEach(function (c) { parts.push(makeTextChunk(c.keyword, c.base64)); });
+          }
+          var total = parts.reduce(function (n, p) { return n + p.length; }, 0);
+          var out = new Uint8Array(total);
+          var pos = 0;
+          parts.forEach(function (p) { out.set(p, pos); pos += p.length; });
+          return out;
+        }
+
+        $('export-png-btn').addEventListener('click', function () {
+          var source = activeSource();
+          if (!source) return;
+          if (!state.pngBytes) {
+            toast('当前打开的是 JSON 文件，没有原图可写回，请下载 JSON');
+            return;
+          }
+          try {
+            var chunks = exportChunks(source);
+            var png = buildPngWithCard(state.pngBytes, chunks);
+            var name = exportBaseName() + '.png';
+            downloadBlob(new Blob([png], { type: 'image/png' }), name);
+            toast('已导出 ' + name + '（写入 ' + chunks.map(function (c) { return c.keyword; }).join(' + ') + '，原图与其它文本块保留）');
+          } catch (e) {
+            toast('导出 PNG 失败：' + (e && e.message ? e.message : '未知错误'));
+          }
+        });
+
+
+        /* ================= sample card ================= */
+
+        var CRC_TABLE = null;
+        function crc32(bytes) {
+          if (!CRC_TABLE) {
+            CRC_TABLE = [];
+            for (var n = 0; n < 256; n++) {
+              var c = n;
+              for (var k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+              CRC_TABLE[n] = c >>> 0;
+            }
+          }
+          var crc = 0xffffffff;
+          for (var i = 0; i < bytes.length; i++) {
+            crc = CRC_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+          }
+          return (crc ^ 0xffffffff) >>> 0;
+        }
+
+        function utf8ToBase64(text) {
+          var bytes = new TextEncoder().encode(text);
+          var bin = '';
+          for (var i = 0; i < bytes.length; i += 8192) {
+            bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+          }
+          return btoa(bin);
+        }
+
+        function makeSampleCard() {
+          var card = {
+            spec: 'chara_card_v2',
+            spec_version: '2.0',
+            data: {
+              name: '示例角色 · 林晚',
+              description: '这是工具内置的示例卡，用来演示解析效果。林晚是临江小城里一家旧书店的守夜人，记得每一本被借走又归还的书，也记得借书人当时说过的话。',
+              personality: '温和、慢热、记性极好；说话轻声细语，偶尔冒出一句冷幽默。',
+              scenario: '深夜十一点，旧书店打烊前最后一刻，雨敲着玻璃门。',
+              first_mes: '*她从书架后探出头，手里还捏着一张借书卡*「这么晚了……是来还书，还是来躲雨的？」',
+              mes_example: '<START>\n{{user}}: 你怎么记得我借过什么？\n{{char}}: *她翻开登记簿，指尖停在某一行*「三年前，春天，你借走《山海经》的时候说，读完要去看看真正的海。」',
+              creator_notes: '示例卡，由「酒馆角色卡解析」在浏览器本地生成，没有经过任何服务器。',
+              system_prompt: '',
+              post_history_instructions: '',
+              alternate_greetings: [
+                '*门铃轻响，她抬起头*「欢迎光临。今晚想找一本什么样的书？」',
+                '「嘘——」*她竖起一根手指*「二楼有位客人在梦里读诗，别吵醒他。」'
+              ],
+              tags: ['示例', '治愈', '书店'],
+              creator: '酒馆角色卡解析',
+              character_version: '1.0',
+              extensions: { talkativeness: 0.6 },
+              character_book: {
+                name: '旧书店设定集',
+                entries: [
+                  {
+                    name: '临江旧书店', comment: '地点',
+                    keys: ['书店', '旧书店'], secondary_keys: [],
+                    content: '临江旧书店开在老街尽头，只在傍晚六点到午夜营业。店里的书可以借，但必须留下一句话作为押金。',
+                    enabled: true, constant: false, insertion_order: 1
+                  },
+                  {
+                    name: '借书卡', comment: '道具',
+                    keys: ['借书卡', '登记簿'], secondary_keys: [],
+                    content: '每一张借书卡背面都记着借书人当时说的话。林晚从不主动提起，除非对方先想起来。',
+                    enabled: true, constant: false, insertion_order: 2
+                  }
+                ]
+              }
+            }
+          };
+
+          var canvas = document.createElement('canvas');
+          canvas.width = 480; canvas.height = 672;
+          var ctx = canvas.getContext('2d');
+          var grad = ctx.createLinearGradient(0, 0, 480, 672);
+          grad.addColorStop(0, '#2b2135');
+          grad.addColorStop(0.6, '#5b3a4a');
+          grad.addColorStop(1, '#b07a2e');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 480, 672);
+          ctx.strokeStyle = 'rgba(255,235,200,.75)';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(26, 26, 428, 620);
+          ctx.lineWidth = 1;
+          ctx.strokeRect(38, 38, 404, 596);
+          // crescent moon
+          ctx.fillStyle = '#f3d9a4';
+          ctx.beginPath(); ctx.arc(240, 220, 72, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#3a2a42';
+          ctx.beginPath(); ctx.arc(272, 196, 62, 0, Math.PI * 2); ctx.fill();
+          // stars
+          ctx.fillStyle = 'rgba(255,240,210,.9)';
+          [[110, 120], [368, 140], [140, 330], [350, 320], [240, 96]].forEach(function (p) {
+            ctx.beginPath(); ctx.arc(p[0], p[1], 3.2, 0, Math.PI * 2); ctx.fill();
+          });
+          ctx.fillStyle = '#fdf3e0';
+          ctx.textAlign = 'center';
+          ctx.font = '900 54px "Songti SC","SimSun",serif';
+          ctx.fillText('林 晚', 240, 452);
+          ctx.font = '400 21px "PingFang SC","Microsoft YaHei",sans-serif';
+          ctx.fillStyle = 'rgba(253,243,224,.85)';
+          ctx.fillText('旧书店的守夜人', 240, 496);
+          ctx.font = '600 16px ui-monospace,monospace';
+          ctx.fillStyle = 'rgba(253,243,224,.6)';
+          ctx.fillText('SAMPLE CARD', 240, 588);
+
+          canvas.toBlob(function (blob) {
+            if (!blob) { toast('示例卡生成失败'); return; }
+            blob.arrayBuffer().then(function (buffer) {
+              var png = new Uint8Array(buffer);
+              var payload = new TextEncoder().encode('chara\0' + utf8ToBase64(JSON.stringify(card)));
+              var chunk = new Uint8Array(12 + payload.length);
+              var view = new DataView(chunk.buffer);
+              view.setUint32(0, payload.length);
+              chunk.set(new TextEncoder().encode('tEXt'), 4);
+              chunk.set(payload, 8);
+              view.setUint32(8 + payload.length, crc32(chunk.subarray(4, 8 + payload.length)));
+              // insert before IEND (last 12 bytes)
+              var out = new Uint8Array(png.length + chunk.length);
+              out.set(png.subarray(0, png.length - 12), 0);
+              out.set(chunk, png.length - 12);
+              out.set(png.subarray(png.length - 12), png.length - 12 + chunk.length);
+              processFile(new File([out], '示例角色卡-林晚.png', { type: 'image/png' }));
+            });
+          }, 'image/png');
+        }
+
+        /* ================= events ================= */
+
+        $('pick-btn').addEventListener('click', function () { fileInput.click(); });
+        $('again-btn').addEventListener('click', function () { fileInput.click(); });
+        $('sample-btn').addEventListener('click', makeSampleCard);
+        $('clear-btn').addEventListener('click', clearAll);
+        fileInput.addEventListener('change', function () {
+          if (fileInput.files && fileInput.files[0]) processFile(fileInput.files[0]);
+          fileInput.value = '';
+        });
+
+        var dragDepth = 0;
+        document.addEventListener('dragenter', function (e) {
+          e.preventDefault();
+          dragDepth++;
+          dragOverlay.classList.add('show');
+          dropzone.classList.add('dragging');
+        });
+        document.addEventListener('dragleave', function (e) {
+          e.preventDefault();
+          dragDepth = Math.max(0, dragDepth - 1);
+          if (!dragDepth) {
+            dragOverlay.classList.remove('show');
+            dropzone.classList.remove('dragging');
+          }
+        });
+        document.addEventListener('dragover', function (e) { e.preventDefault(); });
+        document.addEventListener('drop', function (e) {
+          e.preventDefault();
+          dragDepth = 0;
+          dragOverlay.classList.remove('show');
+          dropzone.classList.remove('dragging');
+          var files = e.dataTransfer && e.dataTransfer.files;
+          if (files && files[0]) processFile(files[0]);
+        });
+
+        document.addEventListener('paste', function (e) {
+          var items = e.clipboardData && e.clipboardData.items;
+          if (!items) return;
+          for (var i = 0; i < items.length; i++) {
+            if (items[i].kind === 'file') {
+              var f = items[i].getAsFile();
+              if (f) { processFile(f); return; }
+            }
+          }
+        });
+      })();
+    </script>
+  <script data-goatcounter="https://m8899.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
