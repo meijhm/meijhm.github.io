@@ -15,14 +15,7 @@
   .bar button{cursor:pointer;border:1px solid var(--line);background:var(--head);color:var(--fg);border-radius:6px;padding:4px 12px;font-size:13px}
   .summary{font-weight:600;color:var(--fg)}
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  @media (max-width:760px){
-    /* 手机也保持左右双列对比，不上下堆叠；靠压缩字号/隐藏次要字段塞下 */
-    .wrap{padding:8px 6px} h1{font-size:16px} .bar{font-size:12px;gap:6px}
-    .cols{gap:6px} .col h2{font-size:13px;padding:7px 8px} .col h2 small{display:none}
-    .row{grid-template-columns:20px 1fr auto;gap:5px;padding:4px 6px;font-size:12px}
-    .nm{font-size:12px} .cd{display:none} .tags{display:none} .chg{display:none} .price{display:none}
-    .badge{font-size:10px} .pct{font-size:12px}
-  }
+
   .col{border:1px solid var(--line);border-radius:8px;overflow:hidden}
   .col h2{font-size:15px;margin:0;padding:9px 12px;background:var(--head);position:sticky;top:0;z-index:1}
   .col h2 small{color:var(--muted);font-weight:400;font-size:12px}
@@ -33,7 +26,7 @@
   .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .cd{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
   .tags{margin-top:1px;display:flex;gap:4px;flex-wrap:wrap}
-  .chip{background:var(--chip);color:var(--chipfg);border-radius:8px;padding:0 6px;font-size:11px;line-height:17px}
+  .chip{background:var(--chip);color:var(--chipfg);border-radius:8px;padding:0 6px;font-size:11px;line-height:17px;white-space:nowrap}
   .badge{color:var(--badge);font-size:11px;font-weight:700;white-space:nowrap}
   .pct{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;text-align:right}
   .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--muted)}
@@ -42,6 +35,18 @@
   .state{padding:22px 12px;color:var(--muted);text-align:center}
   .state button{margin-top:8px;cursor:pointer;border:1px solid var(--line);background:var(--head);color:var(--fg);border-radius:6px;padding:4px 14px}
   footer{color:var(--muted);font-size:12px;margin:16px 0 8px;line-height:1.7}
+  @media (max-width:760px){
+    /* 手机保持左右双列；标签保留但缩小成单行小字，不撑高行 */
+    .wrap{padding:8px 6px} h1{font-size:16px} .bar{font-size:12px;gap:6px}
+    .cols{gap:6px} .col h2{font-size:13px;padding:7px 8px} .col h2 small{display:none}
+    .row{grid-template-columns:20px minmax(0,1fr) auto;gap:5px;padding:5px 6px;font-size:12px;align-items:start}
+    .rk{padding-top:1px} .nm{font-size:13px} .cd{display:none} .chg{display:none} .price{display:none}
+    .badge{display:block;font-size:10px;line-height:1.5}
+    .tags{flex-wrap:nowrap;overflow:hidden;margin-top:2px}
+    .chip{font-size:10px;line-height:15px;padding:0 4px;white-space:nowrap;border-radius:6px}
+    .tags .chip:nth-child(n+3){display:none}
+    .pct{font-size:12px;padding-top:1px}
+  }
 </style>
 </head>
 <body>
