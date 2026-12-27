@@ -143,7 +143,7 @@ function render(){
     var tags = s.pop ? '<span class="chip pop"><span class="chip-in">' + esc(s.pop) + '</span></span>' : "";
     var conc = s.concepts.map(function(t){ return '<span class="chip"><span class="chip-in">' + esc(t) + '</span></span>'; }).join("");
     if (conc) tags += '<span class="concepts"><span class="concepts-inner">' + conc + '</span></span>';
-    return rowHTML(s, emRank[s.code], "东财", tags ? '<span class="tags"><span class="tags-inner">' + tags + '<span class="dup" aria-hidden="true">' + tags + '</span></span></span>' : "");
+    return rowHTML(s, emRank[s.code], "东财", tags ? '<span class="tags"><span class="tags-inner">' + tags + '</span></span>' : "");
   }).join("");
   if (em) document.getElementById("em").innerHTML = em.map(function(s){
     var info = state.emInfo[s.code] || {};
