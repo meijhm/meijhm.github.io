@@ -86,7 +86,15 @@ function load(){
   var box = document.getElementById("list");
   box.style.opacity = "0.45";
   fetch(API + "/hot_history?date=" + date + "&hour=" + hour + "&type=" + type)
-    .then(function(r){ return r.json(); })
+    .then(function(r){ if (!r.ok) throw new Error("primary " + r.status); return r.json(); })
+    .catch(function(){
+      return fetch("https://m8899.dpdns.org/hot-history-data/" + date + ".json")
+        .then(function(r){ if (!r.ok) throw new Error("backup " + r.status); return r.json(); })
+        .then(function(d){
+          return { items: type === "day" ? d.day : (d.hour || {})[hour],
+                   hours_available: Object.keys(d.hour || {}).sort() };
+        });
+    })
     .then(function(d){
       box.style.opacity = "";
       var sel = document.getElementById("hour");
