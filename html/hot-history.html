@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="同花顺热榜历史存档：按日期和小时查看前80名与热度值，仅供学习参考">
+<title>同花顺热榜 · 历史存档</title>
+<style>
+  :root{--bg:#fff;--fg:#1a1a1a;--muted:#777;--line:#e5e5e5;--head:#f7f7f7;--badge:#b8860b;--up:#d92d20;--down:#12805c;--chip:#eef2ff;--chipfg:#3b4a8f}
+  @media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#e8e8e8;--muted:#999;--line:#2c2c2c;--head:#1e1e1e;--badge:#e0aa3e;--up:#ff6b5e;--down:#2fbf8f;--chip:#232a45;--chipfg:#a9b8f5}}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:14px}
+  h1{font-size:20px;margin:4px 0 8px}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:13px;margin-bottom:10px}
+  .bar input,.bar select{border:1px solid var(--line);background:var(--head);color:var(--fg);border-radius:6px;padding:4px 8px;font-size:13px}
+  .bar a{color:var(--badge);text-decoration:none}
+  .ths-tabs{display:inline-flex}
+  .ths-tab{cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:12px;padding:3px 10px}
+  .ths-tab:first-child{border-radius:6px 0 0 6px}.ths-tab:last-child{border-radius:0 6px 6px 0;border-left:none}
+  .ths-tab.on{background:var(--badge);border-color:var(--badge);color:#fff;font-weight:700}
+  .col{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .row{display:grid;grid-template-columns:34px 1fr auto auto;gap:8px;align-items:center;padding:5px 12px;border-top:1px solid var(--line)}
+  .row:first-child{border-top:none}
+  .rk{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+  .rk.top{color:var(--badge)}
+  .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cd{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+  .tags{margin-top:1px;display:flex;gap:4px;flex-wrap:wrap}
+  .chip{background:var(--chip);color:var(--chipfg);border-radius:8px;padding:0 6px;font-size:11px;line-height:17px;white-space:nowrap}
+  .pct{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;text-align:right}
+  .pctcell{display:flex;flex-direction:column;align-items:flex-end;line-height:1.35}
+  .heat{color:var(--muted);font-size:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--muted)}
+  .chg{color:var(--muted);font-size:12px;white-space:nowrap;text-align:right;min-width:44px;font-variant-numeric:tabular-nums}
+  .state{padding:22px 12px;color:var(--muted);text-align:center}
+  footer{color:var(--muted);font-size:12px;margin:16px 0 8px;line-height:1.7}
+  @media (max-width:760px){
+    .wrap{padding:8px 6px} h1{font-size:16px} .bar{font-size:12px;gap:6px}
+    .row{grid-template-columns:22px minmax(0,1fr) auto;gap:4px;padding:5px 6px;font-size:12px}
+    .cd{display:none} .chg{display:none} .nm{font-size:12px}
+    .chip{font-size:10px;line-height:15px;padding:0 4px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>同花顺热榜 · 历史存档</h1>
+  <div class="bar">
+    <span class="ths-tabs"><button type="button" class="ths-tab on" data-type="hour">小时榜</button><button type="button" class="ths-tab" data-type="day">日榜</button></span>
+    <input type="date" id="date">
+    <select id="hour"></select>
+    <span id="info">加载中…</span>
+    <a href="hot-rank.html">← 返回实时对比</a>
+  </div>
+  <div class="col" id="list"><div class="state">加载中…</div></div>
+  <footer>
+    每小时整点存档同花顺热榜前80名（含热度值），自 2026-12-28 起。数据来自同花顺公开接口，仅供学习参考，不构成投资建议；存档为整点快照，与实时榜单可能有出入。
+  </footer>
+</div>
+<script>
+"use strict";
+var API = "https://zo8os358-flask-probe-test.apps-1.websson.cloud";
+var type = "hour";
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function fmtPct(v, heat){
+  var pct;
+  if (v == null || v === "" || isNaN(+v)) pct = '<span class="pct flat">—</span>';
+  else { var n = +v, cls = n > 0 ? "up" : (n < 0 ? "down" : "flat"), sign = n > 0 ? "+" : "";
+    pct = '<span class="pct ' + cls + '">' + sign + n.toFixed(2) + '%</span>'; }
+  if (heat == null || heat === "" || isNaN(+heat)) return pct;
+  var h = +heat >= 10000 ? (+heat/10000).toFixed(1) + "万" : Math.round(+heat);
+  return '<span class="pctcell">' + pct + '<span class="heat">热度 ' + h + '</span></span>';
+}
+function fmtChg(v){ if (v == null || v === "" || isNaN(+v) || +v === 0) return '<span class="chg">—</span>';
+  var n = +v; return '<span class="chg">' + (n > 0 ? "▲" + n : "▼" + (-n)) + '</span>'; }
+function bjNow(){
+  var p = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hour12: false }).formatToParts(new Date());
+  var o = {}; p.forEach(function(x){ o[x.type] = x.value; });
+  return { date: o.year + "-" + o.month + "-" + o.day, hour: ("0" + (+o.hour % 24)).slice(-2) };
+}
+function load(){
+  var date = document.getElementById("date").value;
+  var hour = type === "day" ? "15" : document.getElementById("hour").value;
+  document.getElementById("hour").style.display = type === "day" ? "none" : "";
+  if (!date || !hour) return;
+  var box = document.getElementById("list");
+  box.style.opacity = "0.45";
+  fetch(API + "/hot_history?date=" + date + "&hour=" + hour + "&type=" + type)
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      box.style.opacity = "";
+      var sel = document.getElementById("hour");
+      var cur = sel.value;
+      sel.innerHTML = (d.hours_available || []).map(function(h){
+        return '<option value="' + h + '"' + (h === cur ? " selected" : "") + '>' + h + ':00</option>';
+      }).join("") || '<option value="">无存档</option>';
+      if (!d.items){
+        document.getElementById("info").textContent = date + " " + hour + ":00 无存档";
+        box.innerHTML = '<div class="state">这个时间点没有存档（存档自 2026-12-28 起，每小时整点一份）</div>';
+        return;
+      }
+      document.getElementById("info").textContent = date + " " + hour + ":00 · " + (type === "hour" ? "小时榜" : "日榜") + " · 前" + d.items.length;
+      box.innerHTML = d.items.map(function(s){
+        var tags = s.pop ? '<span class="chip">' + esc(s.pop) + '</span>' : "";
+        tags += (s.concepts || []).map(function(t){ return '<span class="chip">' + esc(t) + '</span>'; }).join("");
+        return '<div class="row"><span class="rk' + (s.rank <= 3 ? " top" : "") + '">' + esc(s.rank) + '</span>' +
+          '<span><span class="nm">' + esc(s.name || s.code) + '</span> <span class="cd">' + esc(s.code) + '</span>' +
+          (tags ? '<span class="tags">' + tags + '</span>' : "") + '</span>' +
+          fmtPct(s.pct, s.heat) + fmtChg(s.chg) + '</div>';
+      }).join("");
+    })
+    .catch(function(e){
+      box.style.opacity = "";
+      box.innerHTML = '<div class="state">加载失败（' + esc(e.message) + '）</div>';
+    });
+}
+var now = bjNow();
+document.getElementById("date").value = now.date;
+document.getElementById("hour").innerHTML = '<option value="' + now.hour + '">' + now.hour + ':00</option>';
+document.querySelectorAll(".ths-tab").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    if (type === btn.dataset.type) return;
+    type = btn.dataset.type;
+    document.querySelectorAll(".ths-tab").forEach(function(b){ b.classList.toggle("on", b === btn); });
+    requestAnimationFrame(function(){ requestAnimationFrame(load); });
+  });
+});
+document.getElementById("date").addEventListener("change", load);
+document.getElementById("hour").addEventListener("change", load);
+load();
+</script>
+<script data-goatcounter="https://m8899.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
