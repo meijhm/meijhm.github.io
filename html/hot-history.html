@@ -103,11 +103,13 @@ function load(){
         return '<option value="' + h + '"' + (h === cur ? " selected" : "") + '>' + h + ':00</option>';
       }).join("") || '<option value="">无存档</option>';
       if (!d.items){
-        document.getElementById("info").textContent = date + " " + hour + ":00 无存档";
-        box.innerHTML = '<div class="state">这个时间点没有存档（存档自 2026-12-28 起，每小时整点一份）</div>';
+        document.getElementById("info").textContent = date + (type === "day" ? " 日榜" : " " + hour + ":00") + " 无存档";
+        box.innerHTML = '<div class="state">' + (type === "day"
+          ? "这一天还没有日榜存档（日榜每天 09:10 存一份，自 2026-12-28 起）"
+          : "这个时间点没有存档（小时榜每小时整点一份，自 2026-12-28 起）") + '</div>';
         return;
       }
-      document.getElementById("info").textContent = date + " " + hour + ":00 · " + (type === "hour" ? "小时榜" : "日榜") + " · 前" + d.items.length;
+      document.getElementById("info").textContent = date + (type === "day" ? " 09:10 · 日榜" : " " + hour + ":00 · 小时榜") + " · 前" + d.items.length;
       box.innerHTML = d.items.map(function(s){
         var tags = s.pop ? '<span class="chip">' + esc(s.pop) + '</span>' : "";
         tags += (s.concepts || []).map(function(t){ return '<span class="chip">' + esc(t) + '</span>'; }).join("");
