@@ -19,6 +19,10 @@
   .col{border:1px solid var(--line);border-radius:8px;overflow:hidden}
   .col h2{font-size:15px;margin:0;padding:9px 12px;background:var(--head);position:sticky;top:0;z-index:1}
   .col h2 small{color:var(--muted);font-weight:400;font-size:12px}
+  .ths-tabs{display:inline-flex;gap:0;vertical-align:1px;margin-left:2px}
+  .ths-tab{cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:11px;padding:1px 7px;line-height:1.6}
+  .ths-tab:first-child{border-radius:6px 0 0 6px}.ths-tab:last-child{border-radius:0 6px 6px 0;border-left:none}
+  .ths-tab.on{background:var(--badge);border-color:var(--badge);color:#fff;font-weight:700}
   .row{display:grid;grid-template-columns:34px 1fr auto auto;gap:8px;align-items:center;padding:5px 12px;border-top:1px solid var(--line)}
   .row.hl{background:var(--hl)}
   .rk{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
@@ -63,10 +67,10 @@
     <span id="updated"></span>
     <button id="refresh" type="button">刷新</button>
     <label><input type="checkbox" id="auto" checked> 交易时段每60秒自动刷新</label>
-    <span>口径不同：同花顺为小时热度榜，东财为股吧人气榜，名次不可直接等同；黄色行=两边都上榜</span>
+    <span>口径不同：同花顺为热度榜（可切换小时/日），东财为股吧人气榜，名次不可直接等同；黄色行=两边都上榜</span>
   </div>
   <div class="cols">
-    <section class="col"><h2>同花顺热榜 <small>小时榜 · 左</small></h2><div id="ths"><div class="state">加载中…</div></div></section>
+    <section class="col"><h2>同花顺热榜 <span class="ths-tabs"><button type="button" class="ths-tab on" data-type="hour">小时榜</button><button type="button" class="ths-tab" data-type="day">日榜</button></span> <small>· 左</small></h2><div id="ths"><div class="state">加载中…</div></div></section>
     <section class="col"><h2>东方财富人气榜 <small>股吧人气 · 右</small></h2><div id="em"><div class="state">加载中…</div></div></section>
   </div>
   <footer>
@@ -76,7 +80,7 @@
 <script>
 "use strict";
 var TOPN = 80;
-var state = { ths: null, em: null, emInfo: {}, timer: null };
+var state = { ths: null, em: null, emInfo: {}, timer: null, thsType: "hour" };
 
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function fmtPct(v){ if (v == null || v === "" || isNaN(+v)) return '<span class="pct flat">—</span>';
@@ -87,7 +91,7 @@ function fmtChg(v){ if (v == null || v === "" || isNaN(+v) || +v === 0) return '
 function uuid(){ return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function(c){ var r = Math.random()*16|0; return (c === "x" ? r : (r&0x3|0x8)).toString(16); }); }
 
 function fetchTHS(){
-  return fetch("https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/stock?stock_type=a&type=hour&list_type=normal")
+  return fetch("https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/stock?stock_type=a&type=" + state.thsType + "&list_type=normal")
     .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function(d){
       var list = (d && d.data && d.data.stock_list) || [];
@@ -197,6 +201,14 @@ function schedule(){
   if (document.getElementById("auto").checked && inTradingHours())
     state.timer = setTimeout(loadAll, 60000);
 }
+document.querySelectorAll(".ths-tab").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    if (state.thsType === btn.dataset.type) return;
+    state.thsType = btn.dataset.type;
+    document.querySelectorAll(".ths-tab").forEach(function(b){ b.classList.toggle("on", b === btn); });
+    loadAll();
+  });
+});
 document.getElementById("refresh").addEventListener("click", loadAll);
 document.getElementById("auto").addEventListener("change", schedule);
 loadAll();
