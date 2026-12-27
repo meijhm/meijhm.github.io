@@ -207,9 +207,12 @@ function inTradingHours(){
 }
 function schedule(){
   clearTimeout(state.timer);
-  if (document.getElementById("auto").checked && inTradingHours())
-    state.timer = setTimeout(loadAll, 60000);
+  if (document.getElementById("auto").checked && inTradingHours() && !document.hidden)
+    state.timer = setTimeout(loadAll, 60000 + Math.random() * 5000);
 }
+document.addEventListener("visibilitychange", function(){
+  if (document.hidden) clearTimeout(state.timer); else schedule();
+});
 document.querySelectorAll(".ths-tab").forEach(function(btn){
   btn.addEventListener("click", function(){
     if (state.thsType === btn.dataset.type) return;

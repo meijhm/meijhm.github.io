@@ -91,7 +91,15 @@ function bjNow(){
   var o={};p.forEach(function(x){o[x.type]=x.value;});
   return{date:o.year+"-"+o.month+"-"+o.day,hour:("0"+(+o.hour%24)).slice(-2)};
 }
+function inTradingHours(){
+  var p=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Shanghai",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  var o={};p.forEach(function(x){o[x.type]=x.value;});
+  if(o.weekday==="Sat"||o.weekday==="Sun")return false;
+  var mins=(+o.hour%24)*60+(+o.minute);
+  return (mins>=555&&mins<=695)||(mins>=780&&mins<=905);
+}
 function loadLive(){
+  if(document.hidden)return;
   fetch("https://dq.10jqka.com.cn/fuyao/hot_list_data/out/hot_list/v1/plate?type=concept")
     .then(function(r){return r.json();})
     .then(function(d){
