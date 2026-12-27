@@ -214,6 +214,10 @@ document.querySelectorAll(".ths-tab").forEach(function(btn){
     if (state.thsType === btn.dataset.type) return;
     state.thsType = btn.dataset.type;
     document.querySelectorAll(".ths-tab").forEach(function(b){ b.classList.toggle("on", b === btn); });
+    requestAnimationFrame(function(){ requestAnimationFrame(switchTHS); });
+  });
+});
+function switchTHS(){
     var cached = state.thsCache[state.thsType];
     if (cached){ state.ths = cached; render(); }
     var box = document.getElementById("ths");
@@ -225,8 +229,7 @@ document.querySelectorAll(".ths-tab").forEach(function(btn){
     }).catch(function(e){
       if (state.thsType === want && !cached) sideError("ths", e.message);
     }).then(function(){ box.style.opacity = ""; });
-  });
-});
+}
 document.getElementById("refresh").addEventListener("click", loadAll);
 document.getElementById("auto").addEventListener("change", schedule);
 loadAll();
