@@ -45,14 +45,14 @@
     .badge{display:block;font-size:10px;line-height:1.5}
     #ths .badge{display:inline;margin-left:2px;font-size:9px;letter-spacing:-.5px}
     .tags{display:block;overflow:hidden;margin-top:2px;mask-image:linear-gradient(90deg,#000 92%,transparent)}
-    .tags-inner{display:inline-flex;gap:4px;white-space:nowrap;animation:tagscroll 14s linear infinite}
+    .tags-inner{display:inline-flex;gap:4px;white-space:nowrap}.chip{overflow:hidden}.chip-in{display:inline-block}.chip.scroll .chip-in{animation:chipscroll 6s ease-in-out infinite alternate}
     .chip{font-size:10px;line-height:15px;padding:0 4px;white-space:nowrap;border-radius:6px}
     .pct{font-size:11px;padding-top:1px;letter-spacing:-.5px}
   }
   .tags .dup{display:none}
   @media (max-width:760px){.tags .dup{display:inline-flex;gap:4px}}
-  @keyframes tagscroll{0%,15%{transform:translateX(0)}85%,100%{transform:translateX(-50%)}}
-  @media (prefers-reduced-motion:reduce){.tags-inner{animation:none}}
+  @keyframes chipscroll{0%,20%{transform:translateX(0)}80%,100%{transform:translateX(var(--shift,0))}}
+  @media (prefers-reduced-motion:reduce){.chip.scroll .chip-in{animation:none}}
 </style>
 </head>
 <body>
@@ -140,8 +140,8 @@ function render(){
   (ths || []).forEach(function(s){ thsRank[s.code] = s.rank; });
   (em || []).forEach(function(s){ emRank[s.code] = s.rank; });
   if (ths) document.getElementById("ths").innerHTML = ths.map(function(s){
-    var tags = s.concepts.slice(0,2).map(function(t){ return '<span class="chip">' + esc(t) + '</span>'; }).join("");
-    if (s.pop) tags += '<span class="chip">' + esc(s.pop) + '</span>';
+    var tags = s.concepts.slice(0,2).map(function(t){ return '<span class="chip"><span class="chip-in">' + esc(t) + '</span></span>'; }).join("");
+    if (s.pop) tags += '<span class="chip"><span class="chip-in">' + esc(s.pop) + '</span></span>';
     return rowHTML(s, emRank[s.code], "东财", tags ? '<span class="tags"><span class="tags-inner">' + tags + '<span class="dup" aria-hidden="true">' + tags + '</span></span></span>' : "");
   }).join("");
   if (em) document.getElementById("em").innerHTML = em.map(function(s){
@@ -158,6 +158,25 @@ function render(){
     document.getElementById("summary").textContent =
       "重合 " + both + " 只 · 仅同花顺 " + (ths.length - both) + " · 仅东财 " + (em.length - both);
   }
+  adjustTags();
+}
+function adjustTags(){
+  if (window.innerWidth > 760) return;
+  document.querySelectorAll("#ths .tags").forEach(function(box){
+    var chips = box.querySelectorAll(".tags-inner > .chip");
+    if (!chips.length) return;
+    var W = box.clientWidth, gap = 4, total = 0, widths = [];
+    chips.forEach(function(c){ c.classList.remove("scroll"); c.style.maxWidth = ""; var w = c.offsetWidth; widths.push(w); total += w; });
+    total += gap * (chips.length - 1);
+    if (total <= W) return;
+    var last = chips[chips.length - 1];
+    var prev = total - widths[widths.length - 1];
+    var avail = Math.max(28, W - prev - gap);
+    last.style.maxWidth = avail + "px";
+    var inner = last.querySelector(".chip-in");
+    var shift = Math.min(0, avail - 8 - inner.scrollWidth);
+    if (shift < -2){ inner.style.setProperty("--shift", shift + "px"); last.classList.add("scroll"); }
+  });
 }
 function sideError(id, msg){
   document.getElementById(id).innerHTML = '<div class="state">加载失败（' + esc(msg) + '）<br><button type="button" onclick="loadAll()">重试</button></div>';
