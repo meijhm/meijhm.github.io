@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="实时热点新闻看板：Google News 中文头条与科技、Hacker News 双榜、Polymarket 热门市场、Google Trends，英文标题机器翻译为简体中文，仅供参考">
+<title>实时热点新闻看板</title>
+<style>
+  :root{--bg:#fff;--fg:#1a1a1a;--muted:#777;--line:#e5e5e5;--head:#f7f7f7;--badge:#b8860b;--up:#d92d20;--down:#12805c;--chip:#eef2ff;--chipfg:#3b4a8f}
+  @media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#e8e8e8;--muted:#999;--line:#2c2c2c;--head:#1e1e1e;--badge:#e0aa3e;--up:#ff6b5e;--down:#2fbf8f;--chip:#232a45;--chipfg:#a9b8f5}}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:14px}
+  h1{font-size:20px;margin:4px 0 8px}
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--muted);font-size:13px;margin-bottom:10px}
+  .bar button{cursor:pointer;border:1px solid var(--line);background:var(--head);color:var(--fg);border-radius:6px;padding:4px 12px;font-size:13px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .col{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .col h2{font-size:15px;margin:0;padding:9px 12px;background:var(--head)}
+  .col h2 small{color:var(--muted);font-weight:400;font-size:12px}
+  .tabs{display:inline-flex;vertical-align:1px;margin-left:2px}
+  .tab{cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:11px;padding:1px 7px;line-height:1.6}
+  .tab:first-child{border-radius:6px 0 0 6px}.tab:last-child{border-radius:0 6px 6px 0;border-left:none}
+  .tab.on{background:var(--badge);border-color:var(--badge);color:#fff;font-weight:700}
+  .row{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:start;padding:6px 12px;border-top:1px solid var(--line)}
+  .rk{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+  .rk.top{color:var(--badge)}
+  .ti a{color:var(--fg);text-decoration:none;font-weight:600}
+  .ti a:hover{text-decoration:underline}
+  .orig{color:var(--muted);font-size:12px}
+  .meta{color:var(--muted);font-size:12px;margin-top:1px}
+  .chip{background:var(--chip);color:var(--chipfg);border-radius:8px;padding:0 6px;font-size:11px;line-height:17px;white-space:nowrap}
+  .warn{color:var(--badge);font-size:11px;font-weight:700;white-space:nowrap}
+  .metric{color:var(--muted);font-size:12px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+  .state{padding:22px 12px;color:var(--muted);text-align:center}
+  footer{color:var(--muted);font-size:12px;margin:16px 0 8px;line-height:1.7}
+  @media (max-width:760px){
+    .wrap{padding:8px 6px} h1{font-size:16px} .bar{font-size:12px;gap:6px}
+    .cols{grid-template-columns:1fr;gap:10px}
+    .row{grid-template-columns:20px minmax(0,1fr) auto;gap:5px;padding:6px 8px;font-size:13px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>实时热点新闻看板</h1>
+  <div class="bar">
+    <button type="button" id="refresh">手动刷新</button>
+    <span id="info">加载中…</span>
+    <span id="srcinfo"></span>
+  </div>
+
+  <div class="col">
+    <h2>正在发酵 <small>新闻头条与科技双源交叉，单源标「单源待核」</small></h2>
+    <div id="ferment"><div class="state">加载中…</div></div>
+  </div>
+
+  <div class="cols">
+    <div class="col">
+      <h2>新闻 <small>Google News 中文头条 + 科技</small></h2>
+      <div id="news"><div class="state">加载中…</div></div>
+    </div>
+    <div class="col">
+      <h2>Hacker News
+        <span class="tabs"><button type="button" class="tab on" data-hn="hn_now">此刻在热</button><button type="button" class="tab" data-hn="hn_week">本周最热</button></span>
+        <small id="hn-note">口径：当前首页帖按分数排序</small>
+      </h2>
+      <div id="hn"><div class="state">加载中…</div></div>
+    </div>
+    <div class="col">
+      <h2>Polymarket 热门市场 <small>按 24 小时成交量排序</small></h2>
+      <div id="polymarket"><div class="state">加载中…</div></div>
+    </div>
+    <div class="col">
+      <h2>Google Trends <small>美国 + 台湾热搜</small></h2>
+      <div id="trends"><div class="state">加载中…</div></div>
+    </div>
+  </div>
+
+  <footer>
+    数据来自 Google News、Hacker News、Polymarket、Google Trends 等公开信源聚合，英文标题为机器翻译（原文附在标题下方），仅供参考，不构成投资建议。数据每 30 分钟自动更新一次，手动刷新拉取最新一份。
+  </footer>
+</div>
+<script>
+"use strict";
+var API = "https://raw.githubusercontent.com/meijhm/news-board-data/data/news.json";
+var data = null, hnKey = "hn_now";
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function fmtTime(iso){
+  if (!iso) return "";
+  var d = new Date(iso);
+  if (isNaN(d)) return "";
+  var mins = Math.round((Date.now() - d.getTime()) / 60000);
+  if (mins < 1) return "刚刚";
+  if (mins < 60) return mins + "分钟前";
+  if (mins < 1440) return Math.round(mins / 60) + "小时前";
+  return Math.round(mins / 1440) + "天前";
+}
+function fmtMetric(it){
+  if (!it.metric_label || it.metric_value === "" || it.metric_value == null) return "";
+  var v = it.metric_value;
+  if (typeof v === "number" && v >= 10000) v = (v / 10000).toFixed(1) + "万";
+  var s = it.metric_label + " " + v;
+  if (it.odds) s += " · " + it.odds;
+  if (it.comments) s += " · 评论 " + it.comments;
+  return s;
+}
+function renderList(el, items, opts){
+  opts = opts || {};
+  if (!items || !items.length){ el.innerHTML = '<div class="state">暂无数据（信源暂时不可用）</div>'; return; }
+  el.innerHTML = items.map(function(it, i){
+    var orig = (it.translated && it.title_orig && it.title_orig !== it.title)
+      ? '<div class="orig">' + esc(it.title_orig) + '</div>' : "";
+    var meta = [esc(it.source || "")];
+    if (it.category) meta.push(esc(it.category));
+    var t = fmtTime(it.time);
+    if (t && !opts.hideTime) meta.push(t);
+    var single = (opts.markSingle && it.sources_count === 1)
+      ? ' <span class="warn">单源待核</span>' : "";
+    return '<div class="row"><span class="rk' + (i < 3 ? " top" : "") + '">' + (i + 1) + '</span>' +
+      '<span class="ti"><a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.title) + '</a>' + single + orig +
+      '<div class="meta">' + meta.join(" · ") + '</div></span>' +
+      '<span class="metric">' + esc(fmtMetric(it)) + '</span></div>';
+  }).join("");
+}
+function render(){
+  if (!data) return;
+  renderList(document.getElementById("ferment"), data.ferment, { markSingle: true });
+  renderList(document.getElementById("news"), data.news);
+  renderList(document.getElementById("hn"), data[hnKey]);
+  renderList(document.getElementById("polymarket"), data.polymarket, { hideTime: true });
+  renderList(document.getElementById("trends"),
+    (data.trends_us || []).concat(data.trends_tw || []));
+  var when = new Date(data.fetched_at);
+  var bj = isNaN(when) ? "" : when.toLocaleString("zh-CN", { timeZone: "Asia/Shanghai", hour12: false });
+  document.getElementById("info").textContent =
+    "更新于 " + bj + "" +
+    "";
+  var bad = Object.keys(data.sources_status || {}).filter(function(k){
+    return String(data.sources_status[k]).indexOf("ok") !== 0;
+  });
+  document.getElementById("srcinfo").textContent =
+    bad.length ? "部分信源异常：" + bad.join(", ") : "";
+}
+function load(force){
+  var btn = document.getElementById("refresh");
+  btn.disabled = true;
+  document.getElementById("info").textContent = "加载中…";
+  fetch(API + (force ? "?t=" + Date.now() : ""))
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (d.error) throw new Error(d.error);
+      data = d;
+      render();
+    })
+    .catch(function(e){
+      document.getElementById("info").textContent = "加载失败（" + e.message + "），点手动刷新重试";
+    })
+    .then(function(){ btn.disabled = false; });
+}
+document.getElementById("refresh").addEventListener("click", function(){ load(true); });
+document.querySelectorAll(".tab").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    if (hnKey === btn.dataset.hn) return;
+    hnKey = btn.dataset.hn;
+    document.querySelectorAll(".tab").forEach(function(b){ b.classList.toggle("on", b === btn); });
+    document.getElementById("hn-note").textContent = hnKey === "hn_now"
+      ? "口径：当前首页帖按分数排序" : "口径：近7天发帖按分数排序";
+    render();
+  });
+});
+load(false);
+</script>
+<script data-goatcounter="https://m8899.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
