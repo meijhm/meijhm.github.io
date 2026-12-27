@@ -146,7 +146,7 @@ function setMode(m){
   document.querySelectorAll(".ths-tab").forEach(function(b){b.classList.toggle("on",b.dataset.mode===m);});
   document.getElementById("histctl").style.display=m==="hist"?"":"none";
   if(timer){clearInterval(timer);timer=null;}
-  if(m==="live"){loadLive();timer=setInterval(loadLive,60000);}
+  if(m==="live"){loadLive();timer=setInterval(function(){if(inTradingHours())loadLive();},60000);}
   else loadHist();
 }
 document.querySelectorAll(".ths-tab").forEach(function(b){
