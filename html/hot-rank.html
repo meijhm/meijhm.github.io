@@ -140,8 +140,8 @@ function render(){
   (ths || []).forEach(function(s){ thsRank[s.code] = s.rank; });
   (em || []).forEach(function(s){ emRank[s.code] = s.rank; });
   if (ths) document.getElementById("ths").innerHTML = ths.map(function(s){
-    var tags = s.concepts.slice(0,2).map(function(t){ return '<span class="chip"><span class="chip-in">' + esc(t) + '</span></span>'; }).join("");
-    if (s.pop) tags += '<span class="chip"><span class="chip-in">' + esc(s.pop) + '</span></span>';
+    var tags = s.pop ? '<span class="chip pop"><span class="chip-in">' + esc(s.pop) + '</span></span>' : "";
+    tags += s.concepts.slice(0,2).map(function(t){ return '<span class="chip"><span class="chip-in">' + esc(t) + '</span></span>'; }).join("");
     return rowHTML(s, emRank[s.code], "东财", tags ? '<span class="tags"><span class="tags-inner">' + tags + '<span class="dup" aria-hidden="true">' + tags + '</span></span></span>' : "");
   }).join("");
   if (em) document.getElementById("em").innerHTML = em.map(function(s){
@@ -174,7 +174,7 @@ function adjustTags(){
     var avail = Math.max(28, W - prev - gap);
     last.style.maxWidth = avail + "px";
     var inner = last.querySelector(".chip-in");
-    var shift = Math.min(0, avail - 8 - inner.scrollWidth);
+    var shift = Math.min(0, avail - 8 - inner.offsetWidth);
     if (shift < -2){ inner.style.setProperty("--shift", shift + "px"); last.classList.add("scroll"); }
   });
 }
