@@ -44,12 +44,12 @@
     .rk{padding-top:1px} .nm{font-size:11px;letter-spacing:-.5px} .cd{display:none} .chg{display:none} .price{display:none}
     .badge{display:block;font-size:10px;line-height:1.5}
     #ths .badge{display:inline;margin-left:2px;font-size:9px;letter-spacing:-.5px}
-    .tags{display:block;overflow:hidden;margin-top:2px;mask-image:linear-gradient(90deg,#000 92%,transparent)}
+    .tags{display:flex;gap:4px;overflow:hidden;margin-top:2px}.tags .pop{flex:none}.concepts{flex:1;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,#000 92%,transparent)}.concepts-inner{display:inline-flex;gap:4px;white-space:nowrap}.concepts.scroll .concepts-inner{animation:chipscroll 10s ease-in-out infinite alternate}
     .tags-inner{display:inline-flex;gap:4px;white-space:nowrap}.chip{overflow:hidden}.chip-in{display:inline-block}.chip.scroll .chip-in{animation:chipscroll 6s ease-in-out infinite alternate}
     .chip{font-size:10px;line-height:15px;padding:0 4px;white-space:nowrap;border-radius:6px}
     .pct{font-size:11px;padding-top:1px;letter-spacing:-.5px}
   }
-  .tags .dup{display:none}
+  .concepts-inner{display:inline-flex;gap:4px;flex-wrap:wrap}.tags .dup{display:none}
   @media (max-width:760px){.tags .dup{display:inline-flex;gap:4px}}
   @keyframes chipscroll{0%,20%{transform:translateX(0)}80%,100%{transform:translateX(var(--shift,0))}}
   @media (prefers-reduced-motion:reduce){.chip.scroll .chip-in{animation:none}}
@@ -141,7 +141,8 @@ function render(){
   (em || []).forEach(function(s){ emRank[s.code] = s.rank; });
   if (ths) document.getElementById("ths").innerHTML = ths.map(function(s){
     var tags = s.pop ? '<span class="chip pop"><span class="chip-in">' + esc(s.pop) + '</span></span>' : "";
-    tags += s.concepts.slice(0,2).map(function(t){ return '<span class="chip"><span class="chip-in">' + esc(t) + '</span></span>'; }).join("");
+    var conc = s.concepts.map(function(t){ return '<span class="chip"><span class="chip-in">' + esc(t) + '</span></span>'; }).join("");
+    if (conc) tags += '<span class="concepts"><span class="concepts-inner">' + conc + '</span></span>';
     return rowHTML(s, emRank[s.code], "东财", tags ? '<span class="tags"><span class="tags-inner">' + tags + '<span class="dup" aria-hidden="true">' + tags + '</span></span></span>' : "");
   }).join("");
   if (em) document.getElementById("em").innerHTML = em.map(function(s){
@@ -162,20 +163,11 @@ function render(){
 }
 function adjustTags(){
   if (window.innerWidth > 760) return;
-  document.querySelectorAll("#ths .tags").forEach(function(box){
-    var chips = box.querySelectorAll(".tags-inner > .chip");
-    if (!chips.length) return;
-    var W = box.clientWidth, gap = 4, total = 0, widths = [];
-    chips.forEach(function(c){ c.classList.remove("scroll"); c.style.maxWidth = ""; var w = c.offsetWidth; widths.push(w); total += w; });
-    total += gap * (chips.length - 1);
-    if (total <= W) return;
-    var last = chips[chips.length - 1];
-    var prev = total - widths[widths.length - 1];
-    var avail = Math.max(28, W - prev - gap);
-    last.style.maxWidth = avail + "px";
-    var inner = last.querySelector(".chip-in");
-    var shift = Math.min(0, avail - 8 - inner.offsetWidth);
-    if (shift < -2){ inner.style.setProperty("--shift", shift + "px"); last.classList.add("scroll"); }
+  document.querySelectorAll("#ths .concepts").forEach(function(box){
+    var inner = box.querySelector(".concepts-inner");
+    box.classList.remove("scroll");
+    var shift = box.clientWidth - inner.scrollWidth;
+    if (shift < -2){ inner.style.setProperty("--shift", shift + "px"); box.classList.add("scroll"); }
   });
 }
 function sideError(id, msg){
