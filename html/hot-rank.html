@@ -15,7 +15,14 @@
   .bar button{cursor:pointer;border:1px solid var(--line);background:var(--head);color:var(--fg);border-radius:6px;padding:4px 12px;font-size:13px}
   .summary{font-weight:600;color:var(--fg)}
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  @media (max-width:760px){.cols{grid-template-columns:1fr}}
+  @media (max-width:760px){
+    /* 手机也保持左右双列对比，不上下堆叠；靠压缩字号/隐藏次要字段塞下 */
+    .wrap{padding:8px 6px} h1{font-size:16px} .bar{font-size:12px;gap:6px}
+    .cols{gap:6px} .col h2{font-size:13px;padding:7px 8px} .col h2 small{display:none}
+    .row{grid-template-columns:20px 1fr auto;gap:5px;padding:4px 6px;font-size:12px}
+    .nm{font-size:12px} .cd{display:none} .tags{display:none} .chg{display:none} .price{display:none}
+    .badge{font-size:10px} .pct{font-size:12px}
+  }
   .col{border:1px solid var(--line);border-radius:8px;overflow:hidden}
   .col h2{font-size:15px;margin:0;padding:9px 12px;background:var(--head);position:sticky;top:0;z-index:1}
   .col h2 small{color:var(--muted);font-weight:400;font-size:12px}
