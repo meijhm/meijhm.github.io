@@ -54,7 +54,7 @@
   </div>
   <div class="col" id="list"><div class="state">加载中…</div></div>
   <footer>
-    每小时整点存档同花顺热榜前80名（含热度值），自 2026-12-28 起。数据来自同花顺公开接口，仅供学习参考，不构成投资建议；存档为整点快照，与实时榜单可能有出入。
+    每小时整点存档同花顺小时榜前80名、日榜每天 09:10 存一份（均含热度值），自 2026-12-28 起。数据来自同花顺公开接口，仅供学习参考，不构成投资建议；存档为整点快照，与实时榜单可能有出入。
   </footer>
 </div>
 <script>
@@ -80,7 +80,7 @@ function bjNow(){
 }
 function load(){
   var date = document.getElementById("date").value;
-  var hour = type === "day" ? "15" : document.getElementById("hour").value;
+  var hour = type === "day" ? "09" : document.getElementById("hour").value;
   document.getElementById("hour").style.display = type === "day" ? "none" : "";
   if (!date || !hour) return;
   var box = document.getElementById("list");
