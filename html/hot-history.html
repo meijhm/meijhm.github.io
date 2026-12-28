@@ -113,7 +113,7 @@ function load(){
       box.innerHTML = d.items.map(function(s){
         var tags = s.pop ? '<span class="chip">' + esc(s.pop) + '</span>' : "";
         tags += (s.concepts || []).map(function(t){ return '<span class="chip">' + esc(t) + '</span>'; }).join("");
-        return '<div class="row"><span class="rk' + (s.rank <= 3 ? " top" : "") + '">' + esc(s.rank) + '</span>' +
+        return '<div class="row" data-code="' + esc(s.code) + '" data-name="' + esc(s.name || s.code) + '"><span class="rk' + (s.rank <= 3 ? " top" : "") + '">' + esc(s.rank) + '</span>' +
           '<span><span class="nm">' + esc(s.name || s.code) + '</span> <span class="cd">' + esc(s.code) + '</span>' +
           (tags ? '<span class="tags">' + tags + '</span>' : "") + '</span>' +
           fmtPct(s.pct, s.heat) + fmtChg(s.chg) + '</div>';
@@ -140,5 +140,128 @@ document.getElementById("hour").addEventListener("change", load);
 load();
 </script>
 <script data-goatcounter="https://m8899.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+#chartmask{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99;align-items:center;justify-content:center}
+#chartbox{background:var(--bg,#fff);color:var(--fg,#1a1a1a);border-radius:10px;padding:14px;width:min(680px,94vw);max-height:90vh;overflow:auto}
+#chartbox h3{margin:0 0 8px;font-size:16px}
+#chartbox .ctabs{display:inline-flex;margin-bottom:8px}
+#chartbox .ctab{cursor:pointer;border:1px solid var(--line,#ddd);background:transparent;color:var(--muted,#777);font-size:12px;padding:3px 12px}
+#chartbox .ctab:first-child{border-radius:6px 0 0 6px}#chartbox .ctab:last-child{border-radius:0 6px 6px 0;border-left:none}
+#chartbox .ctab.on{background:var(--badge,#b8860b);border-color:var(--badge,#b8860b);color:#fff;font-weight:700}
+#chartclose{float:right;cursor:pointer;border:none;background:none;font-size:18px;color:var(--muted,#777)}
+#chartinfo{color:var(--muted,#777);font-size:12px;margin-top:6px;line-height:1.7}
+.row[data-code]{cursor:pointer}
+</style>
+<div id="chartmask"><div id="chartbox">
+<button id="chartclose" type="button">✕</button>
+<h3 id="charttitle"></h3>
+<span class="ctabs" id="ctabs"></span>
+<canvas id="chartcv" width="640" height="300" style="width:100%;height:auto"></canvas>
+<div id="chartinfo"></div>
+</div></div>
+<script>
+(function(){
+var cache=null;
+function esc2(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function loadAll(){
+  if(cache)return Promise.resolve(cache);
+  return fetch("https://m8899.dpdns.org/hot-history-data/index.json")
+    .then(function(r){return r.json();})
+    .then(function(idx){
+      var dates=(idx.dates||[]).slice(-30);
+      return Promise.all(dates.map(function(d){
+        return fetch("https://m8899.dpdns.org/hot-history-data/"+d+".json")
+          .then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});
+      })).then(function(days){cache=days.filter(Boolean);return cache;});
+    });
+}
+function series(days,kind,code,gran){
+  var pts=[];
+  days.forEach(function(d){
+    if(kind==="concept"){
+      Object.keys(d.concept||{}).sort().forEach(function(h){
+        var it=(d.concept[h]||[]).filter(function(x){return x.code===code;})[0];
+        if(it)pts.push({t:d.date+" "+h+":00",v:+it.heat,rank:it.rank});
+      });
+    }else if(gran==="day"){
+      var it=(d.day||[]).filter(function(x){return x.code===code;})[0];
+      if(it)pts.push({t:d.date+" 09:10",v:+it.heat,rank:it.rank});
+    }else{
+      Object.keys(d.hour||{}).sort().forEach(function(h){
+        var it=(d.hour[h]||[]).filter(function(x){return x.code===code;})[0];
+        if(it)pts.push({t:d.date+" "+h+":00",v:+it.heat,rank:it.rank});
+      });
+    }
+  });
+  return pts.filter(function(p){return !isNaN(p.v);});
+}
+function draw(pts){
+  var cv=document.getElementById("chartcv"),ctx=cv.getContext("2d");
+  var W=cv.width,H=cv.height,pad={l:64,r:14,t:16,b:34};
+  ctx.clearRect(0,0,W,H);
+  var dark=window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches;
+  ctx.strokeStyle=dark?"#444":"#ddd";ctx.fillStyle=dark?"#999":"#777";
+  ctx.font="11px sans-serif";
+  if(!pts.length){ctx.fillText("暂无历史数据（存档自 2026-12-28 起，上榜时段才有记录）",pad.l,H/2);return;}
+  var vs=pts.map(function(p){return p.v;});
+  var min=Math.min.apply(null,vs),max=Math.max.apply(null,vs);
+  if(min===max){min*=0.9;max*=1.1;}
+  var x=function(i){return pad.l+(W-pad.l-pad.r)*(pts.length===1?0.5:i/(pts.length-1));};
+  var y=function(v){return pad.t+(H-pad.t-pad.b)*(1-(v-min)/(max-min));};
+  [min,(min+max)/2,max].forEach(function(v){
+    ctx.beginPath();ctx.moveTo(pad.l,y(v));ctx.lineTo(W-pad.r,y(v));ctx.stroke();
+    ctx.fillText(v>=10000?(v/10000).toFixed(1)+"万":Math.round(v),8,y(v)+4);
+  });
+  ctx.strokeStyle="#e0aa3e";ctx.lineWidth=2;ctx.beginPath();
+  pts.forEach(function(p,i){i?ctx.lineTo(x(i),y(p.v)):ctx.moveTo(x(i),y(p.v));});
+  ctx.stroke();ctx.lineWidth=1;
+  ctx.fillStyle="#e0aa3e";
+  pts.forEach(function(p,i){ctx.beginPath();ctx.arc(x(i),y(p.v),3,0,7);ctx.fill();});
+  ctx.fillStyle=dark?"#999":"#777";
+  ctx.fillText(pts[0].t.slice(5),pad.l,H-12);
+  var last=pts[pts.length-1].t.slice(5);
+  ctx.fillText(last,W-pad.r-ctx.measureText(last).width,H-12);
+  var info=document.getElementById("chartinfo");
+  info.innerHTML=pts.map(function(p){
+    return esc2(p.t)+" 热度 "+(p.v>=10000?(p.v/10000).toFixed(1)+"万":Math.round(p.v))+"（第"+p.rank+"名）";
+  }).join("<br>");
+}
+window.showHeatChart=function(kind,code,name){
+  var mask=document.getElementById("chartmask");
+  mask.style.display="flex";
+  document.getElementById("charttitle").textContent=name+"（"+code+"）热度变化";
+  document.getElementById("chartinfo").textContent="加载中…";
+  var tabs=document.getElementById("ctabs");
+  var grans=kind==="concept"?[["hour","按小时"]]:[["hour","按小时"],["day","按天（日榜09:10）"]];
+  tabs.innerHTML=grans.map(function(g,i){
+    return '<button type="button" class="ctab'+(i===0?" on":"")+'" data-gran="'+g[0]+'">'+g[1]+'</button>';
+  }).join("");
+  loadAll().then(function(days){
+    function show(gran){
+      tabs.querySelectorAll(".ctab").forEach(function(b){b.classList.toggle("on",b.dataset.gran===gran);});
+      draw(series(days,kind,code,gran));
+    }
+    tabs.querySelectorAll(".ctab").forEach(function(b){
+      b.addEventListener("click",function(){show(b.dataset.gran);});
+    });
+    show("hour");
+  }).catch(function(e){
+    document.getElementById("chartinfo").textContent="加载失败（"+e.message+"）";
+  });
+};
+document.getElementById("chartclose").addEventListener("click",function(){
+  document.getElementById("chartmask").style.display="none";
+});
+document.getElementById("chartmask").addEventListener("click",function(e){
+  if(e.target===this)this.style.display="none";
+});
+})();
+</script>
+<script>
+document.getElementById("list").addEventListener("click",function(e){
+  var row=e.target.closest(".row[data-code]");
+  if(row)showHeatChart("stock",row.dataset.code,row.dataset.name);
+});
+</script>
 </body>
 </html>
