@@ -155,7 +155,7 @@ load();
 <div id="chartmask"><div id="chartbox">
 <button id="chartclose" type="button">✕</button>
 <h3 id="charttitle"></h3>
-<span class="ctabs" id="ctabs"></span>
+<span class="ctabs" id="ctabs"></span> <span style="float:right"><button type="button" class="ctab" id="chartprev" style="border-radius:6px">‹ 上一张</button> <button type="button" class="ctab" id="chartnext" style="border-radius:6px;border-left:1px solid var(--line,#ddd)">下一张 ›</button></span>
 <canvas id="chartcv" width="640" height="300" style="width:100%;height:auto"></canvas>
 <div id="chartinfo"></div>
 </div></div>
@@ -226,7 +226,10 @@ function draw(pts){
     return esc2(p.t)+" 热度 "+(p.v>=10000?(p.v/10000).toFixed(1)+"万":Math.round(p.v))+"（第"+p.rank+"名）";
   }).join("<br>");
 }
-window.showHeatChart=function(kind,code,name){
+var cur={kind:null,code:null,name:null,list:[],idx:0};
+window.showHeatChart=function(kind,code,name,list){
+  cur={kind:kind,code:code,name:name,list:list&&list.length?list:[{code:code,name:name}],idx:0};
+  cur.idx=Math.max(0,cur.list.findIndex(function(x){return x.code===code;}));
   var mask=document.getElementById("chartmask");
   mask.style.display="flex";
   document.getElementById("charttitle").textContent=name+"（"+code+"）热度变化";
@@ -249,6 +252,26 @@ window.showHeatChart=function(kind,code,name){
     document.getElementById("chartinfo").textContent="加载失败（"+e.message+"）";
   });
 };
+function step(d){
+  if(!cur.list.length)return;
+  cur.idx=(cur.idx+d+cur.list.length)%cur.list.length;
+  var it=cur.list[cur.idx];
+  window.showHeatChart(cur.kind,it.code,it.name,cur.list);
+}
+document.getElementById("chartprev").addEventListener("click",function(){step(-1);});
+document.getElementById("chartnext").addEventListener("click",function(){step(1);});
+document.addEventListener("keydown",function(e){
+  if(document.getElementById("chartmask").style.display!=="flex")return;
+  if(e.key==="ArrowLeft")step(-1);else if(e.key==="ArrowRight")step(1);
+  else if(e.key==="Escape")document.getElementById("chartmask").style.display="none";
+});
+var touchX=null;
+document.getElementById("chartbox").addEventListener("touchstart",function(e){touchX=e.touches[0].clientX;},{passive:true});
+document.getElementById("chartbox").addEventListener("touchend",function(e){
+  if(touchX==null)return;
+  var dx=e.changedTouches[0].clientX-touchX;touchX=null;
+  if(dx<-50)step(1);else if(dx>50)step(-1);
+},{passive:true});
 document.getElementById("chartclose").addEventListener("click",function(){
   document.getElementById("chartmask").style.display="none";
 });
@@ -260,7 +283,7 @@ document.getElementById("chartmask").addEventListener("click",function(e){
 <script>
 document.getElementById("list").addEventListener("click",function(e){
   var row=e.target.closest(".row[data-code]");
-  if(row)showHeatChart("stock",row.dataset.code,row.dataset.name);
+  if(row){var box=row.closest(".col")||document;var list=[].map.call(box.querySelectorAll(".row[data-code]"),function(r){return{code:r.dataset.code,name:r.dataset.name};});showHeatChart("stock",row.dataset.code,row.dataset.name,list);}
 });
 </script>
 <script>
