@@ -68,7 +68,7 @@
     <span class="summary" id="summary">加载中…</span>
     <span id="updated"></span>
     <button id="refresh" type="button">刷新</button>
-    <input type="search" id="q" placeholder="搜索股票/代码" style="border:1px solid var(--line);background:var(--head);color:var(--fg);border-radius:6px;padding:4px 8px;font-size:13px;width:130px"> <label><input type="checkbox" id="auto" checked> 交易时段每60秒自动刷新</label>
+    <input type="search" id="q" placeholder="搜索股票/代码/首字母" style="border:1px solid var(--line);background:var(--head);color:var(--fg);border-radius:6px;padding:4px 8px;font-size:13px;width:130px"> <label><input type="checkbox" id="auto" checked> 交易时段每60秒自动刷新</label>
     <span>口径不同：同花顺为热度榜（可切换小时/日），东财为股吧人气榜，名次不可直接等同；黄色行=两边都上榜</span>
     <a href="hot-history.html" style="color:var(--badge);text-decoration:none">历史存档 →</a> <a href="concept.html" style="color:var(--badge);text-decoration:none">概念板块热度 →</a>
   </div>
@@ -316,6 +316,19 @@ function draw(pts){
   ctx.stroke();ctx.lineWidth=1;
   ctx.fillStyle="#e0aa3e";
   pts.forEach(function(p,i){ctx.beginPath();ctx.arc(x(i),y(p.v),3,0,7);ctx.fill();});
+  // rank line (blue, inverted: rank 1 at top), right axis
+  var rks=pts.map(function(p){return p.rank;});
+  var rmin=Math.min.apply(null,rks),rmax=Math.max.apply(null,rks);
+  if(rmin===rmax){rmin=Math.max(1,rmin-1);rmax=rmax+1;}
+  var yr=function(r){return pad.t+(H-pad.t-pad.b)*((r-rmin)/(rmax-rmin));};
+  ctx.strokeStyle="#3e7bfa";ctx.lineWidth=2;ctx.beginPath();
+  pts.forEach(function(p,i){i?ctx.lineTo(x(i),yr(p.rank)):ctx.moveTo(x(i),yr(p.rank));});
+  ctx.stroke();ctx.lineWidth=1;ctx.fillStyle="#3e7bfa";
+  pts.forEach(function(p,i){ctx.beginPath();ctx.arc(x(i),yr(p.rank),3,0,7);ctx.fill();});
+  ctx.fillText("#"+rmin,W-pad.r-24,pad.t+4);
+  ctx.fillText("#"+rmax,W-pad.r-24,H-pad.b);
+  ctx.fillStyle="#e0aa3e";ctx.fillText("— 热度",pad.l,12);
+  ctx.fillStyle="#3e7bfa";ctx.fillText("— 排名",pad.l+52,12);
   ctx.fillStyle=dark?"#999":"#777";
   ctx.fillText(pts[0].t.slice(5),pad.l,H-12);
   var last=pts[pts.length-1].t.slice(5);
@@ -386,10 +399,20 @@ document.addEventListener("click",function(e){
 });
 </script>
 <script>
+var _pyB="ABCDEFGHJKLMNOPQRSTWXYZ",_pyS="啊芭擦搭蛾发噶哈击喀拉妈拿哦啪期然撒塌挖昔压匝";
+var _pyCol=null;try{_pyCol=new Intl.Collator("zh-u-co-pinyin");}catch(e){}
+function pyInitials(name){
+  if(!_pyCol)return "";
+  return String(name||"").split("").map(function(ch){
+    if(/[a-zA-Z0-9]/.test(ch))return ch.toLowerCase();
+    for(var i=_pyS.length-1;i>=0;i--){if(_pyCol.compare(ch,_pyS[i])>=0)return _pyB[i].toLowerCase();}
+    return "";
+  }).join("");
+}
 document.getElementById("q").addEventListener("input",function(){
   var q=this.value.trim();
   document.querySelectorAll(".row[data-code]").forEach(function(r){
-    r.style.display=(!q||r.dataset.code.indexOf(q)>=0||r.dataset.name.indexOf(q)>=0)?"":"none";
+    r.style.display=(!q||r.dataset.code.indexOf(q)>=0||r.dataset.name.indexOf(q)>=0||pyInitials(r.dataset.name).indexOf(q.toLowerCase())>=0)?"":"none";
   });
 });
 </script>
