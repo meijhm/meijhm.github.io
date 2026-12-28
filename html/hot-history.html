@@ -252,18 +252,29 @@ window.showHeatChart=function(kind,code,name,list){
   tabs.innerHTML=grans.map(function(g,i){
     return '<button type="button" class="ctab'+(i===0?" on":"")+'" data-gran="'+g[0]+'">'+g[1]+'</button>';
   }).join("");
-  loadAll().then(function(days){
-    function show(gran){
+  function show(gran){
       tabs.querySelectorAll(".ctab").forEach(function(b){b.classList.toggle("on",b.dataset.gran===gran);});
-      draw(series(days,kind,code,gran));
+      var typ=kind==="concept"?"concept":gran;
+      fetch("https://zo8os358-flask-probe-test.apps-1.websson.cloud/hot_series?code="+encodeURIComponent(code)+"&type="+typ)
+        .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+        .then(function(d){
+          var pts=(d.points||[]).map(function(p){
+            return {t:p.slot.slice(0,10)+" "+p.slot.slice(11,13)+(typ==="day"?":10":":00"),
+                    v:+p.heat,rank:p.rank};
+          }).filter(function(p){return !isNaN(p.v);});
+          draw(pts);
+        })
+        .catch(function(){
+          loadAll().then(function(days){draw(series(days,kind,code,gran));})
+            .catch(function(e){document.getElementById("chartinfo").textContent="加载失败（"+e.message+"）";});
+        });
     }
+  (function(){
     tabs.querySelectorAll(".ctab").forEach(function(b){
       b.addEventListener("click",function(){show(b.dataset.gran);});
     });
     show("hour");
-  }).catch(function(e){
-    document.getElementById("chartinfo").textContent="加载失败（"+e.message+"）";
-  });
+  })();
 };
 function step(d){
   if(!cur.list.length)return;
