@@ -254,7 +254,7 @@ loadAll();
 <div id="chartmask"><div id="chartbox">
 <button id="chartclose" type="button">✕</button>
 <h3 id="charttitle"></h3>
-<span class="ctabs" id="ctabs"></span> <span style="float:right"><button type="button" class="ctab" id="chartprev" style="border-radius:6px">‹ 上一张</button> <button type="button" class="ctab" id="chartnext" style="border-radius:6px;border-left:1px solid var(--line,#ddd)">下一张 ›</button></span>
+<span class="ctabs" id="ctabs"></span> <span class="ctabs" id="cranges" style="margin-left:8px"></span> <span style="float:right"><button type="button" class="ctab" id="chartprev" style="border-radius:6px">‹ 上一张</button> <button type="button" class="ctab" id="chartnext" style="border-radius:6px;border-left:1px solid var(--line,#ddd)">下一张 ›</button></span>
 <canvas id="chartcv" width="640" height="300" style="width:100%;height:auto"></canvas>
 <div id="chartinfo"></div>
 </div></div>
@@ -294,7 +294,14 @@ function series(days,kind,code,gran){
   });
   return pts.filter(function(p){return !isNaN(p.v);});
 }
-function draw(pts){
+function draw(allPts){
+  var pts=allPts;
+  if(pts.length>240){
+    var step=Math.ceil(pts.length/240),ds=[];
+    for(var i=0;i<pts.length;i+=step)ds.push(pts[i]);
+    if(ds[ds.length-1]!==pts[pts.length-1])ds.push(pts[pts.length-1]);
+    pts=ds;
+  }
   var cv=document.getElementById("chartcv"),ctx=cv.getContext("2d");
   var W=cv.width,H=cv.height,pad={l:64,r:14,t:16,b:34};
   ctx.clearRect(0,0,W,H);
@@ -334,11 +341,12 @@ function draw(pts){
   var last=pts[pts.length-1].t.slice(5);
   ctx.fillText(last,W-pad.r-ctx.measureText(last).width,H-12);
   var info=document.getElementById("chartinfo");
-  info.innerHTML=pts.map(function(p){
+  var shown=allPts.slice(-50);
+  info.innerHTML=(allPts.length>50?"共 "+allPts.length+" 个点，下表只列最近 50 个<br>":"")+shown.map(function(p){
     return esc2(p.t)+" 热度 "+(p.v>=10000?(p.v/10000).toFixed(1)+"万":Math.round(p.v))+"（第"+p.rank+"名）";
   }).join("<br>");
 }
-var cur={kind:null,code:null,name:null,list:[],idx:0};
+var cur={kind:null,code:null,name:null,list:[],idx:0};var curGran="hour",curDays=7;
 window.showHeatChart=function(kind,code,name,list){
   cur={kind:kind,code:code,name:name,list:list&&list.length?list:[{code:code,name:name}],idx:0};
   cur.idx=Math.max(0,cur.list.findIndex(function(x){return x.code===code;}));
@@ -351,10 +359,19 @@ window.showHeatChart=function(kind,code,name,list){
   tabs.innerHTML=grans.map(function(g,i){
     return '<button type="button" class="ctab'+(i===0?" on":"")+'" data-gran="'+g[0]+'">'+g[1]+'</button>';
   }).join("");
+  var ranges=document.getElementById("cranges");
+  ranges.innerHTML=[[1,"近24时"],[7,"近7天"],[31,"近31天"],[366,"全部"]].map(function(r){
+    return '<button type="button" class="ctab'+(r[0]===curDays?" on":"")+'" data-days="'+r[0]+'">'+r[1]+'</button>';
+  }).join("");
+  ranges.querySelectorAll(".ctab").forEach(function(b){
+    b.addEventListener("click",function(){curDays=+b.dataset.days;show(curGran);});
+  });
   function show(gran){
+      curGran=gran;
+      ranges.querySelectorAll(".ctab").forEach(function(b){b.classList.toggle("on",+b.dataset.days===curDays);});
       tabs.querySelectorAll(".ctab").forEach(function(b){b.classList.toggle("on",b.dataset.gran===gran);});
       var typ=kind==="concept"?"concept":gran;
-      fetch("https://zo8os358-flask-probe-test.apps-1.websson.cloud/hot_series?code="+encodeURIComponent(code)+"&type="+typ)
+      fetch("https://zo8os358-flask-probe-test.apps-1.websson.cloud/hot_series?code="+encodeURIComponent(code)+"&type="+typ+"&days="+curDays)
         .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
         .then(function(d){
           var pts=(d.points||[]).map(function(p){
