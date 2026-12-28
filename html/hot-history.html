@@ -49,7 +49,7 @@
     <span class="ths-tabs"><button type="button" class="ths-tab on" data-type="hour">小时榜</button><button type="button" class="ths-tab" data-type="day">日榜</button></span>
     <input type="date" id="date">
     <select id="hour"></select>
-    <span id="info">加载中…</span>
+    <input type="search" id="q" placeholder="搜索股票/代码" style="border:1px solid var(--line);background:var(--head);color:var(--fg);border-radius:6px;padding:4px 8px;font-size:13px;width:130px"> <button type="button" id="csv" style="border:1px solid var(--line);background:var(--head);color:var(--fg);border-radius:6px;padding:4px 8px;font-size:13px;cursor:pointer">导出CSV</button> <span id="info">加载中…</span>
     <a href="hot-rank.html">← 返回实时对比</a>
   </div>
   <div class="col" id="list"><div class="state">加载中…</div></div>
@@ -261,6 +261,28 @@ document.getElementById("chartmask").addEventListener("click",function(e){
 document.getElementById("list").addEventListener("click",function(e){
   var row=e.target.closest(".row[data-code]");
   if(row)showHeatChart("stock",row.dataset.code,row.dataset.name);
+});
+</script>
+<script>
+document.getElementById("q").addEventListener("input",function(){
+  var q=this.value.trim();
+  document.querySelectorAll(".row[data-code]").forEach(function(r){
+    r.style.display=(!q||r.dataset.code.indexOf(q)>=0||r.dataset.name.indexOf(q)>=0)?"":"none";
+  });
+});
+document.getElementById("csv").addEventListener("click",function(){
+  var rows=[["rank","code","name","text"]];
+  document.querySelectorAll(".row[data-code]").forEach(function(r){
+    if(r.style.display==="none")return;
+    rows.push([r.querySelector(".rk").textContent,r.dataset.code,r.dataset.name,
+      r.textContent.replace(/\s+/g," ").trim()]);
+  });
+  var csv="\ufeff"+rows.map(function(r){return r.map(function(c){
+    return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+  a.download=document.title+"-"+new Date().toISOString().slice(0,10)+".csv";
+  a.click();URL.revokeObjectURL(a.href);
 });
 </script>
 </body>

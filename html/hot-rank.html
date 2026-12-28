@@ -68,7 +68,7 @@
     <span class="summary" id="summary">加载中…</span>
     <span id="updated"></span>
     <button id="refresh" type="button">刷新</button>
-    <label><input type="checkbox" id="auto" checked> 交易时段每60秒自动刷新</label>
+    <input type="search" id="q" placeholder="搜索股票/代码" style="border:1px solid var(--line);background:var(--head);color:var(--fg);border-radius:6px;padding:4px 8px;font-size:13px;width:130px"> <label><input type="checkbox" id="auto" checked> 交易时段每60秒自动刷新</label>
     <span>口径不同：同花顺为热度榜（可切换小时/日），东财为股吧人气榜，名次不可直接等同；黄色行=两边都上榜</span>
     <a href="hot-history.html" style="color:var(--badge);text-decoration:none">历史存档 →</a> <a href="concept.html" style="color:var(--badge);text-decoration:none">概念板块热度 →</a>
   </div>
@@ -123,7 +123,7 @@ function fetchEM(){
       if (!list.length) throw new Error("空数据");
       return list.slice(0, TOPN).map(function(s){
         var sc = String(s.sc || "");
-        return { rank: s.rk, code: sc.replace(/^(SH|SZ|BJ)/, ""), market: sc.slice(0,2), chg: s.rc };
+        return { rank: s.rk, code: sc.replace(/^(SH|SZ|BJ)/, ""), market: sc.slice(0,2), chg: s.rc ? s.rc : s.hisRc };
       });
     });
 }
@@ -360,6 +360,14 @@ document.getElementById("chartmask").addEventListener("click",function(e){
 document.addEventListener("click",function(e){
   var row=e.target.closest(".row[data-code]");
   if(row)showHeatChart("stock",row.dataset.code,row.dataset.name);
+});
+</script>
+<script>
+document.getElementById("q").addEventListener("input",function(){
+  var q=this.value.trim();
+  document.querySelectorAll(".row[data-code]").forEach(function(r){
+    r.style.display=(!q||r.dataset.code.indexOf(q)>=0||r.dataset.name.indexOf(q)>=0)?"":"none";
+  });
 });
 </script>
 </body>
