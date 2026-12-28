@@ -399,13 +399,11 @@ document.addEventListener("click",function(e){
 });
 </script>
 <script>
-var _pyB="ABCDEFGHJKLMNOPQRSTWXYZ",_pyS="啊芭擦搭蛾发噶哈击喀拉妈拿哦啪期然撒塌挖昔压匝";
-var _pyCol=null;try{_pyCol=new Intl.Collator("zh-u-co-pinyin");}catch(e){}
 function pyInitials(name){
-  if(!_pyCol)return "";
+  var table=window.PYINIT||{};
   return String(name||"").split("").map(function(ch){
     if(/[a-zA-Z0-9]/.test(ch))return ch.toLowerCase();
-    for(var i=_pyS.length-1;i>=0;i--){if(_pyCol.compare(ch,_pyS[i])>=0)return _pyB[i].toLowerCase();}
+    for(var k in table){if(table[k].indexOf(ch)>=0)return k;}
     return "";
   }).join("");
 }
@@ -416,5 +414,6 @@ document.getElementById("q").addEventListener("input",function(){
   });
 });
 </script>
+<script src="pyinit.js"></script>
 </body>
 </html>
