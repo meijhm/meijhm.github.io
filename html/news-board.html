@@ -51,6 +51,13 @@
 
   <div class="cols">
     <div class="col">
+      <h2>中文热榜
+        <span class="tabs" id="zh-tabs"></span>
+        <small>各平台热搜原样聚合，经 newsnow 公开接口</small>
+      </h2>
+      <div id="zhhot"><div class="state">加载中…</div></div>
+    </div>
+    <div class="col">
       <h2>Hacker News
         <span class="tabs"><button type="button" class="tab on" data-hn="hn_now">此刻在热</button><button type="button" class="tab" data-hn="hn_week">本周最热</button></span>
         <small id="hn-note">口径：当前首页帖按分数排序</small>
@@ -70,13 +77,6 @@
       <div id="news"><div class="state">加载中…</div></div>
     </div>
     <div class="col">
-      <h2>中文热榜
-        <span class="tabs" id="zh-tabs"></span>
-        <small>各平台热搜原样聚合，经 newsnow 公开接口</small>
-      </h2>
-      <div id="zhhot"><div class="state">加载中…</div></div>
-    </div>
-    <div class="col">
       <h2>Google Trends <small>美国 + 台湾热搜</small></h2>
       <div id="trends"><div class="state">加载中…</div></div>
     </div>
@@ -89,8 +89,8 @@
 <script>
 "use strict";
 var API = "https://m8899.dpdns.org/news-board-data/news.json";
-var data = null, hnKey = "hn_now", zhKey = "baidu";
-var ZH_PLATFORMS = [["baidu","百度"],["weibo","微博"],["zhihu","知乎"],["cls-hot","财联社"],["toutiao","头条"]];
+var data = null, hnKey = "hn_now", zhKey = "zhihu";
+var ZH_PLATFORMS = [["zhihu","知乎"],["weibo","微博"],["cls-hot","财联社"],["toutiao","头条"],["baidu","百度"]];
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function fmtTime(iso){
   if (!iso) return "";
