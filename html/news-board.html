@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="实时热点新闻看板：Google News 中文头条与科技、Hacker News 双榜、Polymarket 热门市场、Google Trends，英文标题机器翻译为简体中文，仅供参考">
+<meta name="description" content="实时热点新闻看板：Google News 中文头条与科技、Hacker News 双榜、Polymarket 热门市场、Google Trends、中文平台热榜，英文标题机器翻译为简体中文，仅供参考">
 <title>实时热点新闻看板</title>
 <style>
   :root{--bg:#fff;--fg:#1a1a1a;--muted:#777;--line:#e5e5e5;--head:#f7f7f7;--badge:#b8860b;--up:#d92d20;--down:#12805c;--chip:#eef2ff;--chipfg:#3b4a8f}
@@ -70,19 +70,27 @@
       <div id="news"><div class="state">加载中…</div></div>
     </div>
     <div class="col">
+      <h2>中文热榜
+        <span class="tabs" id="zh-tabs"></span>
+        <small>各平台热搜原样聚合，经 newsnow 公开接口</small>
+      </h2>
+      <div id="zhhot"><div class="state">加载中…</div></div>
+    </div>
+    <div class="col">
       <h2>Google Trends <small>美国 + 台湾热搜</small></h2>
       <div id="trends"><div class="state">加载中…</div></div>
     </div>
   </div>
 
   <footer>
-    数据来自 Google News、Hacker News、Polymarket、Google Trends 等公开信源聚合，英文标题为机器翻译（原文附在标题下方），仅供参考，不构成投资建议。数据每 30 分钟自动更新一次，手动刷新拉取最新一份。
+    数据来自 Google News、Hacker News、Polymarket、Google Trends、中文平台热榜（经 newsnow 公开接口）等公开信源聚合，英文标题为机器翻译（原文附在标题下方），仅供参考，不构成投资建议。数据每 30 分钟自动更新一次，手动刷新拉取最新一份。
   </footer>
 </div>
 <script>
 "use strict";
 var API = "https://m8899.dpdns.org/news-board-data/news.json";
-var data = null, hnKey = "hn_now";
+var data = null, hnKey = "hn_now", zhKey = "baidu";
+var ZH_PLATFORMS = [["baidu","百度"],["weibo","微博"],["zhihu","知乎"],["cls-hot","财联社"],["toutiao","头条"]];
 function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function fmtTime(iso){
   if (!iso) return "";
@@ -127,6 +135,8 @@ function render(){
   renderList(document.getElementById("news"), data.news);
   renderList(document.getElementById("hn"), data[hnKey]);
   renderList(document.getElementById("polymarket"), data.polymarket, { hideTime: true });
+  renderList(document.getElementById("zhhot"),
+    (data.zh_hot || {})[zhKey]);
   renderList(document.getElementById("trends"),
     (data.trends_us || []).concat(data.trends_tw || []));
   var when = new Date(data.fetched_at);
@@ -157,13 +167,25 @@ function load(force){
     .then(function(){ btn.disabled = false; });
 }
 document.getElementById("refresh").addEventListener("click", function(){ load(true); });
-document.querySelectorAll(".tab").forEach(function(btn){
+document.querySelectorAll("[data-hn]").forEach(function(btn){
   btn.addEventListener("click", function(){
     if (hnKey === btn.dataset.hn) return;
     hnKey = btn.dataset.hn;
-    document.querySelectorAll(".tab").forEach(function(b){ b.classList.toggle("on", b === btn); });
+    document.querySelectorAll("[data-hn]").forEach(function(b){ b.classList.toggle("on", b === btn); });
     document.getElementById("hn-note").textContent = hnKey === "hn_now"
       ? "口径：当前首页帖按分数排序" : "口径：近7天发帖按分数排序";
+    render();
+  });
+});
+document.getElementById("zh-tabs").innerHTML = ZH_PLATFORMS.map(function(p){
+  return '<button type="button" class="tab' + (p[0] === zhKey ? " on" : "") +
+    '" data-zh="' + p[0] + '">' + p[1] + '</button>';
+}).join("");
+document.querySelectorAll("[data-zh]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    if (zhKey === btn.dataset.zh) return;
+    zhKey = btn.dataset.zh;
+    document.querySelectorAll("[data-zh]").forEach(function(b){ b.classList.toggle("on", b === btn); });
     render();
   });
 });
